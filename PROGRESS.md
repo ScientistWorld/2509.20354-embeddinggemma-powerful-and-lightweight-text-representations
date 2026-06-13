@@ -27,6 +27,7 @@
 - Updated the evaluator so newly generated method artifacts omit gold labels and `eval/` reloads labels by task/id. Legacy artifacts with embedded `score` remain supported.
 - Continuation audit restored the milestone to `secondary_claims` because the environment measures both the core compact-model quality claim and the secondary low-dimensional truncation claim (`spearman_128`) across the six configured tasks.
 - Job `d5798f75-874` completed all six tasks with label-free method artifacts, but initially produced a false STSBenchmark score of 52.88 because raw STSBenchmark `sid` values are duplicated. After fixing row IDs and evaluator compatibility handling, local re-evaluation restores STSBenchmark to 84.86 Spearman at 768 dimensions and 84.15 at 128 dimensions.
+- Job `5e70be3e-542` reran the full CPU reproduction inside the container after the duplicate-ID fix. It regenerated all six method artifacts without embedded gold labels, verified unique composite IDs for each task, and passed `python validate.py --compare` with the restored STSBenchmark score.
 
 ## Remaining
 
@@ -43,6 +44,7 @@
 - Local login-node Python is missing `numpy`, so direct baseline execution outside the container fails. Container setup installs the required packages; evaluator-only checks run locally.
 - Existing root `README.md` and `manifest.json` are character devices despite git tracking regular blobs. They were pre-existing and unrelated to the reproduction path, so they were left unchanged.
 - Job `d5798f75-874` exposed that STSBenchmark `sid` values are duplicated in the MTEB JSONL source. Using raw `sid` as the output ID caused label-free evaluation to overwrite reference labels. This is fixed by using `index:source_id` composite IDs in `data/stsbenchmark.py` and by making `eval/evaluate_embeddings.py` support only order-matching legacy source-ID artifacts.
+- The final regenerated artifacts under `outputs/` are ignored by git as intended; the committed reproduction is the code, scripts, and `scoring/scores.json` output contract.
 
 ## Deviations from Paper
 

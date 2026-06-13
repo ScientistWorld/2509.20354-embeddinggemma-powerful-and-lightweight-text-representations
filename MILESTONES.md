@@ -18,3 +18,8 @@
 - Reviewed job `d5798f75-874`: the container run completed all six label-free artifacts, but STSBenchmark was mis-scored because raw source IDs are duplicated in that dataset.
 - Fixed dataset IDs to use stable composite row IDs and tightened evaluator compatibility handling for legacy source-ID artifacts.
 - Local validation restores STSBenchmark to 84.86 Spearman at 768 dimensions and 84.15 at 128 dimensions, preserving the `secondary_claims` milestone.
+
+### [2026-06-13 05:36] - secondary_claims
+- Job `5e70be3e-542` completed the full six-task CPU rerun in the container after the duplicate-ID fix.
+- Regenerated method artifacts are label-free and have unique composite IDs for every configured task.
+- `python validate.py --compare` passed in the job, so the reproduction remains complete at `secondary_claims`.

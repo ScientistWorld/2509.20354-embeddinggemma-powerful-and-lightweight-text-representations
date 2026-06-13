@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Rerun the six-task EmbeddingGemma GGUF reproduction after fixing duplicate STSBenchmark source IDs and evaluator legacy-artifact handling; regenerate clean label-free artifacts and run validate.py --compare."
+notes: "Job 5e70be3e-542 completed the six-task EmbeddingGemma GGUF reproduction after the duplicate-ID fix. Artifacts are label-free with unique IDs, scores validate, and the environment is packaged at secondary_claims."
