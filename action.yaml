@@ -1,9 +1,7 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
+# This iteration submits a CPU-only post-hoc scoring job.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
-milestone: secondary_claims
-notes: "Improvements: hidden disjoint test subset, artifact-label trust removed, balanced-band Spearman metrics added, reference metric descriptions completed. Notes: constraint metadata is still self-reported; see DESIGN_NOTES.md."
+notes: "Run evaluate_train.sh and evaluate_test.sh over existing final artifacts; populate train/test split scores."

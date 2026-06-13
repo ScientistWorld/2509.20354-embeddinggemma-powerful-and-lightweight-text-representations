@@ -17,8 +17,8 @@ export PYTHONPATH="$ROOT_DIR:${PYTHONPATH:-}"
 
 LIMIT="${LIMIT:-0}"
 
-# Default job entry point: run the packaged end-to-end reproduction for all
-# configured tasks, score the generated artifacts, and validate the scoring
-# contract against the paper reference.
-bash scripts/reproduce.sh "$LIMIT"
-python validate.py --compare
+# Score the existing final method artifacts on the visible train slice and
+# held-out test slice. The split evaluators discover all method artifacts under
+# outputs/ and write scoring/scores_{train,test}.json.
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
