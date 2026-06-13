@@ -3,8 +3,6 @@ import json
 import math
 from pathlib import Path
 
-import numpy as np
-
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Evaluate STS embedding artifacts.")
@@ -13,35 +11,44 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def rankdata(values: np.ndarray) -> np.ndarray:
-    order = np.argsort(values, kind="mergesort")
-    ranks = np.empty(len(values), dtype=np.float64)
-    sorted_values = values[order]
+def rankdata(values: list[float]) -> list[float]:
+    order = sorted(range(len(values)), key=lambda idx: values[idx])
+    ranks = [0.0] * len(values)
+    sorted_values = [values[idx] for idx in order]
     start = 0
     while start < len(values):
         end = start + 1
         while end < len(values) and sorted_values[end] == sorted_values[start]:
             end += 1
         avg_rank = (start + end - 1) / 2.0 + 1.0
-        ranks[order[start:end]] = avg_rank
+        for idx in order[start:end]:
+            ranks[idx] = avg_rank
         start = end
     return ranks
 
 
 def spearman(x: list[float], y: list[float]) -> float:
-    rx = rankdata(np.asarray(x, dtype=np.float64))
-    ry = rankdata(np.asarray(y, dtype=np.float64))
-    rx -= rx.mean()
-    ry -= ry.mean()
-    denom = math.sqrt(float(np.dot(rx, rx) * np.dot(ry, ry)))
-    return float(np.dot(rx, ry) / denom) if denom else 0.0
+    rx = rankdata(x)
+    ry = rankdata(y)
+    mean_x = sum(rx) / len(rx)
+    mean_y = sum(ry) / len(ry)
+    centered_x = [value - mean_x for value in rx]
+    centered_y = [value - mean_y for value in ry]
+    dot_xy = sum(a * b for a, b in zip(centered_x, centered_y, strict=True))
+    dot_xx = sum(a * a for a in centered_x)
+    dot_yy = sum(b * b for b in centered_y)
+    denom = math.sqrt(dot_xx * dot_yy)
+    return dot_xy / denom if denom else 0.0
 
 
 def cosine(a: list[float], b: list[float], dim: int | None = None) -> float:
-    va = np.asarray(a[:dim], dtype=np.float32)
-    vb = np.asarray(b[:dim], dtype=np.float32)
-    denom = float(np.linalg.norm(va) * np.linalg.norm(vb))
-    return float(np.dot(va, vb) / denom) if denom else 0.0
+    va = a[:dim]
+    vb = b[:dim]
+    dot = sum(x * y for x, y in zip(va, vb, strict=True))
+    norm_a = math.sqrt(sum(x * x for x in va))
+    norm_b = math.sqrt(sum(y * y for y in vb))
+    denom = norm_a * norm_b
+    return dot / denom if denom else 0.0
 
 
 def evaluate_artifact(path: Path) -> tuple[str, dict[str, float]]:

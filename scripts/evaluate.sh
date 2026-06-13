@@ -34,4 +34,9 @@ else
   INPUTS=(outputs/embeddinggemma_gguf/stsbenchmark_embeddings.jsonl)
 fi
 
+if [ "${#INPUTS[@]}" -eq 0 ]; then
+  echo "No embedding artifacts found. Run scripts/reproduce.sh first or pass artifact paths." >&2
+  exit 1
+fi
+
 python eval/evaluate_embeddings.py --inputs "${INPUTS[@]}" --output scoring/scores.json

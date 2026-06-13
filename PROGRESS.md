@@ -6,12 +6,14 @@
 - Implemented a method runner using the public `ggml-org/embeddinggemma-300M-GGUF` Q8 conversion of the released EmbeddingGemma model.
 - Implemented a reusable STSBenchmark evaluator that reads embedding artifacts and does not import from `method/`.
 - Added a hashing baseline to verify the evaluation task is non-trivial.
+- Packaged `scripts/reproduce.sh` so it runs the baseline, runs the method, and writes the paper-comparable method score.
 
 ## Results
 
 - Job `85a32e0d-c1e` failed before running experiments: `baseline/hash_sts_baseline.py` could not import `data.stsbenchmark` because script execution did not put the workspace root on `PYTHONPATH`.
 - Job `0873485c-97d` completed a 128-pair STSBenchmark smoke test. EmbeddingGemma GGUF reached 86.57 Spearman at 768 dimensions and 86.17 at 128 dimensions; the hash baseline reached 19.28 at 768 dimensions and -21.34 at 128 dimensions.
 - Job `69c2a1fe-0a7` completed the full STSBenchmark test split. EmbeddingGemma GGUF reached 84.86 Spearman at 768 dimensions and 84.15 at 128 dimensions on all 1,379 pairs. The paper reports 88.16 on STSBenchmark and 83.3 for the English STS task type at 128 dimensions.
+- Re-scoring the full-run hash baseline artifact gives 47.94 Spearman at 768 dimensions and 14.91 at 128 dimensions, confirming the task is non-trivial and the method's result is not within baseline noise.
 
 ## Remaining
 
