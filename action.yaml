@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Stable hash 50/50 row split across STS task artifacts; 8 metrics per experiment on train/test (Spearman/Pearson at 768d and 128d plus size/dim/count constraints); scripts written, scores produced later."

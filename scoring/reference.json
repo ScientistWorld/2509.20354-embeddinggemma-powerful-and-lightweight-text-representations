@@ -7,6 +7,8 @@
       "metrics": {
         "spearman_768": {"higher_is_better": true, "coefficient": 1.0},
         "spearman_128": {"higher_is_better": true, "coefficient": 0.3},
+        "pearson_768": {"higher_is_better": true, "coefficient": 0.4, "description": "Linear correlation between gold STS scores and full-dimensional cosine similarity; catches methods that preserve rank but distort score calibration."},
+        "pearson_128": {"higher_is_better": true, "coefficient": 0.15, "description": "Linear correlation between gold STS scores and truncated 128-dimensional cosine similarity; checks compact-embedding calibration robustness."},
         "param_count_M": {"higher_is_better": false, "coefficient": -0.2},
         "model_size_MB": {"higher_is_better": false, "coefficient": -0.1},
         "embedding_dim": {"higher_is_better": false, "coefficient": -0.05},
@@ -31,6 +33,8 @@
       "metrics": {
         "spearman_768": {"higher_is_better": true, "coefficient": 1.0},
         "spearman_128": {"higher_is_better": true, "coefficient": 0.3},
+        "pearson_768": {"higher_is_better": true, "coefficient": 0.4, "description": "Linear correlation between gold STS scores and full-dimensional cosine similarity; catches methods that preserve rank but distort score calibration."},
+        "pearson_128": {"higher_is_better": true, "coefficient": 0.15, "description": "Linear correlation between gold STS scores and truncated 128-dimensional cosine similarity; checks compact-embedding calibration robustness."},
         "param_count_M": {"higher_is_better": false, "coefficient": -0.2},
         "model_size_MB": {"higher_is_better": false, "coefficient": -0.1},
         "embedding_dim": {"higher_is_better": false, "coefficient": -0.05},
@@ -55,6 +59,8 @@
       "metrics": {
         "spearman_768": {"higher_is_better": true, "coefficient": 1.0},
         "spearman_128": {"higher_is_better": true, "coefficient": 0.3},
+        "pearson_768": {"higher_is_better": true, "coefficient": 0.4, "description": "Linear correlation between gold STS scores and full-dimensional cosine similarity; catches methods that preserve rank but distort score calibration."},
+        "pearson_128": {"higher_is_better": true, "coefficient": 0.15, "description": "Linear correlation between gold STS scores and truncated 128-dimensional cosine similarity; checks compact-embedding calibration robustness."},
         "param_count_M": {"higher_is_better": false, "coefficient": -0.2},
         "model_size_MB": {"higher_is_better": false, "coefficient": -0.1},
         "embedding_dim": {"higher_is_better": false, "coefficient": -0.05},
@@ -79,6 +85,8 @@
       "metrics": {
         "spearman_768": {"higher_is_better": true, "coefficient": 1.0},
         "spearman_128": {"higher_is_better": true, "coefficient": 0.3},
+        "pearson_768": {"higher_is_better": true, "coefficient": 0.4, "description": "Linear correlation between gold STS scores and full-dimensional cosine similarity; catches methods that preserve rank but distort score calibration."},
+        "pearson_128": {"higher_is_better": true, "coefficient": 0.15, "description": "Linear correlation between gold STS scores and truncated 128-dimensional cosine similarity; checks compact-embedding calibration robustness."},
         "param_count_M": {"higher_is_better": false, "coefficient": -0.2},
         "model_size_MB": {"higher_is_better": false, "coefficient": -0.1},
         "embedding_dim": {"higher_is_better": false, "coefficient": -0.05},
@@ -103,6 +111,8 @@
       "metrics": {
         "spearman_768": {"higher_is_better": true, "coefficient": 1.0},
         "spearman_128": {"higher_is_better": true, "coefficient": 0.3},
+        "pearson_768": {"higher_is_better": true, "coefficient": 0.4, "description": "Linear correlation between gold STS scores and full-dimensional cosine similarity; catches methods that preserve rank but distort score calibration."},
+        "pearson_128": {"higher_is_better": true, "coefficient": 0.15, "description": "Linear correlation between gold STS scores and truncated 128-dimensional cosine similarity; checks compact-embedding calibration robustness."},
         "param_count_M": {"higher_is_better": false, "coefficient": -0.2},
         "model_size_MB": {"higher_is_better": false, "coefficient": -0.1},
         "embedding_dim": {"higher_is_better": false, "coefficient": -0.05},
@@ -127,6 +137,8 @@
       "metrics": {
         "spearman_768": {"higher_is_better": true, "coefficient": 1.0},
         "spearman_128": {"higher_is_better": true, "coefficient": 0.3},
+        "pearson_768": {"higher_is_better": true, "coefficient": 0.4, "description": "Linear correlation between gold STS scores and full-dimensional cosine similarity; catches methods that preserve rank but distort score calibration."},
+        "pearson_128": {"higher_is_better": true, "coefficient": 0.15, "description": "Linear correlation between gold STS scores and truncated 128-dimensional cosine similarity; checks compact-embedding calibration robustness."},
         "param_count_M": {"higher_is_better": false, "coefficient": -0.2},
         "model_size_MB": {"higher_is_better": false, "coefficient": -0.1},
         "embedding_dim": {"higher_is_better": false, "coefficient": -0.05},
