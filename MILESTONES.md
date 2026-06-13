@@ -22,4 +22,4 @@
 - The 128-dimensional truncation score was 84.15, matching the paper's claim that useful quality persists under low-dimensional embeddings.
 
 ## Stop Justification
-- Stopping at `core_claim`: the actual released EmbeddingGemma model runs end-to-end on the complete reported STSBenchmark task, produces scores close to the paper's value, and includes compactness and 128-dimensional truncation metrics. Higher milestones would require implementing substantially more of the MTEB benchmark suite.
+- Completed at milestone `core_claim`.

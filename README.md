@@ -1,26 +1,115 @@
+# Overview
+
+- **Paper ID:** 2509.20354
+- **Title:** EmbeddingGemma: Powerful and Lightweight Text Representations
+- **Domain:** Natural Language Processing / Text Embeddings
+- **TL;DR:** The paper introduces a compact 308M-parameter embedding model that achieves strong MTEB performance for its size and remains robust under truncation and quantization.
+
+## Short Summary
+
+EmbeddingGemma targets the quality-efficiency tradeoff in text embeddings. It adapts Gemma 3 into an encoder-style embedding model, trains with contrastive learning, spread-out regularization, teacher embedding matching, Matryoshka losses, and model souping. The released model is evaluated across multilingual, English, code, and cross-lingual retrieval benchmarks.
+
+## Key Results
+
+- STSBenchmark result reported in the paper: 88.16.
+- MTEB multilingual mean task/type: 61.15 / 54.31 for the bf16 checkpoint.
+- The paper reports strong aggregate quality even at 128 output dimensions.
+
+---
+
 # Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
 
 ## Research Question
 
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
+Can a compact text embedding system produce high-quality general-purpose sentence representations while remaining small enough for local or on-device use?
 
 ## Why It Matters
 
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
+Dense text embeddings power semantic search, retrieval, clustering, classification, and similarity scoring. Smaller models reduce memory, latency, and deployment cost, but they often lose accuracy on broad multilingual and multi-domain benchmarks.
 
 ## Success Criteria
 
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
+A successful solution should score well on standard embedding benchmarks, preserve useful quality when embeddings are truncated to lower dimensions, and stay within a small model-size and parameter budget.
+
+---
+
+# Paper's Method
+
+## Key Contribution
+
+EmbeddingGemma is a 308M-parameter text embedding model designed to provide strong general-purpose embeddings under a small memory and parameter budget.
+
+## Approach
+
+The model is an encoder-only Transformer adapted from Gemma 3. The paper first adapts a decoder-only Gemma 3 checkpoint into an encoder-decoder model with a UL2/T5Gemma-style objective, then initializes the embedding model from the encoder. Inputs are encoded with bidirectional attention, mean pooled, and passed through projection layers to produce 768-dimensional embeddings.
+
+Training combines hardness-weighted contrastive learning with in-batch negatives, a spread-out regularizer that encourages embeddings to use the space well, and geometric embedding distillation from a stronger teacher. Matryoshka Representation Learning applies losses to overlapping output prefixes so 512, 256, and 128-dimensional embeddings remain useful. The final released model is produced by unweighted model souping over finetuned checkpoints trained on different optimized data mixtures.
+
+## Main Claims
+
+The primary claim is that a sub-500M parameter embedding model can reach state-of-the-art quality for its size across MTEB multilingual, English, and code benchmarks.
+
+Secondary claims are that the model remains useful under lower-dimensional embedding truncation and quantized weights, and that encoder-decoder initialization, mean pooling, and model souping each contribute to the reported quality.
+
+---
+
+# Evaluation
+
+## Metrics
+
+The reproduction evaluates semantic textual similarity on the MTEB STSBenchmark test split. For each sentence pair, a system writes two embedding vectors. Evaluation computes cosine similarity between the vectors and reports Spearman correlation with the human similarity score, multiplied by 100.
+
+The evaluator also reports embedding dimensionality, parameter count, model artifact size, and evaluated pair count. Higher Spearman is better. Lower parameter count, lower model size, and lower embedding dimensionality are constraints, not primary benefit metrics.
+
+## Baselines and Targets
+
+The paper reports 88.16 on STSBenchmark for the proposed compact embedding model in its full MTEB English results. The paper also reports that 128-dimensional embeddings remain strong in aggregate MTEB English evaluation; this environment therefore evaluates both full embeddings and the first 128 dimensions.
+
+The included baseline is a non-neural hashing bag-of-words embedder. It is not a paper baseline; it is included to verify that the STS task is non-trivial and that the evaluator reads method artifacts rather than generating scores internally.
+
+## Evaluation Protocol
+
+Run `scripts/reproduce.sh` to produce method and baseline artifacts, then call `scripts/evaluate.sh`. The evaluator reads JSONL files from `outputs/*/stsbenchmark_embeddings.jsonl` and writes `scoring/scores.json`.
+
+Future systems should write the same artifact format: a metadata JSON line followed by one JSON object per sentence pair with `score`, `embedding1`, and `embedding2`.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 12m | **GPU**: 0.0h
+- **Jobs**: 3 total (2 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-13 04:00] - none
+- Read the paper and identified EmbeddingGemma's architecture, training recipe, benchmark metrics, and compactness constraints.
+- Implemented method, baseline, and evaluation scaffolding; no job has completed yet, so no milestone above `none` is claimed.
+
+### [2026-06-13 04:10] - none
+- Job `85a32e0d-c1e` failed before experiments due to a missing workspace import path in container execution.
+- Patched shell entrypoints to export the repository root on `PYTHONPATH`; no method run completed yet.
+
+### [2026-06-13 04:15] - method_runs
+- Job `0873485c-97d` ran the actual released EmbeddingGemma GGUF model end-to-end on 128 STSBenchmark pairs.
+- Evaluation wrote `scoring/scores.json`; EmbeddingGemma scored 86.57 Spearman at 768 dimensions, clearly above the hash baseline's 19.28 on the same subset.
+
+### [2026-06-13 04:25] - core_claim
+- Job `69c2a1fe-0a7` ran the complete STSBenchmark test split with 1,379 pairs.
+- Reproduced the paper's compact high-quality embedding claim on a reported task: EmbeddingGemma GGUF scored 84.86 Spearman at 768 dimensions versus the paper's 88.16, while keeping the 308M-parameter model constraint.
+- The 128-dimensional truncation score was 84.15, matching the paper's claim that useful quality persists under low-dimensional embeddings.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Completed at milestone `core_claim`.

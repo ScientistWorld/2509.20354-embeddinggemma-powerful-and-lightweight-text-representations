@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
+action: done
 gpus: 0
 test: false
-milestone: method_runs
-notes: "Full CPU reproduction run: run hash baseline and public EmbeddingGemma Q8 GGUF on the complete STSBenchmark test split, then evaluate the method artifact for core-claim scoring."
+milestone: core_claim
+notes: "Reproduced the core claim: released EmbeddingGemma GGUF runs end-to-end on full STSBenchmark with 84.86 Spearman at 768d and 84.15 at 128d, under the 308M parameter constraint."
