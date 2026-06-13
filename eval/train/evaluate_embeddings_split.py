@@ -8,8 +8,8 @@ from data.stsbenchmark import TASKS, load_stsbenchmark, load_task
 
 
 SLICE = "train"
-SPLIT_SALT = "sts_embedding_eval_split_v1"
-TRAIN_BUCKETS = 50
+TRAIN_SPLIT_SALT = "sts_embedding_train_visible_split_v2"
+TRAIN_BUCKETS = 45
 TOTAL_BUCKETS = 100
 
 
@@ -53,6 +53,25 @@ def spearman(x: list[float], y: list[float]) -> float:
     return pearson(rankdata(x), rankdata(y))
 
 
+def median(values: list[float]) -> float:
+    sorted_values = sorted(values)
+    midpoint = len(sorted_values) // 2
+    if len(sorted_values) % 2:
+        return sorted_values[midpoint]
+    return (sorted_values[midpoint - 1] + sorted_values[midpoint]) / 2.0
+
+
+def balanced_band_spearman(labels: list[float], sims: list[float]) -> float:
+    threshold = median(labels)
+    low = [(label, sim) for label, sim in zip(labels, sims, strict=True) if label <= threshold]
+    high = [(label, sim) for label, sim in zip(labels, sims, strict=True) if label > threshold]
+    if len(low) < 2 or len(high) < 2:
+        return spearman(labels, sims)
+    low_labels, low_sims = zip(*low, strict=True)
+    high_labels, high_sims = zip(*high, strict=True)
+    return (spearman(list(low_labels), list(low_sims)) + spearman(list(high_labels), list(high_sims))) / 2.0
+
+
 def cosine(a: list[float], b: list[float], dim: int | None = None) -> float:
     va = a[:dim]
     vb = b[:dim]
@@ -91,8 +110,22 @@ def load_reference_rows(metadata: dict, path: Path) -> list[dict]:
     return rows
 
 
+def labels_for_examples(metadata: dict, path: Path, examples: list[dict]) -> list[float]:
+    reference_rows = load_reference_rows(metadata, path)
+    reference_labels = {row["id"]: float(row["score"]) for row in reference_rows}
+    example_ids = [str(item["id"]) for item in examples]
+    if len(reference_labels) == len(reference_rows) and all(item_id in reference_labels for item_id in example_ids):
+        return [reference_labels[item_id] for item_id in example_ids]
+    if len(examples) == len(reference_rows) and example_ids == [
+        str(row.get("source_id", row["id"])) for row in reference_rows
+    ]:
+        return [float(row["score"]) for row in reference_rows]
+    missing = [item_id for item_id in example_ids if item_id not in reference_labels]
+    raise KeyError(f"Artifact {path} contains unknown or duplicated ids; first missing ids: {missing[:5]}")
+
+
 def split_bucket(experiment: str, example_id: str) -> int:
-    key = f"{SPLIT_SALT}\0{experiment}\0{example_id}".encode("utf-8")
+    key = f"{TRAIN_SPLIT_SALT}\0{experiment}\0{example_id}".encode("utf-8")
     digest = hashlib.blake2b(key, digest_size=8).digest()
     return int.from_bytes(digest, byteorder="big") % TOTAL_BUCKETS
 
@@ -129,21 +162,7 @@ def evaluate_artifact(path: Path) -> tuple[str, str, dict[str, float]]:
     default_experiment = TASKS[task]["experiment"] if task in TASKS else "stsbenchmark_semantic_similarity"
     experiment = metadata.get("experiment", default_experiment)
 
-    if all("score" in item for item in examples):
-        labels = [float(item["score"]) for item in examples]
-    else:
-        reference_rows = load_reference_rows(metadata, path)
-        reference_labels = {row["id"]: float(row["score"]) for row in reference_rows}
-        example_ids = [str(item["id"]) for item in examples]
-        if len(reference_labels) == len(reference_rows) and all(item_id in reference_labels for item_id in example_ids):
-            labels = [reference_labels[item_id] for item_id in example_ids]
-        elif len(examples) == len(reference_rows) and example_ids == [
-            str(row.get("source_id", row["id"])) for row in reference_rows
-        ]:
-            labels = [float(row["score"]) for row in reference_rows]
-        else:
-            missing = [item_id for item_id in example_ids if item_id not in reference_labels]
-            raise KeyError(f"Artifact {path} contains unknown or duplicated ids; first missing ids: {missing[:5]}")
+    labels = labels_for_examples(metadata, path, examples)
 
     selected_labels: list[float] = []
     selected_sims_768: list[float] = []
@@ -161,6 +180,8 @@ def evaluate_artifact(path: Path) -> tuple[str, str, dict[str, float]]:
     return experiment, method, {
         "spearman_768": 100.0 * spearman(selected_labels, selected_sims_768),
         "spearman_128": 100.0 * spearman(selected_labels, selected_sims_128),
+        "balanced_band_spearman_768": 100.0 * balanced_band_spearman(selected_labels, selected_sims_768),
+        "balanced_band_spearman_128": 100.0 * balanced_band_spearman(selected_labels, selected_sims_128),
         "pearson_768": 100.0 * pearson(selected_labels, selected_sims_768),
         "pearson_128": 100.0 * pearson(selected_labels, selected_sims_128),
         "embedding_dim": float(metadata.get("embedding_dim", 0.0)),
@@ -183,7 +204,7 @@ def main() -> None:
 
     scores = {
         "_slice": SLICE,
-        "_split_strategy": "stable_blake2b_id_hash_bucket_lt_50_of_100",
+        "_split_strategy": "visible_stable_blake2b_id_hash_bucket_lt_45_of_100",
         "experiments": experiments,
     }
     output_path = Path(args.output)

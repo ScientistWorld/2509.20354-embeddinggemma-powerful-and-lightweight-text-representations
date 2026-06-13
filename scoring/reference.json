@@ -5,14 +5,16 @@
       "weight": 0.2,
       "primary_metric": "spearman_768",
       "metrics": {
-        "spearman_768": {"higher_is_better": true, "coefficient": 1.0},
-        "spearman_128": {"higher_is_better": true, "coefficient": 0.3},
+        "spearman_768": {"higher_is_better": true, "coefficient": 1.0, "description": "Rank correlation between gold similarity scores and full-dimensional cosine similarity."},
+        "spearman_128": {"higher_is_better": true, "coefficient": 0.3, "description": "Rank correlation after truncating embeddings to the first 128 dimensions, checking compact embedding robustness."},
+        "balanced_band_spearman_768": {"higher_is_better": true, "coefficient": 0.25, "description": "Average full-dimensional rank correlation within low-score and high-score halves; catches methods that only rank the dominant score band well."},
+        "balanced_band_spearman_128": {"higher_is_better": true, "coefficient": 0.1, "description": "Average 128-dimensional rank correlation within low-score and high-score halves; checks compact robustness across score ranges."},
         "pearson_768": {"higher_is_better": true, "coefficient": 0.4, "description": "Linear correlation between gold STS scores and full-dimensional cosine similarity; catches methods that preserve rank but distort score calibration."},
         "pearson_128": {"higher_is_better": true, "coefficient": 0.15, "description": "Linear correlation between gold STS scores and truncated 128-dimensional cosine similarity; checks compact-embedding calibration robustness."},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.2},
-        "model_size_MB": {"higher_is_better": false, "coefficient": -0.1},
-        "embedding_dim": {"higher_is_better": false, "coefficient": -0.05},
-        "num_pairs": {"higher_is_better": true, "coefficient": 0.05}
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.2, "description": "Model parameter count in millions; keeps gains from coming only from much larger models."},
+        "model_size_MB": {"higher_is_better": false, "coefficient": -0.1, "description": "Serialized model size in megabytes; constrains storage footprint independently of hardware speed."},
+        "embedding_dim": {"higher_is_better": false, "coefficient": -0.05, "description": "Embedding dimensionality; rewards compact representations when quality is comparable."},
+        "num_pairs": {"higher_is_better": true, "coefficient": 0.05, "description": "Number of evaluated sentence pairs in the slice, used as a coverage check."}
       },
       "results": {
         "embeddinggemma_gguf": {
@@ -31,14 +33,16 @@
       "weight": 0.16,
       "primary_metric": "spearman_768",
       "metrics": {
-        "spearman_768": {"higher_is_better": true, "coefficient": 1.0},
-        "spearman_128": {"higher_is_better": true, "coefficient": 0.3},
+        "spearman_768": {"higher_is_better": true, "coefficient": 1.0, "description": "Rank correlation between gold similarity scores and full-dimensional cosine similarity."},
+        "spearman_128": {"higher_is_better": true, "coefficient": 0.3, "description": "Rank correlation after truncating embeddings to the first 128 dimensions, checking compact embedding robustness."},
+        "balanced_band_spearman_768": {"higher_is_better": true, "coefficient": 0.25, "description": "Average full-dimensional rank correlation within low-score and high-score halves; catches methods that only rank the dominant score band well."},
+        "balanced_band_spearman_128": {"higher_is_better": true, "coefficient": 0.1, "description": "Average 128-dimensional rank correlation within low-score and high-score halves; checks compact robustness across score ranges."},
         "pearson_768": {"higher_is_better": true, "coefficient": 0.4, "description": "Linear correlation between gold STS scores and full-dimensional cosine similarity; catches methods that preserve rank but distort score calibration."},
         "pearson_128": {"higher_is_better": true, "coefficient": 0.15, "description": "Linear correlation between gold STS scores and truncated 128-dimensional cosine similarity; checks compact-embedding calibration robustness."},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.2},
-        "model_size_MB": {"higher_is_better": false, "coefficient": -0.1},
-        "embedding_dim": {"higher_is_better": false, "coefficient": -0.05},
-        "num_pairs": {"higher_is_better": true, "coefficient": 0.05}
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.2, "description": "Model parameter count in millions; keeps gains from coming only from much larger models."},
+        "model_size_MB": {"higher_is_better": false, "coefficient": -0.1, "description": "Serialized model size in megabytes; constrains storage footprint independently of hardware speed."},
+        "embedding_dim": {"higher_is_better": false, "coefficient": -0.05, "description": "Embedding dimensionality; rewards compact representations when quality is comparable."},
+        "num_pairs": {"higher_is_better": true, "coefficient": 0.05, "description": "Number of evaluated sentence pairs in the slice, used as a coverage check."}
       },
       "results": {
         "embeddinggemma_gguf": {
@@ -57,14 +61,16 @@
       "weight": 0.16,
       "primary_metric": "spearman_768",
       "metrics": {
-        "spearman_768": {"higher_is_better": true, "coefficient": 1.0},
-        "spearman_128": {"higher_is_better": true, "coefficient": 0.3},
+        "spearman_768": {"higher_is_better": true, "coefficient": 1.0, "description": "Rank correlation between gold similarity scores and full-dimensional cosine similarity."},
+        "spearman_128": {"higher_is_better": true, "coefficient": 0.3, "description": "Rank correlation after truncating embeddings to the first 128 dimensions, checking compact embedding robustness."},
+        "balanced_band_spearman_768": {"higher_is_better": true, "coefficient": 0.25, "description": "Average full-dimensional rank correlation within low-score and high-score halves; catches methods that only rank the dominant score band well."},
+        "balanced_band_spearman_128": {"higher_is_better": true, "coefficient": 0.1, "description": "Average 128-dimensional rank correlation within low-score and high-score halves; checks compact robustness across score ranges."},
         "pearson_768": {"higher_is_better": true, "coefficient": 0.4, "description": "Linear correlation between gold STS scores and full-dimensional cosine similarity; catches methods that preserve rank but distort score calibration."},
         "pearson_128": {"higher_is_better": true, "coefficient": 0.15, "description": "Linear correlation between gold STS scores and truncated 128-dimensional cosine similarity; checks compact-embedding calibration robustness."},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.2},
-        "model_size_MB": {"higher_is_better": false, "coefficient": -0.1},
-        "embedding_dim": {"higher_is_better": false, "coefficient": -0.05},
-        "num_pairs": {"higher_is_better": true, "coefficient": 0.05}
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.2, "description": "Model parameter count in millions; keeps gains from coming only from much larger models."},
+        "model_size_MB": {"higher_is_better": false, "coefficient": -0.1, "description": "Serialized model size in megabytes; constrains storage footprint independently of hardware speed."},
+        "embedding_dim": {"higher_is_better": false, "coefficient": -0.05, "description": "Embedding dimensionality; rewards compact representations when quality is comparable."},
+        "num_pairs": {"higher_is_better": true, "coefficient": 0.05, "description": "Number of evaluated sentence pairs in the slice, used as a coverage check."}
       },
       "results": {
         "embeddinggemma_gguf": {
@@ -83,14 +89,16 @@
       "weight": 0.16,
       "primary_metric": "spearman_768",
       "metrics": {
-        "spearman_768": {"higher_is_better": true, "coefficient": 1.0},
-        "spearman_128": {"higher_is_better": true, "coefficient": 0.3},
+        "spearman_768": {"higher_is_better": true, "coefficient": 1.0, "description": "Rank correlation between gold similarity scores and full-dimensional cosine similarity."},
+        "spearman_128": {"higher_is_better": true, "coefficient": 0.3, "description": "Rank correlation after truncating embeddings to the first 128 dimensions, checking compact embedding robustness."},
+        "balanced_band_spearman_768": {"higher_is_better": true, "coefficient": 0.25, "description": "Average full-dimensional rank correlation within low-score and high-score halves; catches methods that only rank the dominant score band well."},
+        "balanced_band_spearman_128": {"higher_is_better": true, "coefficient": 0.1, "description": "Average 128-dimensional rank correlation within low-score and high-score halves; checks compact robustness across score ranges."},
         "pearson_768": {"higher_is_better": true, "coefficient": 0.4, "description": "Linear correlation between gold STS scores and full-dimensional cosine similarity; catches methods that preserve rank but distort score calibration."},
         "pearson_128": {"higher_is_better": true, "coefficient": 0.15, "description": "Linear correlation between gold STS scores and truncated 128-dimensional cosine similarity; checks compact-embedding calibration robustness."},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.2},
-        "model_size_MB": {"higher_is_better": false, "coefficient": -0.1},
-        "embedding_dim": {"higher_is_better": false, "coefficient": -0.05},
-        "num_pairs": {"higher_is_better": true, "coefficient": 0.05}
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.2, "description": "Model parameter count in millions; keeps gains from coming only from much larger models."},
+        "model_size_MB": {"higher_is_better": false, "coefficient": -0.1, "description": "Serialized model size in megabytes; constrains storage footprint independently of hardware speed."},
+        "embedding_dim": {"higher_is_better": false, "coefficient": -0.05, "description": "Embedding dimensionality; rewards compact representations when quality is comparable."},
+        "num_pairs": {"higher_is_better": true, "coefficient": 0.05, "description": "Number of evaluated sentence pairs in the slice, used as a coverage check."}
       },
       "results": {
         "embeddinggemma_gguf": {
@@ -109,14 +117,16 @@
       "weight": 0.16,
       "primary_metric": "spearman_768",
       "metrics": {
-        "spearman_768": {"higher_is_better": true, "coefficient": 1.0},
-        "spearman_128": {"higher_is_better": true, "coefficient": 0.3},
+        "spearman_768": {"higher_is_better": true, "coefficient": 1.0, "description": "Rank correlation between gold similarity scores and full-dimensional cosine similarity."},
+        "spearman_128": {"higher_is_better": true, "coefficient": 0.3, "description": "Rank correlation after truncating embeddings to the first 128 dimensions, checking compact embedding robustness."},
+        "balanced_band_spearman_768": {"higher_is_better": true, "coefficient": 0.25, "description": "Average full-dimensional rank correlation within low-score and high-score halves; catches methods that only rank the dominant score band well."},
+        "balanced_band_spearman_128": {"higher_is_better": true, "coefficient": 0.1, "description": "Average 128-dimensional rank correlation within low-score and high-score halves; checks compact robustness across score ranges."},
         "pearson_768": {"higher_is_better": true, "coefficient": 0.4, "description": "Linear correlation between gold STS scores and full-dimensional cosine similarity; catches methods that preserve rank but distort score calibration."},
         "pearson_128": {"higher_is_better": true, "coefficient": 0.15, "description": "Linear correlation between gold STS scores and truncated 128-dimensional cosine similarity; checks compact-embedding calibration robustness."},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.2},
-        "model_size_MB": {"higher_is_better": false, "coefficient": -0.1},
-        "embedding_dim": {"higher_is_better": false, "coefficient": -0.05},
-        "num_pairs": {"higher_is_better": true, "coefficient": 0.05}
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.2, "description": "Model parameter count in millions; keeps gains from coming only from much larger models."},
+        "model_size_MB": {"higher_is_better": false, "coefficient": -0.1, "description": "Serialized model size in megabytes; constrains storage footprint independently of hardware speed."},
+        "embedding_dim": {"higher_is_better": false, "coefficient": -0.05, "description": "Embedding dimensionality; rewards compact representations when quality is comparable."},
+        "num_pairs": {"higher_is_better": true, "coefficient": 0.05, "description": "Number of evaluated sentence pairs in the slice, used as a coverage check."}
       },
       "results": {
         "embeddinggemma_gguf": {
@@ -135,14 +145,16 @@
       "weight": 0.16,
       "primary_metric": "spearman_768",
       "metrics": {
-        "spearman_768": {"higher_is_better": true, "coefficient": 1.0},
-        "spearman_128": {"higher_is_better": true, "coefficient": 0.3},
+        "spearman_768": {"higher_is_better": true, "coefficient": 1.0, "description": "Rank correlation between gold similarity scores and full-dimensional cosine similarity."},
+        "spearman_128": {"higher_is_better": true, "coefficient": 0.3, "description": "Rank correlation after truncating embeddings to the first 128 dimensions, checking compact embedding robustness."},
+        "balanced_band_spearman_768": {"higher_is_better": true, "coefficient": 0.25, "description": "Average full-dimensional rank correlation within low-score and high-score halves; catches methods that only rank the dominant score band well."},
+        "balanced_band_spearman_128": {"higher_is_better": true, "coefficient": 0.1, "description": "Average 128-dimensional rank correlation within low-score and high-score halves; checks compact robustness across score ranges."},
         "pearson_768": {"higher_is_better": true, "coefficient": 0.4, "description": "Linear correlation between gold STS scores and full-dimensional cosine similarity; catches methods that preserve rank but distort score calibration."},
         "pearson_128": {"higher_is_better": true, "coefficient": 0.15, "description": "Linear correlation between gold STS scores and truncated 128-dimensional cosine similarity; checks compact-embedding calibration robustness."},
-        "param_count_M": {"higher_is_better": false, "coefficient": -0.2},
-        "model_size_MB": {"higher_is_better": false, "coefficient": -0.1},
-        "embedding_dim": {"higher_is_better": false, "coefficient": -0.05},
-        "num_pairs": {"higher_is_better": true, "coefficient": 0.05}
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.2, "description": "Model parameter count in millions; keeps gains from coming only from much larger models."},
+        "model_size_MB": {"higher_is_better": false, "coefficient": -0.1, "description": "Serialized model size in megabytes; constrains storage footprint independently of hardware speed."},
+        "embedding_dim": {"higher_is_better": false, "coefficient": -0.05, "description": "Embedding dimensionality; rewards compact representations when quality is comparable."},
+        "num_pairs": {"higher_is_better": true, "coefficient": 0.05, "description": "Number of evaluated sentence pairs in the slice, used as a coverage check."}
       },
       "results": {
         "embeddinggemma_gguf": {

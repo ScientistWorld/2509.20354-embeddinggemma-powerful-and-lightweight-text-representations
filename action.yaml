@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Improvements: hidden disjoint test subset, artifact-label trust removed, balanced-band Spearman metrics added, reference metric descriptions completed. Notes: constraint metadata is still self-reported; see DESIGN_NOTES.md."
