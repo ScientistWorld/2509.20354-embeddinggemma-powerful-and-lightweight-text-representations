@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-13 06:08] - secondary_claims
+- Added a new Banking77Classification experiment plan and implementation to extend coverage beyond STS-style tasks.
+- The experiment uses the released EmbeddingGemma GGUF method to emit train/test embeddings and a method-independent evaluator to score classification accuracy.
+- Submitting a CPU job to regenerate artifacts and scores; milestone remains `secondary_claims` until the job result is available.
+
 ### [2026-06-13 04:52] - core_claim_plus
 - Confirmed the existing six-task STS-family reproduction validates with `python validate.py --compare`.
 - Tightened the artifact contract so method and baseline outputs no longer need to carry gold similarity labels; evaluation now owns labels for configured tasks.

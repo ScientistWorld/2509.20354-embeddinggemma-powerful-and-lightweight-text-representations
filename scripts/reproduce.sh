@@ -21,5 +21,6 @@ cd "$ROOT_DIR"
 export PYTHONPATH="$ROOT_DIR:${PYTHONPATH:-}"
 
 bash scripts/baseline.sh "${1:-0}" stsbenchmark
+bash scripts/baseline.sh "${1:-0}" banking77
 bash scripts/method.sh "${1:-0}" all
 bash scripts/evaluate.sh

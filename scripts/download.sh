@@ -9,8 +9,8 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: 0.34 GB
-# Estimated disk usage after extraction: 0.34 GB
+# Estimated total download size: 0.35 GB
+# Estimated disk usage after extraction: 0.35 GB
 #
 # This script downloads to workspace-local paths so a future user with
 # just the repository can fetch everything needed for offline jobs.
@@ -26,6 +26,7 @@ mkdir -p \
   data/downloads/sts13-sts \
   data/downloads/sts14-sts \
   data/downloads/sts15-sts \
+  data/downloads/banking77 \
   data/downloads/embeddinggemma-300M-GGUF
 
 if [ ! -e data/downloads/stsbenchmark-sts/test.jsonl.gz ]; then
@@ -62,6 +63,18 @@ if [ ! -e data/downloads/sts15-sts/test.jsonl.gz ]; then
   curl -L --fail \
     -o data/downloads/sts15-sts/test.jsonl.gz \
     https://huggingface.co/datasets/mteb/sts15-sts/resolve/main/test.jsonl.gz
+fi
+
+if [ ! -e data/downloads/banking77/train.jsonl ]; then
+  curl -L --fail \
+    -o data/downloads/banking77/train.jsonl \
+    https://huggingface.co/datasets/mteb/banking77/resolve/main/train.jsonl
+fi
+
+if [ ! -e data/downloads/banking77/test.jsonl ]; then
+  curl -L --fail \
+    -o data/downloads/banking77/test.jsonl \
+    https://huggingface.co/datasets/mteb/banking77/resolve/main/test.jsonl
 fi
 
 if [ ! -e data/downloads/embeddinggemma-300M-GGUF/embeddinggemma-300M-Q8_0.gguf ]; then

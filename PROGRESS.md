@@ -28,10 +28,12 @@
 - Continuation audit restored the milestone to `secondary_claims` because the environment measures both the core compact-model quality claim and the secondary low-dimensional truncation claim (`spearman_128`) across the six configured tasks.
 - Job `d5798f75-874` completed all six tasks with label-free method artifacts, but initially produced a false STSBenchmark score of 52.88 because raw STSBenchmark `sid` values are duplicated. After fixing row IDs and evaluator compatibility handling, local re-evaluation restores STSBenchmark to 84.86 Spearman at 768 dimensions and 84.15 at 128 dimensions.
 - Job `5e70be3e-542` reran the full CPU reproduction inside the container after the duplicate-ID fix. It regenerated all six method artifacts without embedded gold labels, verified unique composite IDs for each task, and passed `python validate.py --compare` with the restored STSBenchmark score.
+- Added Banking77Classification as a new paper-reported MTEB English task type. The dataset is downloaded from `mteb/banking77`; the method writes frozen train/test embeddings and `eval/` fits a deterministic logistic-regression classifier without importing from `method/`.
 
 ## Remaining
 
 - Reproduce more of the paper's full MTEB English table beyond STS-style tasks.
+- Run the new Banking77Classification CPU reproduction job and compare its accuracy against the paper's 91.45 reference.
 - Add multilingual and code retrieval experiments.
 - Compare against the official bf16 checkpoint if license-gated access becomes available.
 - Reproduce more training and ablation claims; the current environment validates released-model inference behavior, compactness constraints, and low-dimensional truncation behavior.
