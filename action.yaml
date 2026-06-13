@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
-test: true
-milestone: core_claim_plus
-notes: "Run added STS12, STS13, STS14, and STS15 MTEB English semantic-similarity experiments with the released EmbeddingGemma GGUF Q8 artifact, then evaluate all available method artifacts."
+test: false
+milestone: secondary_claims
+notes: "Reproduced EmbeddingGemma GGUF Q8 on six paper-reported English STS-style MTEB tasks with 768d and 128d scoring plus compactness constraints; validation passes."

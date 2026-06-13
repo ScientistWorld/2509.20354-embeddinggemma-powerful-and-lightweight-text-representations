@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -14,6 +14,12 @@
 - EmbeddingGemma GGUF reached 80.17 Spearman at 768 dimensions versus the paper's 81.37, and 79.53 Spearman using the first 128 dimensions.
 - Added STS12, STS13, STS14, and STS15 as additional paper-reported English STS tasks; job pending before claiming any higher milestone.
 
+### [2026-06-13 04:43] - secondary_claims
+- Job `28b96661-9c7` completed STS12, STS13, STS14, and STS15 using the released EmbeddingGemma GGUF Q8 artifact.
+- The reusable scorer now covers six paper-reported English STS-style MTEB tasks: STSBenchmark, SICK-R, STS12, STS13, STS14, and STS15.
+- Reproduced the secondary compact-embedding behavior across these tasks by scoring both full 768-dimensional embeddings and first-128-dimensional truncated embeddings under fixed 308M parameter and 318 MB Q8 artifact constraints.
+- `python validate.py --compare` passes for all reproduced experiments.
+
 ### [2026-06-13 04:15] - method_runs
 - Ran the released EmbeddingGemma 300M GGUF Q8 model end-to-end on STSBenchmark artifacts.
 - Wrote reusable embedding JSONL outputs and evaluated them without importing from `method/`.
@@ -24,4 +30,4 @@
 - Included compactness constraints in scoring: 308M parameters, 318 MB Q8 GGUF artifact, 768-dimensional full embeddings, and 128-dimensional truncated scoring.
 
 ## Stop Justification
-- Not stopped. Additional STS12-STS15 expansion is pending a compute job.
+- Stopped at `secondary_claims`. The environment is usable and validated on six paper-reported English STS tasks, but full reproduction would require substantially more MTEB coverage, multilingual/code tasks, training ablations, and official gated model artifacts.

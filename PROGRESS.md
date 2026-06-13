@@ -8,6 +8,7 @@
 - Added a hashing baseline to verify the evaluation task is non-trivial.
 - Packaged `scripts/reproduce.sh` so it runs the baseline, runs the method, and writes the paper-comparable method score.
 - Extended the same method/evaluation format to SICK-R, a second paper-reported MTEB English sentence relatedness task.
+- Expanded the reusable method/evaluation format to STS12, STS13, STS14, and STS15, giving six paper-reported English STS-style tasks in the gym.
 
 ## Results
 
@@ -16,10 +17,19 @@
 - Job `69c2a1fe-0a7` completed the full STSBenchmark test split. EmbeddingGemma GGUF reached 84.86 Spearman at 768 dimensions and 84.15 at 128 dimensions on all 1,379 pairs. The paper reports 88.16 on STSBenchmark and 83.3 for the English STS task type at 128 dimensions.
 - Re-scoring the full-run hash baseline artifact gives 47.94 Spearman at 768 dimensions and 14.91 at 128 dimensions, confirming the task is non-trivial and the method's result is not within baseline noise.
 - Job `c03c3375-521` completed SICK-R. EmbeddingGemma GGUF reached 80.17 Spearman at 768 dimensions and 79.53 at 128 dimensions on all 9,927 pairs. The paper reports 81.37 on SICK-R.
+- Job `28b96661-9c7` completed four more paper-reported English STS tasks:
+  - STS12: 74.76 Spearman at 768 dimensions and 75.36 at 128 dimensions on 3,108 pairs; paper reports 79.32 at 768 dimensions.
+  - STS13: 83.38 Spearman at 768 dimensions and 80.61 at 128 dimensions on 1,500 pairs; paper reports 86.42 at 768 dimensions.
+  - STS14: 79.06 Spearman at 768 dimensions and 77.57 at 128 dimensions on 3,750 pairs; paper reports 83.67 at 768 dimensions.
+  - STS15: 87.59 Spearman at 768 dimensions and 86.88 at 128 dimensions on 3,000 pairs; paper reports 89.35 at 768 dimensions.
+- `python validate.py --compare` passes with all six reproduced experiments and confirms evaluation separation from `method/`.
 
 ## Remaining
 
-- Run the pending STS12, STS13, STS14, and STS15 job and compare against the paper's reported 79.32, 86.42, 83.67, and 89.35 scores.
+- Reproduce more of the paper's full MTEB English table beyond STS-style tasks.
+- Add multilingual and code retrieval experiments.
+- Compare against the official bf16 checkpoint if license-gated access becomes available.
+- Reproduce more training and ablation claims; the current environment validates released-model inference behavior, compactness constraints, and low-dimensional truncation behavior.
 
 ## Issues
 

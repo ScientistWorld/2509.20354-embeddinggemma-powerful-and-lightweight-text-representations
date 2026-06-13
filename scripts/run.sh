@@ -17,9 +17,6 @@ export PYTHONPATH="$ROOT_DIR:${PYTHONPATH:-}"
 
 LIMIT="${LIMIT:-0}"
 
-# Continuation job: STSBenchmark and SICK-R were already reproduced; generate
-# the remaining added STS artifacts and then score all available method artifacts.
-for task in sts12 sts13 sts14 sts15; do
-  bash scripts/method.sh "$LIMIT" "$task"
-done
-bash scripts/evaluate.sh
+# Default job entry point: run the packaged end-to-end reproduction for all
+# configured tasks, then score the generated artifacts.
+bash scripts/reproduce.sh "$LIMIT"
