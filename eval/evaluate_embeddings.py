@@ -69,7 +69,7 @@ def task_from_dataset(dataset: str | None) -> str | None:
     return None
 
 
-def load_reference_labels(metadata: dict, path: Path) -> dict[str, float]:
+def load_reference_rows(metadata: dict, path: Path) -> list[dict]:
     task = metadata.get("task") or task_from_dataset(metadata.get("dataset")) or task_from_path(path)
     dataset = metadata.get("dataset")
     if task in TASKS:
@@ -78,7 +78,7 @@ def load_reference_labels(metadata: dict, path: Path) -> dict[str, float]:
         rows = load_stsbenchmark(dataset)
     else:
         raise ValueError("Artifact examples do not include scores and metadata has no task or dataset label source.")
-    return {row["id"]: float(row["score"]) for row in rows}
+    return rows
 
 
 def evaluate_artifact(path: Path) -> tuple[str, str, dict[str, float]]:
@@ -100,13 +100,18 @@ def evaluate_artifact(path: Path) -> tuple[str, str, dict[str, float]]:
     if all("score" in item for item in examples):
         labels = [float(item["score"]) for item in examples]
     else:
-        reference_labels = load_reference_labels(metadata, path)
-        labels = []
-        for item in examples:
-            item_id = str(item["id"])
-            if item_id not in reference_labels:
-                raise KeyError(f"Artifact {path} contains unknown example id {item_id!r}")
-            labels.append(reference_labels[item_id])
+        reference_rows = load_reference_rows(metadata, path)
+        reference_labels = {row["id"]: float(row["score"]) for row in reference_rows}
+        example_ids = [str(item["id"]) for item in examples]
+        if len(reference_labels) == len(reference_rows) and all(item_id in reference_labels for item_id in example_ids):
+            labels = [reference_labels[item_id] for item_id in example_ids]
+        elif len(examples) == len(reference_rows) and example_ids == [
+            str(row.get("source_id", row["id"])) for row in reference_rows
+        ]:
+            labels = [float(row["score"]) for row in reference_rows]
+        else:
+            missing = [item_id for item_id in example_ids if item_id not in reference_labels]
+            raise KeyError(f"Artifact {path} contains unknown or duplicated ids; first missing ids: {missing[:5]}")
 
     method = metadata.get("method", path.parent.name)
     task = metadata.get("task") or task_from_dataset(metadata.get("dataset")) or task_from_path(path)

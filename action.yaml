@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Continuation audit restored secondary_claims. Regenerate six-task EmbeddingGemma GGUF STS artifacts with label-free method outputs, then run validate.py --compare in the container."
+notes: "Rerun the six-task EmbeddingGemma GGUF reproduction after fixing duplicate STSBenchmark source IDs and evaluator legacy-artifact handling; regenerate clean label-free artifacts and run validate.py --compare."

@@ -43,9 +43,11 @@ def load_stsbenchmark(path: str | Path = DEFAULT_TEST_PATH, limit: int | None = 
     with gzip.open(path, "rt", encoding="utf-8") as f:
         for index, line in enumerate(f):
             item = json.loads(line)
+            source_id = str(item.get("sid", index))
             rows.append(
                 {
-                    "id": item.get("sid", str(index)),
+                    "id": f"{index}:{source_id}",
+                    "source_id": source_id,
                     "score": float(item["score"]),
                     "sentence1": item["sentence1"],
                     "sentence2": item["sentence2"],
