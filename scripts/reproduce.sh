@@ -20,6 +20,6 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 export PYTHONPATH="$ROOT_DIR:${PYTHONPATH:-}"
 
-bash scripts/baseline.sh "${1:-0}"
-bash scripts/method.sh "${1:-0}"
+bash scripts/baseline.sh "${1:-0}" stsbenchmark
+bash scripts/method.sh "${1:-0}" all
 bash scripts/evaluate.sh

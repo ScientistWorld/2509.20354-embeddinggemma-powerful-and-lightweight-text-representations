@@ -7,6 +7,7 @@
 - Implemented a reusable STSBenchmark evaluator that reads embedding artifacts and does not import from `method/`.
 - Added a hashing baseline to verify the evaluation task is non-trivial.
 - Packaged `scripts/reproduce.sh` so it runs the baseline, runs the method, and writes the paper-comparable method score.
+- Extended the same method/evaluation format to SICK-R, a second paper-reported MTEB English sentence relatedness task.
 
 ## Results
 
@@ -17,7 +18,7 @@
 
 ## Remaining
 
-- Higher milestones would require adding more of the MTEB English, multilingual, code, XOR-Retrieve, or XTREME-UP benchmark suite. Those are outside the current minimum environment, but `scripts/reproduce.sh 0` now provides a working end-to-end reproduction for the core STSBenchmark claim.
+- Run the pending SICK-R job and compare against the paper's reported 81.37 score. If successful, update `scores.json` and claim `core_claim_plus`.
 
 ## Issues
 

@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-from data.stsbenchmark import DEFAULT_TEST_PATH, load_stsbenchmark
+from data.stsbenchmark import DEFAULT_TEST_PATH, TASKS, load_stsbenchmark, load_task
 
 
 TOKEN_RE = re.compile(r"[A-Za-z0-9']+")
@@ -14,8 +14,9 @@ TOKEN_RE = re.compile(r"[A-Za-z0-9']+")
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Hashing bag-of-words STS baseline.")
-    parser.add_argument("--data", default=str(DEFAULT_TEST_PATH))
-    parser.add_argument("--output", default="/home/user/outputs/hash_baseline/stsbenchmark_embeddings.jsonl")
+    parser.add_argument("--task", choices=sorted(TASKS), default="stsbenchmark")
+    parser.add_argument("--data", default=None)
+    parser.add_argument("--output", default=None)
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--dim", type=int, default=768)
     return parser.parse_args()
@@ -37,8 +38,15 @@ def embed(text: str, dim: int) -> list[float]:
 
 def main() -> None:
     args = parse_args()
-    rows = load_stsbenchmark(args.data, limit=args.limit or None)
-    output_path = Path(args.output)
+    if args.data is None:
+        rows, task_spec = load_task(args.task, limit=args.limit or None)
+    else:
+        rows = load_stsbenchmark(args.data, limit=args.limit or None)
+        task_spec = {
+            "dataset": str(DEFAULT_TEST_PATH if args.data is None else args.data),
+            "experiment": f"{args.task}_semantic_similarity",
+        }
+    output_path = Path(args.output or f"/home/user/outputs/hash_baseline/{args.task}_embeddings.jsonl")
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     metadata = {
@@ -46,7 +54,9 @@ def main() -> None:
         "parameter_count_M": 0.0,
         "model_size_MB": 0.0,
         "embedding_dim": args.dim,
-        "dataset": "mteb/stsbenchmark-sts test",
+        "dataset": task_spec["dataset"],
+        "experiment": task_spec["experiment"],
+        "task": args.task,
         "num_pairs": len(rows),
     }
     with output_path.open("w", encoding="utf-8") as f:

@@ -16,4 +16,8 @@ cd "$ROOT_DIR"
 export PYTHONPATH="$ROOT_DIR:${PYTHONPATH:-}"
 
 LIMIT="${LIMIT:-0}"
-bash scripts/reproduce.sh "$LIMIT"
+
+# Continuation job: STSBenchmark was already reproduced; generate the added
+# SICK-R artifact and then score all available method artifacts.
+bash scripts/method.sh "$LIMIT" sickr
+bash scripts/evaluate.sh

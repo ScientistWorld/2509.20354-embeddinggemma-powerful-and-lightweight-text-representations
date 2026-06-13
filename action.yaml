@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: submit
 gpus: 0
-test: false
+test: true
 milestone: core_claim
-notes: "Core claim reproduced on full STSBenchmark with the released EmbeddingGemma GGUF Q8 artifact; validation passes and the environment is packaged."
+notes: "Run the added SICK-R MTEB English sentence-relatedness experiment with the released EmbeddingGemma GGUF Q8 artifact, then evaluate all available method artifacts."

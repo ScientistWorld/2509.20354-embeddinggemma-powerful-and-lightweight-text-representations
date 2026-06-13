@@ -20,4 +20,5 @@ cd "$ROOT_DIR"
 export PYTHONPATH="$ROOT_DIR:${PYTHONPATH:-}"
 
 LIMIT="${1:-0}"
-python baseline/hash_sts_baseline.py --limit "$LIMIT"
+TASK="${2:-stsbenchmark}"
+python baseline/hash_sts_baseline.py --task "$TASK" --limit "$LIMIT"

@@ -51,7 +51,7 @@ def cosine(a: list[float], b: list[float], dim: int | None = None) -> float:
     return dot / denom if denom else 0.0
 
 
-def evaluate_artifact(path: Path) -> tuple[str, dict[str, float]]:
+def evaluate_artifact(path: Path) -> tuple[str, str, dict[str, float]]:
     metadata: dict = {}
     labels: list[float] = []
     sims_768: list[float] = []
@@ -68,7 +68,8 @@ def evaluate_artifact(path: Path) -> tuple[str, dict[str, float]]:
             sims_128.append(cosine(item["embedding1"], item["embedding2"], dim=128))
 
     method = metadata.get("method", path.parent.name)
-    return method, {
+    experiment = metadata.get("experiment", "stsbenchmark_semantic_similarity")
+    return experiment, method, {
         "spearman_768": 100.0 * spearman(labels, sims_768),
         "spearman_128": 100.0 * spearman(labels, sims_128),
         "embedding_dim": float(metadata.get("embedding_dim", 0.0)),
@@ -80,18 +81,12 @@ def evaluate_artifact(path: Path) -> tuple[str, dict[str, float]]:
 
 def main() -> None:
     args = parse_args()
-    results: dict[str, dict[str, float]] = {}
+    experiments: dict[str, dict[str, dict[str, float]]] = {}
     for input_path in args.inputs:
-        method, metrics = evaluate_artifact(Path(input_path))
-        results[method] = metrics
+        experiment, method, metrics = evaluate_artifact(Path(input_path))
+        experiments.setdefault(experiment, {"results": {}})["results"][method] = metrics
 
-    scores = {
-        "experiments": {
-            "stsbenchmark_semantic_similarity": {
-                "results": results,
-            }
-        }
-    }
+    scores = {"experiments": experiments}
     output_path = Path(args.output)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(json.dumps(scores, indent=2, sort_keys=True) + "\n", encoding="utf-8")

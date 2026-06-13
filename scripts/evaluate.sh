@@ -31,7 +31,15 @@ mkdir -p scoring
 if [ "$#" -gt 0 ]; then
   INPUTS=("$@")
 else
-  INPUTS=(outputs/embeddinggemma_gguf/stsbenchmark_embeddings.jsonl)
+  INPUTS=()
+  for artifact in \
+    outputs/embeddinggemma_gguf/stsbenchmark_embeddings.jsonl \
+    outputs/embeddinggemma_gguf/sickr_embeddings.jsonl
+  do
+    if [ -e "$artifact" ]; then
+      INPUTS+=("$artifact")
+    fi
+  done
 fi
 
 if [ "${#INPUTS[@]}" -eq 0 ]; then
