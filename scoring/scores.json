@@ -3,10 +3,14 @@
     "sickr_semantic_relatedness": {
       "results": {
         "embeddinggemma_gguf": {
+          "balanced_band_spearman_128": 68.03447038508071,
+          "balanced_band_spearman_768": 69.11639153158146,
           "embedding_dim": 768.0,
           "model_size_MB": 318.0,
           "num_pairs": 9927.0,
           "param_count_M": 308.0,
+          "pearson_128": 82.32250383902768,
+          "pearson_768": 83.51222725661907,
           "spearman_128": 79.52848575347792,
           "spearman_768": 80.17152093329412
         }
@@ -15,23 +19,31 @@
     "sts12_semantic_similarity": {
       "results": {
         "embeddinggemma_gguf": {
+          "balanced_band_spearman_128": 57.328525996167315,
+          "balanced_band_spearman_768": 57.6729462157068,
           "embedding_dim": 768.0,
           "model_size_MB": 318.0,
           "num_pairs": 3108.0,
           "param_count_M": 308.0,
-          "spearman_128": 75.35551600429471,
-          "spearman_768": 74.76126915018733
+          "pearson_128": 80.25556785356532,
+          "pearson_768": 80.2964581027123,
+          "spearman_128": 75.35887742716312,
+          "spearman_768": 74.7612367540728
         }
       }
     },
     "sts13_semantic_similarity": {
       "results": {
         "embeddinggemma_gguf": {
+          "balanced_band_spearman_128": 51.50247323632053,
+          "balanced_band_spearman_768": 57.82796353755817,
           "embedding_dim": 768.0,
           "model_size_MB": 318.0,
           "num_pairs": 1500.0,
           "param_count_M": 308.0,
-          "spearman_128": 80.61276222338307,
+          "pearson_128": 77.92447034794299,
+          "pearson_768": 82.81582912847357,
+          "spearman_128": 80.61276229503889,
           "spearman_768": 83.38157929505748
         }
       }
@@ -39,10 +51,14 @@
     "sts14_semantic_similarity": {
       "results": {
         "embeddinggemma_gguf": {
+          "balanced_band_spearman_128": 57.37488006747128,
+          "balanced_band_spearman_768": 59.16351567062305,
           "embedding_dim": 768.0,
           "model_size_MB": 318.0,
           "num_pairs": 3750.0,
           "param_count_M": 308.0,
+          "pearson_128": 79.11731769608072,
+          "pearson_768": 81.69157904943849,
           "spearman_128": 77.57004886727404,
           "spearman_768": 79.06476556281133
         }
@@ -51,22 +67,30 @@
     "sts15_semantic_similarity": {
       "results": {
         "embeddinggemma_gguf": {
+          "balanced_band_spearman_128": 70.49878783811519,
+          "balanced_band_spearman_768": 71.6668745287758,
           "embedding_dim": 768.0,
           "model_size_MB": 318.0,
           "num_pairs": 3000.0,
           "param_count_M": 308.0,
-          "spearman_128": 86.87841717016595,
-          "spearman_768": 87.58840966088404
+          "pearson_128": 85.49876295647373,
+          "pearson_768": 86.99600452366425,
+          "spearman_128": 86.87841723773806,
+          "spearman_768": 87.58840932026241
         }
       }
     },
     "stsbenchmark_semantic_similarity": {
       "results": {
         "embeddinggemma_gguf": {
+          "balanced_band_spearman_128": 65.48351349484545,
+          "balanced_band_spearman_768": 66.80101554921832,
           "embedding_dim": 768.0,
           "model_size_MB": 318.0,
           "num_pairs": 1379.0,
           "param_count_M": 308.0,
+          "pearson_128": 82.62380582285783,
+          "pearson_768": 84.45405132859925,
           "spearman_128": 84.14512683805371,
           "spearman_768": 84.86342854784087
         }

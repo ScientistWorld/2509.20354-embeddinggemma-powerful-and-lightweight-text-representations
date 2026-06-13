@@ -30,17 +30,38 @@ def rankdata(values: list[float]) -> list[float]:
 
 
 def spearman(x: list[float], y: list[float]) -> float:
-    rx = rankdata(x)
-    ry = rankdata(y)
-    mean_x = sum(rx) / len(rx)
-    mean_y = sum(ry) / len(ry)
-    centered_x = [value - mean_x for value in rx]
-    centered_y = [value - mean_y for value in ry]
+    return pearson(rankdata(x), rankdata(y))
+
+
+def pearson(x: list[float], y: list[float]) -> float:
+    mean_x = sum(x) / len(x)
+    mean_y = sum(y) / len(y)
+    centered_x = [value - mean_x for value in x]
+    centered_y = [value - mean_y for value in y]
     dot_xy = sum(a * b for a, b in zip(centered_x, centered_y, strict=True))
     dot_xx = sum(a * a for a in centered_x)
     dot_yy = sum(b * b for b in centered_y)
     denom = math.sqrt(dot_xx * dot_yy)
     return dot_xy / denom if denom else 0.0
+
+
+def median(values: list[float]) -> float:
+    sorted_values = sorted(values)
+    midpoint = len(sorted_values) // 2
+    if len(sorted_values) % 2:
+        return sorted_values[midpoint]
+    return (sorted_values[midpoint - 1] + sorted_values[midpoint]) / 2.0
+
+
+def balanced_band_spearman(labels: list[float], sims: list[float]) -> float:
+    threshold = median(labels)
+    low = [(label, sim) for label, sim in zip(labels, sims, strict=True) if label <= threshold]
+    high = [(label, sim) for label, sim in zip(labels, sims, strict=True) if label > threshold]
+    if len(low) < 2 or len(high) < 2:
+        return spearman(labels, sims)
+    low_labels, low_sims = zip(*low, strict=True)
+    high_labels, high_sims = zip(*high, strict=True)
+    return (spearman(list(low_labels), list(low_sims)) + spearman(list(high_labels), list(high_sims))) / 2.0
 
 
 def cosine(a: list[float], b: list[float], dim: int | None = None) -> float:
@@ -120,6 +141,10 @@ def evaluate_artifact(path: Path) -> tuple[str, str, dict[str, float]]:
     return experiment, method, {
         "spearman_768": 100.0 * spearman(labels, sims_768),
         "spearman_128": 100.0 * spearman(labels, sims_128),
+        "balanced_band_spearman_768": 100.0 * balanced_band_spearman(labels, sims_768),
+        "balanced_band_spearman_128": 100.0 * balanced_band_spearman(labels, sims_128),
+        "pearson_768": 100.0 * pearson(labels, sims_768),
+        "pearson_128": 100.0 * pearson(labels, sims_128),
         "embedding_dim": float(metadata.get("embedding_dim", 0.0)),
         "param_count_M": float(metadata.get("parameter_count_M", 0.0)),
         "model_size_MB": float(metadata.get("model_size_MB", 0.0)),
