@@ -15,10 +15,11 @@
 - Job `0873485c-97d` completed a 128-pair STSBenchmark smoke test. EmbeddingGemma GGUF reached 86.57 Spearman at 768 dimensions and 86.17 at 128 dimensions; the hash baseline reached 19.28 at 768 dimensions and -21.34 at 128 dimensions.
 - Job `69c2a1fe-0a7` completed the full STSBenchmark test split. EmbeddingGemma GGUF reached 84.86 Spearman at 768 dimensions and 84.15 at 128 dimensions on all 1,379 pairs. The paper reports 88.16 on STSBenchmark and 83.3 for the English STS task type at 128 dimensions.
 - Re-scoring the full-run hash baseline artifact gives 47.94 Spearman at 768 dimensions and 14.91 at 128 dimensions, confirming the task is non-trivial and the method's result is not within baseline noise.
+- Job `c03c3375-521` completed SICK-R. EmbeddingGemma GGUF reached 80.17 Spearman at 768 dimensions and 79.53 at 128 dimensions on all 9,927 pairs. The paper reports 81.37 on SICK-R.
 
 ## Remaining
 
-- Run the pending SICK-R job and compare against the paper's reported 81.37 score. If successful, update `scores.json` and claim `core_claim_plus`.
+- Run the pending STS12, STS13, STS14, and STS15 job and compare against the paper's reported 79.32, 86.42, 83.67, and 89.35 scores.
 
 ## Issues
 

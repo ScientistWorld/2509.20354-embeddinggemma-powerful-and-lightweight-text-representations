@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: core_claim
-notes: "Run the added SICK-R MTEB English sentence-relatedness experiment with the released EmbeddingGemma GGUF Q8 artifact, then evaluate all available method artifacts."
+milestone: core_claim_plus
+notes: "Run added STS12, STS13, STS14, and STS15 MTEB English semantic-similarity experiments with the released EmbeddingGemma GGUF Q8 artifact, then evaluate all available method artifacts."

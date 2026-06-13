@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Progress Log
 
@@ -8,6 +8,11 @@
 - Audited the prior workspace after milestone reset to `method_runs`.
 - Confirmed the implementation uses the released EmbeddingGemma model artifact for real embedding computation, the evaluator reads saved artifacts independently, and `python validate.py --compare` passes for STSBenchmark.
 - Added SICK-R as a second paper-reported MTEB English STS-style task; job pending to compute the new artifact before claiming `core_claim_plus`.
+
+### [2026-06-13 04:27] - core_claim_plus
+- Job `c03c3375-521` completed SICK-R on 9,927 sentence pairs.
+- EmbeddingGemma GGUF reached 80.17 Spearman at 768 dimensions versus the paper's 81.37, and 79.53 Spearman using the first 128 dimensions.
+- Added STS12, STS13, STS14, and STS15 as additional paper-reported English STS tasks; job pending before claiming any higher milestone.
 
 ### [2026-06-13 04:15] - method_runs
 - Ran the released EmbeddingGemma 300M GGUF Q8 model end-to-end on STSBenchmark artifacts.
@@ -19,4 +24,4 @@
 - Included compactness constraints in scoring: 308M parameters, 318 MB Q8 GGUF artifact, 768-dimensional full embeddings, and 128-dimensional truncated scoring.
 
 ## Stop Justification
-- Not stopped. SICK-R expansion is pending a compute job.
+- Not stopped. Additional STS12-STS15 expansion is pending a compute job.

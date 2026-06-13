@@ -32,10 +32,9 @@ if [ "$#" -gt 0 ]; then
   INPUTS=("$@")
 else
   INPUTS=()
-  for artifact in \
-    outputs/embeddinggemma_gguf/stsbenchmark_embeddings.jsonl \
-    outputs/embeddinggemma_gguf/sickr_embeddings.jsonl
+  for task in stsbenchmark sickr sts12 sts13 sts14 sts15
   do
+    artifact="outputs/embeddinggemma_gguf/${task}_embeddings.jsonl"
     if [ -e "$artifact" ]; then
       INPUTS+=("$artifact")
     fi

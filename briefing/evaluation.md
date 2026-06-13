@@ -2,13 +2,13 @@
 
 ## Metrics
 
-The reproduction evaluates semantic textual similarity/relatedness on MTEB STSBenchmark and SICK-R test splits. For each sentence pair, a system writes two embedding vectors. Evaluation computes cosine similarity between the vectors and reports Spearman correlation with the human similarity score, multiplied by 100.
+The reproduction evaluates semantic textual similarity/relatedness on MTEB STSBenchmark, SICK-R, STS12, STS13, STS14, and STS15 test splits. For each sentence pair, a system writes two embedding vectors. Evaluation computes cosine similarity between the vectors and reports Spearman correlation with the human similarity score, multiplied by 100.
 
 The evaluator also reports embedding dimensionality, parameter count, model artifact size, and evaluated pair count. Higher Spearman is better. Lower parameter count, lower model size, and lower embedding dimensionality are constraints, not primary benefit metrics.
 
 ## Baselines and Targets
 
-The paper reports 88.16 on STSBenchmark and 81.37 on SICK-R for the proposed compact embedding model in its full MTEB English results. The paper also reports that 128-dimensional embeddings remain strong in aggregate MTEB English evaluation; this environment therefore evaluates both full embeddings and the first 128 dimensions.
+The paper reports 88.16 on STSBenchmark, 81.37 on SICK-R, 79.32 on STS12, 86.42 on STS13, 83.67 on STS14, and 89.35 on STS15 for the proposed compact embedding model in its full MTEB English results. The paper also reports that 128-dimensional embeddings remain strong in aggregate MTEB English evaluation; this environment therefore evaluates both full embeddings and the first 128 dimensions.
 
 The included baseline is a non-neural hashing bag-of-words embedder. It is not a paper baseline; it is included to verify that the STS task is non-trivial and that the evaluator reads method artifacts rather than generating scores internally.
 

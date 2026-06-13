@@ -15,6 +15,26 @@ TASKS = {
         "dataset": "mteb/sickr-sts test",
         "experiment": "sickr_semantic_relatedness",
     },
+    "sts12": {
+        "path": Path("/home/user/data/downloads/sts12-sts/test.jsonl.gz"),
+        "dataset": "mteb/sts12-sts test",
+        "experiment": "sts12_semantic_similarity",
+    },
+    "sts13": {
+        "path": Path("/home/user/data/downloads/sts13-sts/test.jsonl.gz"),
+        "dataset": "mteb/sts13-sts test",
+        "experiment": "sts13_semantic_similarity",
+    },
+    "sts14": {
+        "path": Path("/home/user/data/downloads/sts14-sts/test.jsonl.gz"),
+        "dataset": "mteb/sts14-sts test",
+        "experiment": "sts14_semantic_similarity",
+    },
+    "sts15": {
+        "path": Path("/home/user/data/downloads/sts15-sts/test.jsonl.gz"),
+        "dataset": "mteb/sts15-sts test",
+        "experiment": "sts15_semantic_similarity",
+    },
 }
 
 

@@ -2,7 +2,7 @@
   "experiments": {
     "stsbenchmark_semantic_similarity": {
       "description": "Semantic textual similarity on the MTEB STSBenchmark test task, with model size and dimensionality as constraints. STSBenchmark is reported in the paper's full MTEB English task table; aggregate 128d robustness is reported in Table 7.",
-      "weight": 0.5,
+      "weight": 0.2,
       "primary_metric": "spearman_768",
       "metrics": {
         "spearman_768": {"higher_is_better": true, "coefficient": 1.0},
@@ -26,7 +26,7 @@
     },
     "sickr_semantic_relatedness": {
       "description": "Semantic relatedness on the MTEB SICK-R test task, reported in the paper's full MTEB English task table.",
-      "weight": 0.5,
+      "weight": 0.16,
       "primary_metric": "spearman_768",
       "metrics": {
         "spearman_768": {"higher_is_better": true, "coefficient": 1.0},
@@ -45,6 +45,102 @@
           "model_size_MB": 578.0,
           "embedding_dim": 768.0,
           "num_pairs": 9927.0
+        }
+      }
+    },
+    "sts12_semantic_similarity": {
+      "description": "Semantic textual similarity on the MTEB STS12 test task, reported in the paper's full MTEB English task table. The 128d reference is the paper's English STS task-type aggregate.",
+      "weight": 0.16,
+      "primary_metric": "spearman_768",
+      "metrics": {
+        "spearman_768": {"higher_is_better": true, "coefficient": 1.0},
+        "spearman_128": {"higher_is_better": true, "coefficient": 0.3},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.2},
+        "model_size_MB": {"higher_is_better": false, "coefficient": -0.1},
+        "embedding_dim": {"higher_is_better": false, "coefficient": -0.05},
+        "num_pairs": {"higher_is_better": true, "coefficient": 0.05}
+      },
+      "results": {
+        "embeddinggemma_gguf": {
+          "type": "proposed",
+          "spearman_768": 79.32,
+          "spearman_128": 83.3,
+          "param_count_M": 308.0,
+          "model_size_MB": 578.0,
+          "embedding_dim": 768.0,
+          "num_pairs": 3108.0
+        }
+      }
+    },
+    "sts13_semantic_similarity": {
+      "description": "Semantic textual similarity on the MTEB STS13 test task, reported in the paper's full MTEB English task table. The 128d reference is the paper's English STS task-type aggregate.",
+      "weight": 0.16,
+      "primary_metric": "spearman_768",
+      "metrics": {
+        "spearman_768": {"higher_is_better": true, "coefficient": 1.0},
+        "spearman_128": {"higher_is_better": true, "coefficient": 0.3},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.2},
+        "model_size_MB": {"higher_is_better": false, "coefficient": -0.1},
+        "embedding_dim": {"higher_is_better": false, "coefficient": -0.05},
+        "num_pairs": {"higher_is_better": true, "coefficient": 0.05}
+      },
+      "results": {
+        "embeddinggemma_gguf": {
+          "type": "proposed",
+          "spearman_768": 86.42,
+          "spearman_128": 83.3,
+          "param_count_M": 308.0,
+          "model_size_MB": 578.0,
+          "embedding_dim": 768.0,
+          "num_pairs": 1500.0
+        }
+      }
+    },
+    "sts14_semantic_similarity": {
+      "description": "Semantic textual similarity on the MTEB STS14 test task, reported in the paper's full MTEB English task table. The 128d reference is the paper's English STS task-type aggregate.",
+      "weight": 0.16,
+      "primary_metric": "spearman_768",
+      "metrics": {
+        "spearman_768": {"higher_is_better": true, "coefficient": 1.0},
+        "spearman_128": {"higher_is_better": true, "coefficient": 0.3},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.2},
+        "model_size_MB": {"higher_is_better": false, "coefficient": -0.1},
+        "embedding_dim": {"higher_is_better": false, "coefficient": -0.05},
+        "num_pairs": {"higher_is_better": true, "coefficient": 0.05}
+      },
+      "results": {
+        "embeddinggemma_gguf": {
+          "type": "proposed",
+          "spearman_768": 83.67,
+          "spearman_128": 83.3,
+          "param_count_M": 308.0,
+          "model_size_MB": 578.0,
+          "embedding_dim": 768.0,
+          "num_pairs": 3750.0
+        }
+      }
+    },
+    "sts15_semantic_similarity": {
+      "description": "Semantic textual similarity on the MTEB STS15 test task, reported in the paper's full MTEB English task table. The 128d reference is the paper's English STS task-type aggregate.",
+      "weight": 0.16,
+      "primary_metric": "spearman_768",
+      "metrics": {
+        "spearman_768": {"higher_is_better": true, "coefficient": 1.0},
+        "spearman_128": {"higher_is_better": true, "coefficient": 0.3},
+        "param_count_M": {"higher_is_better": false, "coefficient": -0.2},
+        "model_size_MB": {"higher_is_better": false, "coefficient": -0.1},
+        "embedding_dim": {"higher_is_better": false, "coefficient": -0.05},
+        "num_pairs": {"higher_is_better": true, "coefficient": 0.05}
+      },
+      "results": {
+        "embeddinggemma_gguf": {
+          "type": "proposed",
+          "spearman_768": 89.35,
+          "spearman_128": 83.3,
+          "param_count_M": 308.0,
+          "model_size_MB": 578.0,
+          "embedding_dim": 768.0,
+          "num_pairs": 3000.0
         }
       }
     }
