@@ -12,6 +12,54 @@
         }
       }
     },
+    "sts12_semantic_similarity": {
+      "results": {
+        "embeddinggemma_gguf": {
+          "embedding_dim": 768.0,
+          "model_size_MB": 318.0,
+          "num_pairs": 3108.0,
+          "param_count_M": 308.0,
+          "spearman_128": 75.35551600429471,
+          "spearman_768": 74.76126915018733
+        }
+      }
+    },
+    "sts13_semantic_similarity": {
+      "results": {
+        "embeddinggemma_gguf": {
+          "embedding_dim": 768.0,
+          "model_size_MB": 318.0,
+          "num_pairs": 1500.0,
+          "param_count_M": 308.0,
+          "spearman_128": 80.61276222338307,
+          "spearman_768": 83.38157929505748
+        }
+      }
+    },
+    "sts14_semantic_similarity": {
+      "results": {
+        "embeddinggemma_gguf": {
+          "embedding_dim": 768.0,
+          "model_size_MB": 318.0,
+          "num_pairs": 3750.0,
+          "param_count_M": 308.0,
+          "spearman_128": 77.57004886727404,
+          "spearman_768": 79.06476556281133
+        }
+      }
+    },
+    "sts15_semantic_similarity": {
+      "results": {
+        "embeddinggemma_gguf": {
+          "embedding_dim": 768.0,
+          "model_size_MB": 318.0,
+          "num_pairs": 3000.0,
+          "param_count_M": 308.0,
+          "spearman_128": 86.87841717016595,
+          "spearman_768": 87.58840966088404
+        }
+      }
+    },
     "stsbenchmark_semantic_similarity": {
       "results": {
         "embeddinggemma_gguf": {
