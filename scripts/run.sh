@@ -11,6 +11,9 @@
 
 set -euo pipefail
 
-cd /home/user
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT_DIR"
+export PYTHONPATH="$ROOT_DIR:${PYTHONPATH:-}"
 
-bash scripts/reproduce.sh 0
+LIMIT="${LIMIT:-128}"
+bash scripts/reproduce.sh "$LIMIT"
