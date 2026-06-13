@@ -17,6 +17,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Evaluate the visible train slice of STS embedding artifacts.")
     parser.add_argument("--inputs", nargs="*", default=None, help="Embedding JSONL artifacts.")
     parser.add_argument("--discover-root", default="/home/user/outputs", help="Root containing method artifact folders.")
+    parser.add_argument("--methods-from", default="/home/user/scoring/scores.json")
     parser.add_argument("--output", default="/home/user/scoring/scores_train.json")
     return parser.parse_args()
 
@@ -134,11 +135,52 @@ def keep_in_slice(experiment: str, example_id: str) -> bool:
     return split_bucket(experiment, example_id) < TRAIN_BUCKETS
 
 
-def discover_inputs(root: Path) -> list[Path]:
+def read_artifact_identity(path: Path) -> tuple[str, str] | None:
+    metadata: dict = {}
+    try:
+        with path.open("r", encoding="utf-8") as f:
+            for line in f:
+                item = json.loads(line)
+                if item.get("type") == "metadata":
+                    metadata = item
+                    break
+    except FileNotFoundError:
+        return None
+    task = metadata.get("task") or task_from_dataset(metadata.get("dataset")) or task_from_path(path)
+    if task not in TASKS:
+        return None
+    experiment = metadata.get("experiment", TASKS[task]["experiment"])
+    method = metadata.get("method", path.parent.name)
+    return experiment, method
+
+
+def method_pairs_from_scores(path: Path) -> set[tuple[str, str]]:
+    if not path.exists():
+        return set()
+    data = json.loads(path.read_text(encoding="utf-8"))
+    experiments = data.get("experiments", data)
+    pairs: set[tuple[str, str]] = set()
+    for experiment, exp_data in experiments.items():
+        if str(experiment).startswith("_") or not isinstance(exp_data, dict):
+            continue
+        methods = exp_data.get("results", exp_data)
+        if not isinstance(methods, dict):
+            continue
+        for method in methods:
+            if not str(method).startswith("_"):
+                pairs.add((str(experiment), str(method)))
+    return pairs
+
+
+def discover_inputs(root: Path, required_pairs: set[tuple[str, str]]) -> list[Path]:
     paths = []
     for path in sorted(root.glob("*/*_embeddings.jsonl")):
-        if task_from_path(path) in TASKS:
-            paths.append(path)
+        identity = read_artifact_identity(path)
+        if identity is None:
+            continue
+        if required_pairs and identity not in required_pairs:
+            continue
+        paths.append(path)
     return paths
 
 
@@ -193,14 +235,26 @@ def evaluate_artifact(path: Path) -> tuple[str, str, dict[str, float]]:
 
 def main() -> None:
     args = parse_args()
-    input_paths = [Path(path) for path in args.inputs] if args.inputs else discover_inputs(Path(args.discover_root))
+    required_pairs = method_pairs_from_scores(Path(args.methods_from))
+    input_paths = (
+        [Path(path) for path in args.inputs]
+        if args.inputs
+        else discover_inputs(Path(args.discover_root), required_pairs)
+    )
     if not input_paths:
         raise SystemExit("No embedding artifacts found. Run a method first or pass artifact paths.")
 
     experiments: dict[str, dict[str, dict[str, float]]] = {}
+    observed_pairs: set[tuple[str, str]] = set()
     for input_path in input_paths:
         experiment, method, metrics = evaluate_artifact(input_path)
         experiments.setdefault(experiment, {"results": {}})["results"][method] = metrics
+        observed_pairs.add((experiment, method))
+
+    missing_pairs = required_pairs - observed_pairs
+    if missing_pairs:
+        formatted = ", ".join(f"{experiment}:{method}" for experiment, method in sorted(missing_pairs))
+        raise SystemExit(f"Missing train artifacts for scored methods: {formatted}")
 
     scores = {
         "_slice": SLICE,
