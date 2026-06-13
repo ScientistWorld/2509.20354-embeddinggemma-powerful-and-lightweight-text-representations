@@ -1,8 +1,5 @@
-# This iteration is complete.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Packaging audit passed: download.sh uses public executable fetches, paths match data/downloads, and validate.py passes."
+notes: "Run the new Banking77Classification CPU reproduction: generate hash baseline and EmbeddingGemma GGUF train/test embeddings, evaluate combined scores, and validate against the updated reference."
