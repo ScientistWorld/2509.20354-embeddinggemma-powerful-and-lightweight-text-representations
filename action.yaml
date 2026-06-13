@@ -27,8 +27,8 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: pending
-gpus: 1
-test: false
+action: submit
+gpus: 0
+test: true
 milestone: none
-notes: ""
+notes: "CPU test job: run hash baseline, public EmbeddingGemma Q8 GGUF on full STSBenchmark test split, then evaluate and write scoring/scores.json."
