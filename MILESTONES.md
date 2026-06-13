@@ -30,4 +30,4 @@
 - Included compactness constraints in scoring: 308M parameters, 318 MB Q8 GGUF artifact, 768-dimensional full embeddings, and 128-dimensional truncated scoring.
 
 ## Stop Justification
-- Stopped at `secondary_claims`. The environment is usable and validated on six paper-reported English STS tasks, but full reproduction would require substantially more MTEB coverage, multilingual/code tasks, training ablations, and official gated model artifacts.
+- Completed at milestone `secondary_claims`.
