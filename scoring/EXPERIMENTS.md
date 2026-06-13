@@ -23,7 +23,3 @@ This experiment evaluates sentence-pair semantic similarity on the STS14 benchma
 ## sts15_semantic_similarity
 
 This experiment evaluates sentence-pair semantic similarity on the STS15 benchmark, further testing whether the compact embedding behavior is consistent across English STS tasks.
-
-## banking77_classification
-
-This experiment evaluates whether compact embeddings separate fine-grained customer-service intents well enough for a supervised classifier trained on frozen representations. It adds a classification task type to the gym, alongside the existing sentence-similarity tasks, while continuing to record compactness and truncated-embedding constraints.

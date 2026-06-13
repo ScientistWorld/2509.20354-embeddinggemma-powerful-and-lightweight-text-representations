@@ -14,8 +14,8 @@ The included baseline is a non-neural hashing bag-of-words embedder. It is not a
 
 ## Evaluation Protocol
 
-Run `scripts/reproduce.sh` to produce method and baseline artifacts, then call `scripts/evaluate.sh`. The evaluator reads JSONL files from `outputs/*/stsbenchmark_embeddings.jsonl` and writes `scoring/scores.json`.
+Run `scripts/reproduce.sh` to produce method and baseline artifacts, then call `scripts/evaluate.sh`. The evaluator reads JSONL embedding artifacts from `outputs/*/*_embeddings.jsonl` and writes `scoring/scores.json`.
 
-By default, `scripts/evaluate.sh` scores the paper-comparable EmbeddingGemma artifacts for all configured STS-family tasks: STSBenchmark, SICK-R, STS12, STS13, STS14, and STS15. It can also score explicitly passed JSONL artifacts, such as the diagnostic hashing baseline.
+By default, `scripts/evaluate.sh` scores all available artifacts for the configured STS-family tasks: STSBenchmark, SICK-R, STS12, STS13, STS14, and STS15. It can also score explicitly passed JSONL artifacts, such as the diagnostic hashing baseline.
 
 Future systems should write the same artifact format: a metadata JSON line followed by one JSON object per sentence pair with `id`, `embedding1`, and `embedding2`. The evaluator owns the gold labels for the configured tasks; legacy artifacts that include `score` are still accepted.

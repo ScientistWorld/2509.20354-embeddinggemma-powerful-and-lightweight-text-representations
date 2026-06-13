@@ -21,8 +21,4 @@ export PYTHONPATH="$ROOT_DIR:${PYTHONPATH:-}"
 
 LIMIT="${1:-0}"
 TASK="${2:-stsbenchmark}"
-if [ "$TASK" = "banking77" ]; then
-  python baseline/hash_classification_baseline.py --task "$TASK" --limit "$LIMIT"
-else
-  python baseline/hash_sts_baseline.py --task "$TASK" --limit "$LIMIT"
-fi
+python baseline/hash_sts_baseline.py --task "$TASK" --limit "$LIMIT"

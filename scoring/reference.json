@@ -2,7 +2,7 @@
   "experiments": {
     "stsbenchmark_semantic_similarity": {
       "description": "Semantic textual similarity on the MTEB STSBenchmark test task, with model size and dimensionality as constraints. STSBenchmark is reported in the paper's full MTEB English task table; aggregate 128d robustness is reported in Table 7.",
-      "weight": 0.16,
+      "weight": 0.2,
       "primary_metric": "spearman_768",
       "metrics": {
         "spearman_768": {
@@ -70,7 +70,7 @@
     },
     "sickr_semantic_relatedness": {
       "description": "Semantic relatedness on the MTEB SICK-R test task, reported in the paper's full MTEB English task table.",
-      "weight": 0.14,
+      "weight": 0.16,
       "primary_metric": "spearman_768",
       "metrics": {
         "spearman_768": {
@@ -138,7 +138,7 @@
     },
     "sts12_semantic_similarity": {
       "description": "Semantic textual similarity on the MTEB STS12 test task, reported in the paper's full MTEB English task table. The 128d reference is the paper's English STS task-type aggregate.",
-      "weight": 0.135,
+      "weight": 0.16,
       "primary_metric": "spearman_768",
       "metrics": {
         "spearman_768": {
@@ -206,7 +206,7 @@
     },
     "sts13_semantic_similarity": {
       "description": "Semantic textual similarity on the MTEB STS13 test task, reported in the paper's full MTEB English task table. The 128d reference is the paper's English STS task-type aggregate.",
-      "weight": 0.135,
+      "weight": 0.16,
       "primary_metric": "spearman_768",
       "metrics": {
         "spearman_768": {
@@ -274,7 +274,7 @@
     },
     "sts14_semantic_similarity": {
       "description": "Semantic textual similarity on the MTEB STS14 test task, reported in the paper's full MTEB English task table. The 128d reference is the paper's English STS task-type aggregate.",
-      "weight": 0.135,
+      "weight": 0.16,
       "primary_metric": "spearman_768",
       "metrics": {
         "spearman_768": {
@@ -342,7 +342,7 @@
     },
     "sts15_semantic_similarity": {
       "description": "Semantic textual similarity on the MTEB STS15 test task, reported in the paper's full MTEB English task table. The 128d reference is the paper's English STS task-type aggregate.",
-      "weight": 0.135,
+      "weight": 0.16,
       "primary_metric": "spearman_768",
       "metrics": {
         "spearman_768": {
@@ -405,60 +405,6 @@
           "model_size_MB": 578.0,
           "embedding_dim": 768.0,
           "num_pairs": 3000.0
-        }
-      }
-    },
-    "banking77_classification": {
-      "description": "Intent classification on the MTEB Banking77Classification task, reported in the paper's full MTEB English task table. Frozen embeddings are scored with a deterministic train/test classifier protocol.",
-      "weight": 0.16,
-      "primary_metric": "accuracy_768",
-      "metrics": {
-        "accuracy_768": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Test-set classification accuracy from a deterministic classifier trained on frozen full-dimensional embeddings."
-        },
-        "accuracy_128": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Test-set classification accuracy using only the first 128 embedding dimensions."
-        },
-        "param_count_M": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Model parameter count in millions; keeps gains from coming only from much larger models."
-        },
-        "model_size_MB": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Serialized model size in megabytes; constrains storage footprint independently of hardware speed."
-        },
-        "embedding_dim": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Embedding dimensionality; rewards compact representations when quality is comparable."
-        },
-        "num_train": {
-          "higher_is_better": true,
-          "coefficient": 0.03,
-          "description": "Number of training examples embedded for the classifier protocol."
-        },
-        "num_test": {
-          "higher_is_better": true,
-          "coefficient": 0.05,
-          "description": "Number of test examples evaluated, used as a coverage check."
-        }
-      },
-      "results": {
-        "embeddinggemma_gguf": {
-          "type": "proposed",
-          "accuracy_768": 91.45,
-          "accuracy_128": 85.9,
-          "param_count_M": 308.0,
-          "model_size_MB": 578.0,
-          "embedding_dim": 768.0,
-          "num_train": 10003.0,
-          "num_test": 3080.0
         }
       }
     }

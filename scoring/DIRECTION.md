@@ -4,13 +4,13 @@
 
 This benchmark studies compact general-purpose text embeddings. The goal is to improve semantic representations while staying in a deployment-friendly size regime.
 
-## Core Contribution
+## Research Goal
 
-The paper's contribution is an efficient embedding-model recipe for a small Transformer-based encoder family. Improvements should target embedding quality, dimensional robustness, or compact deployment within that same problem setting.
+Improvements should target embedding quality, dimensional robustness, or compact deployment within the same sentence-embedding problem setting.
 
 ## Approach Scope
 
-In-bounds work includes changing the embedding training recipe, distillation signals, pooling strategy, dimensional learning strategy, data mixture, model merging strategy, or quantization-aware treatment while keeping the result a compact text embedding model.
+In-bounds work includes any method that produces fixed-size text embeddings for the same input-output contract and is evaluated on the same held-out sentence-pair tasks. The system must remain a compact, general-purpose text embedding model rather than a task-specific scorer.
 
 ## Out of Bounds
 

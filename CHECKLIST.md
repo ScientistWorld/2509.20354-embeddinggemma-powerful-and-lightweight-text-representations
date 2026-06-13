@@ -32,7 +32,6 @@
 ## Data
 - [x] Dataset acquired
 - [x] Pretrained model artifact downloaded
-- [ ] Banking77 classification job completed
 
 ## Milestones
 - [x] `method_runs`

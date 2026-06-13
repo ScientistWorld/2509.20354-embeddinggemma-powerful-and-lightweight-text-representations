@@ -28,43 +28,22 @@ export PYTHONPATH="$ROOT_DIR:${PYTHONPATH:-}"
 
 mkdir -p scoring
 
-STS_INPUTS=()
-CLASS_INPUTS=()
-
 if [ "$#" -gt 0 ]; then
-  for artifact in "$@"; do
-    case "$artifact" in
-      *_classification.jsonl) CLASS_INPUTS+=("$artifact") ;;
-      *) STS_INPUTS+=("$artifact") ;;
-    esac
-  done
+  INPUTS=("$@")
 else
+  INPUTS=()
   for task in stsbenchmark sickr sts12 sts13 sts14 sts15
   do
     artifact="outputs/embeddinggemma_gguf/${task}_embeddings.jsonl"
     if [ -e "$artifact" ]; then
-      STS_INPUTS+=("$artifact")
+      INPUTS+=("$artifact")
     fi
   done
-  artifact="outputs/embeddinggemma_gguf/banking77_classification.jsonl"
-  if [ -e "$artifact" ]; then
-    CLASS_INPUTS+=("$artifact")
-  fi
 fi
 
-if [ "${#STS_INPUTS[@]}" -eq 0 ] && [ "${#CLASS_INPUTS[@]}" -eq 0 ]; then
+if [ "${#INPUTS[@]}" -eq 0 ]; then
   echo "No embedding artifacts found. Run scripts/reproduce.sh first or pass artifact paths." >&2
   exit 1
 fi
 
-PARTS=()
-if [ "${#STS_INPUTS[@]}" -gt 0 ]; then
-  python eval/evaluate_embeddings.py --inputs "${STS_INPUTS[@]}" --output tmp/sts_scores.json
-  PARTS+=("tmp/sts_scores.json")
-fi
-if [ "${#CLASS_INPUTS[@]}" -gt 0 ]; then
-  python eval/evaluate_classification.py --inputs "${CLASS_INPUTS[@]}" --output tmp/classification_scores.json
-  PARTS+=("tmp/classification_scores.json")
-fi
-
-python eval/merge_scores.py --inputs "${PARTS[@]}" --output scoring/scores.json
+python eval/evaluate_embeddings.py --inputs "${INPUTS[@]}" --output scoring/scores.json

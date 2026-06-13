@@ -21,13 +21,6 @@ Tests whether the same compact embedding model reproduces additional paper-repor
 - **Metric**: `spearman_768` (higher is better)
 - **How to run**: `bash scripts/reproduce.sh` followed by `bash scripts/evaluate.sh`
 
-## Primary: banking77_classification
-
-Tests whether compact embeddings support supervised intent classification on a paper-reported English MTEB classification task.
-
-- **Metric**: `accuracy_768` (higher is better)
-- **How to run**: `bash scripts/reproduce.sh` followed by `bash scripts/evaluate.sh`
-
 ## Constraint: compact_model_budget
 
 Checks whether quality is achieved within the small-model regime targeted by the paper.
@@ -39,5 +32,5 @@ Checks whether quality is achieved within the small-model regime targeted by the
 
 Checks whether the same embeddings remain useful when scored using only the first 128 dimensions.
 
-- **Metrics**: `spearman_128` for STS tasks and `accuracy_128` for Banking77 (higher is better)
+- **Metric**: `spearman_128` (higher is better)
 - **How to run**: included in `bash scripts/evaluate.sh` for each experiment

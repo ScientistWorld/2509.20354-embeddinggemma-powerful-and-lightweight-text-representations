@@ -19,9 +19,6 @@ if [ "$TASK" = "all" ]; then
   for task in stsbenchmark sickr sts12 sts13 sts14 sts15; do
     python method/run_embeddinggemma_gguf.py --task "$task" --limit "$LIMIT"
   done
-  python method/run_embeddinggemma_classification_gguf.py --task banking77 --limit "$LIMIT"
-elif [ "$TASK" = "banking77" ]; then
-  python method/run_embeddinggemma_classification_gguf.py --task "$TASK" --limit "$LIMIT"
 else
   python method/run_embeddinggemma_gguf.py --task "$TASK" --limit "$LIMIT"
 fi

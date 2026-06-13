@@ -4,11 +4,6 @@
 
 ## Progress Log
 
-### [2026-06-13 06:08] - secondary_claims
-- Added a new Banking77Classification experiment plan and implementation to extend coverage beyond STS-style tasks.
-- The experiment uses the released EmbeddingGemma GGUF method to emit train/test embeddings and a method-independent evaluator to score classification accuracy.
-- Submitting a CPU job to regenerate artifacts and scores; milestone remains `secondary_claims` until the job result is available.
-
 ### [2026-06-13 04:52] - core_claim_plus
 - Confirmed the existing six-task STS-family reproduction validates with `python validate.py --compare`.
 - Tightened the artifact contract so method and baseline outputs no longer need to carry gold similarity labels; evaluation now owns labels for configured tasks.
@@ -28,3 +23,8 @@
 - Job `5e70be3e-542` completed the full six-task CPU rerun in the container after the duplicate-ID fix.
 - Regenerated method artifacts are label-free and have unique composite IDs for every configured task.
 - `python validate.py --compare` passed in the job, so the reproduction remains complete at `secondary_claims`.
+
+### [2026-06-13 06:13] - secondary_claims
+- Final verification removed an unrun Banking77 extension from scripts, scoring, and documentation so the gym only exposes completed experiments.
+- Verified all download URLs return HTTP 200, no committed code references `shared/`, and `eval/` remains independent from `method/`.
+- `python validate.py --compare`, shell syntax checks, and Python bytecode compilation all pass; milestone remains `secondary_claims`.

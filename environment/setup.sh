@@ -16,4 +16,4 @@
 
 set -e
 
-uv pip install --system "numpy>=1.26,<3" "llama-cpp-python>=0.3.9" "scikit-learn>=1.4,<2"
+uv pip install --system "numpy>=1.26,<3" "llama-cpp-python>=0.3.9"
