@@ -29,6 +29,6 @@
 
 action: submit
 gpus: 0
-test: true
-milestone: none
-notes: "CPU test job: verify repaired PYTHONPATH entrypoints by running hash baseline, public EmbeddingGemma Q8 GGUF on 128 STSBenchmark pairs, then evaluate and write scoring/scores.json."
+test: false
+milestone: method_runs
+notes: "Full CPU reproduction run: run hash baseline and public EmbeddingGemma Q8 GGUF on the complete STSBenchmark test split, then evaluate the method artifact for core-claim scoring."

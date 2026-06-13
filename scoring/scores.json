@@ -5,10 +5,10 @@
         "embeddinggemma_gguf": {
           "embedding_dim": 768.0,
           "model_size_MB": 318.0,
-          "num_pairs": 128.0,
+          "num_pairs": 1379.0,
           "param_count_M": 308.0,
-          "spearman_128": 86.16647530455205,
-          "spearman_768": 86.57119293915352
+          "spearman_128": 84.14512683805371,
+          "spearman_768": 84.86342854784087
         }
       }
     }
