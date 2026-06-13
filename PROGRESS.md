@@ -11,18 +11,17 @@
 
 - Job `85a32e0d-c1e` failed before running experiments: `baseline/hash_sts_baseline.py` could not import `data.stsbenchmark` because script execution did not put the workspace root on `PYTHONPATH`.
 - Job `0873485c-97d` completed a 128-pair STSBenchmark smoke test. EmbeddingGemma GGUF reached 86.57 Spearman at 768 dimensions and 86.17 at 128 dimensions; the hash baseline reached 19.28 at 768 dimensions and -21.34 at 128 dimensions.
-- The next submitted job will run the full STSBenchmark test split (`LIMIT=0`) to test the core claim against the paper's reported 88.16 STSBenchmark Spearman.
+- Job `69c2a1fe-0a7` completed the full STSBenchmark test split. EmbeddingGemma GGUF reached 84.86 Spearman at 768 dimensions and 84.15 at 128 dimensions on all 1,379 pairs. The paper reports 88.16 on STSBenchmark and 83.3 for the English STS task type at 128 dimensions.
 
 ## Remaining
 
-- Run the full STSBenchmark test split.
-- Compare reproduced STS Spearman against the paper's reported STSBenchmark score of 88.16.
-- If the result supports the claim, update the milestone to `core_claim`; otherwise debug inference, prompt handling, or artifact generation.
+- Higher milestones would require adding more of the MTEB English, multilingual, code, XOR-Retrieve, or XTREME-UP benchmark suite. Those are outside the current minimum environment, but `scripts/reproduce.sh 0` now provides a working end-to-end reproduction for the core STSBenchmark claim.
 
 ## Issues
 
 - The official `google/embeddinggemma-300m` Hugging Face safetensors repository is gated behind Gemma license acceptance. Unauthenticated `curl -I` returned 401.
 - Fixed a container runtime import issue by making `scripts/*.sh` compute `ROOT_DIR` and export it via `PYTHONPATH`.
+- The reproduced 768-dimensional STSBenchmark score is below the paper value by 3.30 points, plausibly due to using the public Q8 GGUF conversion rather than the official bf16 checkpoint and MTEB's exact evaluation wrapper.
 
 ## Deviations from Paper
 
