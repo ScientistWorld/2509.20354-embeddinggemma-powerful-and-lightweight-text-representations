@@ -1,7 +1,7 @@
-# This iteration submits a CPU-only post-hoc scoring job.
+# This iteration is complete.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
-notes: "Run evaluate_train.sh and evaluate_test.sh over existing final artifacts; populate train/test split scores."
+notes: "Hash-split STS train/test scoring; 70 train metrics, 70 test metrics; embeddinggemma primary Spearman test-train avg +0.85 pts, max abs 2.29 pts; caveat: footprint constraints remain artifact metadata."
