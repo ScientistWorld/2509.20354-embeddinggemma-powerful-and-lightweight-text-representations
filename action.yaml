@@ -5,4 +5,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Validated hash-split STS train/test scoring; 60 train metrics, 60 test metrics; six-task EmbeddingGemma GGUF reproduction supports compact embedding quality plus 128d truncation constraints."
+notes: "Packaging audit passed: download.sh uses public executable fetches, paths match data/downloads, and validate.py passes."
