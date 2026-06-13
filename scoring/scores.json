@@ -1,5 +1,17 @@
 {
   "experiments": {
+    "sickr_semantic_relatedness": {
+      "results": {
+        "embeddinggemma_gguf": {
+          "embedding_dim": 768.0,
+          "model_size_MB": 318.0,
+          "num_pairs": 9927.0,
+          "param_count_M": 308.0,
+          "spearman_128": 79.52848575347792,
+          "spearman_768": 80.17152093329412
+        }
+      }
+    },
     "stsbenchmark_semantic_similarity": {
       "results": {
         "embeddinggemma_gguf": {
