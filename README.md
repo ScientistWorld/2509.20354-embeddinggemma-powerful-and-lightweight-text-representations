@@ -71,7 +71,9 @@ The included baseline is a non-neural hashing bag-of-words embedder. It is not a
 
 Run `scripts/reproduce.sh` to produce method and baseline artifacts, then call `scripts/evaluate.sh`. The evaluator reads JSONL files from `outputs/*/stsbenchmark_embeddings.jsonl` and writes `scoring/scores.json`.
 
-Future systems should write the same artifact format: a metadata JSON line followed by one JSON object per sentence pair with `score`, `embedding1`, and `embedding2`.
+By default, `scripts/evaluate.sh` scores the paper-comparable EmbeddingGemma artifacts for all configured STS-family tasks: STSBenchmark, SICK-R, STS12, STS13, STS14, and STS15. It can also score explicitly passed JSONL artifacts, such as the diagnostic hashing baseline.
+
+Future systems should write the same artifact format: a metadata JSON line followed by one JSON object per sentence pair with `id`, `embedding1`, and `embedding2`. The evaluator owns the gold labels for the configured tasks; legacy artifacts that include `score` are still accepted.
 
 ---
 
@@ -139,12 +141,39 @@ Future systems should write the same artifact format: a metadata JSON line follo
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 15m | **GPU**: 0.0h
+- **Jobs**: 7 total (6 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-13 04:52] - core_claim_plus
+- Confirmed the existing six-task STS-family reproduction validates with `python validate.py --compare`.
+- Tightened the artifact contract so method and baseline outputs no longer need to carry gold similarity labels; evaluation now owns labels for configured tasks.
+- Kept the milestone at `core_claim_plus` because this turn improves benchmark hygiene rather than adding a new paper result.
+
+### [2026-06-13 04:54] - secondary_claims
+- Audited `method/`, `eval/`, scripts, scoring, and documentation after continuation.
+- Restored `secondary_claims`: the released EmbeddingGemma GGUF method reproduces the compact-model inference claim on six paper-reported STS-family tasks and the evaluator also measures the paper's 128-dimensional truncation robustness claim.
+- Existing ignored output artifacts still contain legacy `score` fields, so a CPU regeneration job is being submitted to refresh them under the label-free artifact contract.
+
+### [2026-06-13 05:19] - secondary_claims
+- Reviewed job `d5798f75-874`: the container run completed all six label-free artifacts, but STSBenchmark was mis-scored because raw source IDs are duplicated in that dataset.
+- Fixed dataset IDs to use stable composite row IDs and tightened evaluator compatibility handling for legacy source-ID artifacts.
+- Local validation restores STSBenchmark to 84.86 Spearman at 768 dimensions and 84.15 at 128 dimensions, preserving the `secondary_claims` milestone.
+
+### [2026-06-13 05:36] - secondary_claims
+- Job `5e70be3e-542` completed the full six-task CPU rerun in the container after the duplicate-ID fix.
+- Regenerated method artifacts are label-free and have unique composite IDs for every configured task.
+- `python validate.py --compare` passed in the job, so the reproduction remains complete at `secondary_claims`.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim_plus**
-
-## Stop Justification
-- Completed at milestone `core_claim_plus`.
+**Current: secondary_claims**
