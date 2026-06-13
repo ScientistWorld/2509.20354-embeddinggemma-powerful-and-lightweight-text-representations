@@ -18,5 +18,7 @@ export PYTHONPATH="$ROOT_DIR:${PYTHONPATH:-}"
 LIMIT="${LIMIT:-0}"
 
 # Default job entry point: run the packaged end-to-end reproduction for all
-# configured tasks, then score the generated artifacts.
+# configured tasks, score the generated artifacts, and validate the scoring
+# contract against the paper reference.
 bash scripts/reproduce.sh "$LIMIT"
+python validate.py --compare

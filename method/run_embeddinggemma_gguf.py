@@ -98,7 +98,6 @@ def main() -> None:
                     {
                         "type": "example",
                         "id": row["id"],
-                        "score": row["score"],
                         "sentence1": row["sentence1"],
                         "sentence2": row["sentence2"],
                         "embedding1": embeddings[row["sentence1"]],

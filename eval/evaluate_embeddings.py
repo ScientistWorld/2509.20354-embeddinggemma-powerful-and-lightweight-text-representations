@@ -3,6 +3,8 @@ import json
 import math
 from pathlib import Path
 
+from data.stsbenchmark import TASKS, load_stsbenchmark, load_task
+
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Evaluate STS embedding artifacts.")
@@ -51,9 +53,37 @@ def cosine(a: list[float], b: list[float], dim: int | None = None) -> float:
     return dot / denom if denom else 0.0
 
 
+def task_from_path(path: Path) -> str | None:
+    name = path.stem
+    if name.endswith("_embeddings"):
+        name = name[: -len("_embeddings")]
+    return name if name in TASKS else None
+
+
+def task_from_dataset(dataset: str | None) -> str | None:
+    if not dataset:
+        return None
+    for task, spec in TASKS.items():
+        if dataset == spec["dataset"] or dataset.startswith(spec["dataset"].split()[0]):
+            return task
+    return None
+
+
+def load_reference_labels(metadata: dict, path: Path) -> dict[str, float]:
+    task = metadata.get("task") or task_from_dataset(metadata.get("dataset")) or task_from_path(path)
+    dataset = metadata.get("dataset")
+    if task in TASKS:
+        rows, _ = load_task(task)
+    elif dataset:
+        rows = load_stsbenchmark(dataset)
+    else:
+        raise ValueError("Artifact examples do not include scores and metadata has no task or dataset label source.")
+    return {row["id"]: float(row["score"]) for row in rows}
+
+
 def evaluate_artifact(path: Path) -> tuple[str, str, dict[str, float]]:
     metadata: dict = {}
-    labels: list[float] = []
+    examples: list[dict] = []
     sims_768: list[float] = []
     sims_128: list[float] = []
 
@@ -63,12 +93,25 @@ def evaluate_artifact(path: Path) -> tuple[str, str, dict[str, float]]:
             if item.get("type") == "metadata":
                 metadata = item
                 continue
-            labels.append(float(item["score"]))
+            examples.append(item)
             sims_768.append(cosine(item["embedding1"], item["embedding2"]))
             sims_128.append(cosine(item["embedding1"], item["embedding2"], dim=128))
 
+    if all("score" in item for item in examples):
+        labels = [float(item["score"]) for item in examples]
+    else:
+        reference_labels = load_reference_labels(metadata, path)
+        labels = []
+        for item in examples:
+            item_id = str(item["id"])
+            if item_id not in reference_labels:
+                raise KeyError(f"Artifact {path} contains unknown example id {item_id!r}")
+            labels.append(reference_labels[item_id])
+
     method = metadata.get("method", path.parent.name)
-    experiment = metadata.get("experiment", "stsbenchmark_semantic_similarity")
+    task = metadata.get("task") or task_from_dataset(metadata.get("dataset")) or task_from_path(path)
+    default_experiment = TASKS[task]["experiment"] if task in TASKS else "stsbenchmark_semantic_similarity"
+    experiment = metadata.get("experiment", default_experiment)
     return experiment, method, {
         "spearman_768": 100.0 * spearman(labels, sims_768),
         "spearman_128": 100.0 * spearman(labels, sims_128),

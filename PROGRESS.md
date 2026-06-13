@@ -23,6 +23,7 @@
   - STS14: 79.06 Spearman at 768 dimensions and 77.57 at 128 dimensions on 3,750 pairs; paper reports 83.67 at 768 dimensions.
   - STS15: 87.59 Spearman at 768 dimensions and 86.88 at 128 dimensions on 3,000 pairs; paper reports 89.35 at 768 dimensions.
 - `python validate.py --compare` passes with all six reproduced experiments and confirms evaluation separation from `method/`.
+- Updated the evaluator so newly generated method artifacts omit gold labels and `eval/` reloads labels by task/id. Legacy artifacts with embedded `score` remain supported.
 
 ## Remaining
 
@@ -36,6 +37,8 @@
 - The official `google/embeddinggemma-300m` Hugging Face safetensors repository is gated behind Gemma license acceptance. Unauthenticated `curl -I` returned 401.
 - Fixed a container runtime import issue by making `scripts/*.sh` compute `ROOT_DIR` and export it via `PYTHONPATH`.
 - The reproduced 768-dimensional STSBenchmark score is below the paper value by 3.30 points, plausibly due to using the public Q8 GGUF conversion rather than the official bf16 checkpoint and MTEB's exact evaluation wrapper.
+- Local login-node Python is missing `numpy`, so direct baseline execution outside the container fails. Container setup installs the required packages; evaluator-only checks run locally.
+- Existing root `README.md` and `manifest.json` are character devices despite git tracking regular blobs. They were pre-existing and unrelated to the reproduction path, so they were left unchanged.
 
 ## Deviations from Paper
 

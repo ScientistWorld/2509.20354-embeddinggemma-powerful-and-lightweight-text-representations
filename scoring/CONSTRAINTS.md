@@ -6,7 +6,7 @@ Submissions must remain in the compact embedding setting: no more than 500M para
 
 ## Evaluation Data
 
-Submissions must evaluate on the provided `mteb/stsbenchmark-sts` test split downloaded by `scripts/download.sh`. The test labels must not be used for training, model selection, prompt tuning, or checkpoint selection.
+Submissions must evaluate on the provided MTEB STS-family test splits downloaded by `scripts/download.sh`: `stsbenchmark-sts`, `sickr-sts`, `sts12-sts`, `sts13-sts`, `sts14-sts`, and `sts15-sts`. The test labels must not be used for training, model selection, prompt tuning, or checkpoint selection.
 
 ## Output Contract
 
@@ -15,6 +15,6 @@ Submissions must write embedding artifacts in the same JSONL format consumed by 
 ## Compliance Checklist
 
 - [ ] Embedding model has at most 500M parameters.
-- [ ] Evaluation uses the provided STSBenchmark test split.
+- [ ] Evaluation uses the provided STS-family test splits.
 - [ ] Test labels were not used for training or selection.
 - [ ] Method writes artifacts consumed by `scripts/evaluate.sh`.
