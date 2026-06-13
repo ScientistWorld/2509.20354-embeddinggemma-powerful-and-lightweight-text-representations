@@ -9,6 +9,7 @@
 - Packaged `scripts/reproduce.sh` so it runs the baseline, runs the method, and writes the paper-comparable method score.
 - Extended the same method/evaluation format to SICK-R, a second paper-reported MTEB English sentence relatedness task.
 - Expanded the reusable method/evaluation format to STS12, STS13, STS14, and STS15, giving six paper-reported English STS-style tasks in the gym.
+- Continued audit confirmed `eval/` does not import from `method/`, `scores.json` is computed from artifacts, and the reproduced values are numerically plausible against `reference.json`.
 
 ## Results
 
@@ -24,6 +25,7 @@
   - STS15: 87.59 Spearman at 768 dimensions and 86.88 at 128 dimensions on 3,000 pairs; paper reports 89.35 at 768 dimensions.
 - `python validate.py --compare` passes with all six reproduced experiments and confirms evaluation separation from `method/`.
 - Updated the evaluator so newly generated method artifacts omit gold labels and `eval/` reloads labels by task/id. Legacy artifacts with embedded `score` remain supported.
+- Continuation audit restored the milestone to `secondary_claims` because the environment measures both the core compact-model quality claim and the secondary low-dimensional truncation claim (`spearman_128`) across the six configured tasks.
 
 ## Remaining
 
@@ -39,6 +41,7 @@
 - The reproduced 768-dimensional STSBenchmark score is below the paper value by 3.30 points, plausibly due to using the public Q8 GGUF conversion rather than the official bf16 checkpoint and MTEB's exact evaluation wrapper.
 - Local login-node Python is missing `numpy`, so direct baseline execution outside the container fails. Container setup installs the required packages; evaluator-only checks run locally.
 - Existing root `README.md` and `manifest.json` are character devices despite git tracking regular blobs. They were pre-existing and unrelated to the reproduction path, so they were left unchanged.
+- Current ignored artifacts under `outputs/` were generated before the label-free artifact contract and still contain legacy `score` fields. They are not committed; `scripts/run.sh` is configured to regenerate them in the submitted CPU job.
 
 ## Deviations from Paper
 
