@@ -1,8 +1,8 @@
-# This iteration submits a CPU-only post-hoc scoring job.
+# This iteration is complete.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Regenerate train/test split scores after filtering split discovery to validated scoring/scores.json method pairs; expected milestone remains secondary_claims."
+notes: "Validated hash-split STS train/test scoring; 60 train metrics, 60 test metrics; six-task EmbeddingGemma GGUF reproduction supports compact embedding quality plus 128d truncation constraints."
