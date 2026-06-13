@@ -13,8 +13,9 @@
 # Usage:
 #   bash scripts/baseline.sh <name>
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# TODO: run baseline
+LIMIT="${1:-0}"
+python baseline/hash_sts_baseline.py --limit "$LIMIT"

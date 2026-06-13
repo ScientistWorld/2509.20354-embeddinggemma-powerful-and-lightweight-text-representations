@@ -16,4 +16,4 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system "numpy>=1.26,<3" "llama-cpp-python>=0.3.9"

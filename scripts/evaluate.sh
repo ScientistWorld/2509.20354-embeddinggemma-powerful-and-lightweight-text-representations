@@ -20,11 +20,16 @@
 #
 # Called from run.sh after training, or independently.
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+if [ "$#" -gt 0 ]; then
+  INPUTS=("$@")
+else
+  INPUTS=(outputs/embeddinggemma_gguf/stsbenchmark_embeddings.jsonl outputs/hash_baseline/stsbenchmark_embeddings.jsonl)
+fi
+
+python eval/evaluate_embeddings.py --inputs "${INPUTS[@]}" --output scoring/scores.json

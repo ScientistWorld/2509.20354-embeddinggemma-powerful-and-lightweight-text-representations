@@ -6,9 +6,9 @@
 # Usage:
 #   bash scripts/method.sh
 
-set -e
+set -euo pipefail
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+LIMIT="${1:-0}"
+python method/run_embeddinggemma_gguf.py --limit "$LIMIT"

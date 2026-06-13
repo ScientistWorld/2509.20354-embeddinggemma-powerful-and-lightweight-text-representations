@@ -2,36 +2,25 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- Read the EmbeddingGemma paper and identified the core claim: strong text embeddings under a compact model budget.
+- Implemented a method runner using the public `ggml-org/embeddinggemma-300M-GGUF` Q8 conversion of the released EmbeddingGemma model.
+- Implemented a reusable STSBenchmark evaluator that reads embedding artifacts and does not import from `method/`.
+- Added a hashing baseline to verify the evaluation task is non-trivial.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+No compute job has completed yet. The next submitted job will run the full STSBenchmark test split and write `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the method and baseline inside the container.
+- Compare reproduced STS Spearman against the paper's reported STSBenchmark score of 88.16.
+- If the result supports the claim, update the milestone to `core_claim`; otherwise debug inference, prompt handling, or artifact generation.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The official `google/embeddinggemma-300m` Hugging Face safetensors repository is gated behind Gemma license acceptance. Unauthenticated `curl -I` returned 401.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- The paper reports bf16 and quantized checkpoints from the official released model. This reproduction uses the public ungated GGUF Q8 conversion from `ggml-org/embeddinggemma-300M-GGUF` because the official safetensors are gated in this environment. This preserves the released EmbeddingGemma model computation but changes the runtime format and exact quantization artifact.
