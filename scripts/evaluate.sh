@@ -31,7 +31,7 @@ mkdir -p scoring
 if [ "$#" -gt 0 ]; then
   INPUTS=("$@")
 else
-  INPUTS=(outputs/embeddinggemma_gguf/stsbenchmark_embeddings.jsonl outputs/hash_baseline/stsbenchmark_embeddings.jsonl)
+  INPUTS=(outputs/embeddinggemma_gguf/stsbenchmark_embeddings.jsonl)
 fi
 
 python eval/evaluate_embeddings.py --inputs "${INPUTS[@]}" --output scoring/scores.json

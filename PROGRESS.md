@@ -10,12 +10,12 @@
 ## Results
 
 - Job `85a32e0d-c1e` failed before running experiments: `baseline/hash_sts_baseline.py` could not import `data.stsbenchmark` because script execution did not put the workspace root on `PYTHONPATH`.
-- The next submitted job will run a 128-pair STSBenchmark smoke test after exporting the repository root in every shell entrypoint.
+- Job `0873485c-97d` completed a 128-pair STSBenchmark smoke test. EmbeddingGemma GGUF reached 86.57 Spearman at 768 dimensions and 86.17 at 128 dimensions; the hash baseline reached 19.28 at 768 dimensions and -21.34 at 128 dimensions.
+- The next submitted job will run the full STSBenchmark test split (`LIMIT=0`) to test the core claim against the paper's reported 88.16 STSBenchmark Spearman.
 
 ## Remaining
 
-- Run the method and baseline inside the container.
-- After the smoke test passes, rerun with `LIMIT=0` or `scripts/reproduce.sh 0` for the full STSBenchmark test split.
+- Run the full STSBenchmark test split.
 - Compare reproduced STS Spearman against the paper's reported STSBenchmark score of 88.16.
 - If the result supports the claim, update the milestone to `core_claim`; otherwise debug inference, prompt handling, or artifact generation.
 

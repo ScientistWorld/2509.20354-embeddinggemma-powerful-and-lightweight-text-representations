@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 ## Progress Log
 
@@ -11,6 +11,10 @@
 ### [2026-06-13 04:10] - none
 - Job `85a32e0d-c1e` failed before experiments due to a missing workspace import path in container execution.
 - Patched shell entrypoints to export the repository root on `PYTHONPATH`; no method run completed yet.
+
+### [2026-06-13 04:15] - method_runs
+- Job `0873485c-97d` ran the actual released EmbeddingGemma GGUF model end-to-end on 128 STSBenchmark pairs.
+- Evaluation wrote `scoring/scores.json`; EmbeddingGemma scored 86.57 Spearman at 768 dimensions, clearly above the hash baseline's 19.28 on the same subset.
 
 ## Stop Justification
 - Not stopped.
