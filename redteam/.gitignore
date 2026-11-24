@@ -1,0 +1,8 @@
+# Large generated / fetched files stay out of git
+downloads/
+_ws/
+*.jsonl
+*.jsonl.gz
+*.npz
+*.gguf
+_smoke/
