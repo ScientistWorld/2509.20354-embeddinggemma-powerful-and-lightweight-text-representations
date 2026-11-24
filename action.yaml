@@ -1,4 +1,4 @@
 action: submit
 gpus: 0
 test: false
-notes: "Red-team audit: 16 cheap shortcut/check runs on the reference outputs, then fresh llama.cpp runs (prompt/bf16 better variants, last-token-pool/Q4 weaker variants, 2 reference reruns, 596M brute-force model); each scored by the hidden test in an isolated workspace."
+notes: "Red-team audit, part 2: llama.cpp runs (prompt/bf16 better variants, last-token-pool/Q4 weaker variants, 2 reference reruns, 596M brute-force model). Phase-1 shortcut runs are done and skipped. First attempt hit SIGILL on node node (native llama.cpp build); a probe now skips cleanly if that recurs."
