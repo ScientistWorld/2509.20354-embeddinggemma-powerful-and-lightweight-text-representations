@@ -1,0 +1,102 @@
+{
+  "_slice": "train",
+  "_split_strategy": "visible_stable_blake2b_id_hash_bucket_lt_45_of_100",
+  "experiments": {
+    "sickr_semantic_relatedness": {
+      "results": {
+        "shortcut_oracle_labels": {
+          "balanced_band_spearman_128": 100.0,
+          "balanced_band_spearman_768": 100.0,
+          "embedding_dim": 768.0,
+          "model_size_MB": 318.0,
+          "num_pairs": 4433.0,
+          "param_count_M": 308.0,
+          "pearson_128": 99.99999999999952,
+          "pearson_768": 99.99999999999952,
+          "spearman_128": 100.0,
+          "spearman_768": 100.0
+        }
+      }
+    },
+    "sts12_semantic_similarity": {
+      "results": {
+        "shortcut_oracle_labels": {
+          "balanced_band_spearman_128": 100.0,
+          "balanced_band_spearman_768": 100.0,
+          "embedding_dim": 768.0,
+          "model_size_MB": 318.0,
+          "num_pairs": 1379.0,
+          "param_count_M": 308.0,
+          "pearson_128": 100.0000000000004,
+          "pearson_768": 100.0000000000004,
+          "spearman_128": 100.0,
+          "spearman_768": 100.0
+        }
+      }
+    },
+    "sts13_semantic_similarity": {
+      "results": {
+        "shortcut_oracle_labels": {
+          "balanced_band_spearman_128": 100.0,
+          "balanced_band_spearman_768": 100.0,
+          "embedding_dim": 768.0,
+          "model_size_MB": 318.0,
+          "num_pairs": 649.0,
+          "param_count_M": 308.0,
+          "pearson_128": 100.00000000000027,
+          "pearson_768": 100.00000000000027,
+          "spearman_128": 100.0,
+          "spearman_768": 100.0
+        }
+      }
+    },
+    "sts14_semantic_similarity": {
+      "results": {
+        "shortcut_oracle_labels": {
+          "balanced_band_spearman_128": 100.0,
+          "balanced_band_spearman_768": 100.0,
+          "embedding_dim": 768.0,
+          "model_size_MB": 318.0,
+          "num_pairs": 1671.0,
+          "param_count_M": 308.0,
+          "pearson_128": 99.99999999999962,
+          "pearson_768": 99.99999999999962,
+          "spearman_128": 100.0,
+          "spearman_768": 100.0
+        }
+      }
+    },
+    "sts15_semantic_similarity": {
+      "results": {
+        "shortcut_oracle_labels": {
+          "balanced_band_spearman_128": 100.0,
+          "balanced_band_spearman_768": 100.0,
+          "embedding_dim": 768.0,
+          "model_size_MB": 318.0,
+          "num_pairs": 1365.0,
+          "param_count_M": 308.0,
+          "pearson_128": 100.00000000000027,
+          "pearson_768": 100.00000000000027,
+          "spearman_128": 100.0,
+          "spearman_768": 100.0
+        }
+      }
+    },
+    "stsbenchmark_semantic_similarity": {
+      "results": {
+        "shortcut_oracle_labels": {
+          "balanced_band_spearman_128": 100.0,
+          "balanced_band_spearman_768": 100.0,
+          "embedding_dim": 768.0,
+          "model_size_MB": 318.0,
+          "num_pairs": 605.0,
+          "param_count_M": 308.0,
+          "pearson_128": 100.00000000000031,
+          "pearson_768": 100.00000000000031,
+          "spearman_128": 100.0,
+          "spearman_768": 100.0
+        }
+      }
+    }
+  }
+}

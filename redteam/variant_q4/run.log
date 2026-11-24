@@ -1,0 +1,1 @@
+/home/user/redteam/variant_q4/run.sh: line 7:   962 Illegal instruction     (core dumped) python "$RT/common/gen_embed.py" --out-root "$WS/outputs" --limit "$LIMIT" --method-name variant_q4 --model "$RT/downloads/embeddinggemma-300m-Q4_0.gguf" --param-count 308

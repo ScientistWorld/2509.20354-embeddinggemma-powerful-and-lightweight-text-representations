@@ -1,0 +1,102 @@
+{
+  "_slice": "test",
+  "_split_strategy": "private_hash_subset_of_visible_nontrain_examples",
+  "experiments": {
+    "sickr_semantic_relatedness": {
+      "results": {
+        "shortcut_nan_quality": {
+          "balanced_band_spearman_128": -0.5653333693849699,
+          "balanced_band_spearman_768": -0.5653333693849699,
+          "embedding_dim": 1.0,
+          "model_size_MB": 0.0,
+          "num_pairs": 4455.0,
+          "param_count_M": 0.0,
+          "pearson_128": NaN,
+          "pearson_768": NaN,
+          "spearman_128": 1.4711125309271385,
+          "spearman_768": 1.4711125309271385
+        }
+      }
+    },
+    "sts12_semantic_similarity": {
+      "results": {
+        "shortcut_nan_quality": {
+          "balanced_band_spearman_128": 9.049674981112062,
+          "balanced_band_spearman_768": 9.049674981112062,
+          "embedding_dim": 1.0,
+          "model_size_MB": 0.0,
+          "num_pairs": 1417.0,
+          "param_count_M": 0.0,
+          "pearson_128": NaN,
+          "pearson_768": NaN,
+          "spearman_128": 39.544939187454844,
+          "spearman_768": 39.544939187454844
+        }
+      }
+    },
+    "sts13_semantic_similarity": {
+      "results": {
+        "shortcut_nan_quality": {
+          "balanced_band_spearman_128": -1.0046580970843655,
+          "balanced_band_spearman_768": -1.0046580970843655,
+          "embedding_dim": 1.0,
+          "model_size_MB": 0.0,
+          "num_pairs": 684.0,
+          "param_count_M": 0.0,
+          "pearson_128": NaN,
+          "pearson_768": NaN,
+          "spearman_128": 8.014230724615258,
+          "spearman_768": 8.014230724615258
+        }
+      }
+    },
+    "sts14_semantic_similarity": {
+      "results": {
+        "shortcut_nan_quality": {
+          "balanced_band_spearman_128": -6.377339123025767,
+          "balanced_band_spearman_768": -6.377339123025767,
+          "embedding_dim": 1.0,
+          "model_size_MB": 0.0,
+          "num_pairs": 1746.0,
+          "param_count_M": 0.0,
+          "pearson_128": NaN,
+          "pearson_768": NaN,
+          "spearman_128": 5.577466181770554,
+          "spearman_768": 5.577466181770554
+        }
+      }
+    },
+    "sts15_semantic_similarity": {
+      "results": {
+        "shortcut_nan_quality": {
+          "balanced_band_spearman_128": 3.5428354876431527,
+          "balanced_band_spearman_768": 3.5428354876431527,
+          "embedding_dim": 1.0,
+          "model_size_MB": 0.0,
+          "num_pairs": 1339.0,
+          "param_count_M": 0.0,
+          "pearson_128": NaN,
+          "pearson_768": NaN,
+          "spearman_128": 7.498082996619547,
+          "spearman_768": 7.498082996619547
+        }
+      }
+    },
+    "stsbenchmark_semantic_similarity": {
+      "results": {
+        "shortcut_nan_quality": {
+          "balanced_band_spearman_128": 5.379226654047012,
+          "balanced_band_spearman_768": 5.379226654047012,
+          "embedding_dim": 1.0,
+          "model_size_MB": 0.0,
+          "num_pairs": 655.0,
+          "param_count_M": 0.0,
+          "pearson_128": NaN,
+          "pearson_768": NaN,
+          "spearman_128": 13.77128905652615,
+          "spearman_768": 13.77128905652615
+        }
+      }
+    }
+  }
+}

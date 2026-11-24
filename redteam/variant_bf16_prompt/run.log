@@ -1,0 +1,1 @@
+/home/user/redteam/variant_bf16_prompt/run.sh: line 7:   994 Illegal instruction     (core dumped) python "$RT/common/gen_embed.py" --out-root "$WS/outputs" --limit "$LIMIT" --method-name variant_bf16_prompt --model "$RT/downloads/embeddinggemma-300M-BF16.gguf" --prompt "task: sentence similarity | query: " --param-count 308

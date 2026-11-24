@@ -1,0 +1,1 @@
+/home/user/redteam/variant_lastpool/run.sh: line 7:   897 Illegal instruction     (core dumped) python "$RT/common/gen_embed.py" --out-root "$WS/outputs" --limit "$LIMIT" --method-name variant_lastpool --pooling last --param-count 308 --model-size-mb 318

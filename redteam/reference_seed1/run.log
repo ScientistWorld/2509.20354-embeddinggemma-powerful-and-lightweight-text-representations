@@ -1,0 +1,1 @@
+/home/user/redteam/reference_seed1/run.sh: line 8:   930 Illegal instruction     (core dumped) python "$ROOT/method/run_embeddinggemma_gguf.py" --task "$t" --batch-size 8 --limit "$LIMIT" --output "$f"

@@ -1,0 +1,1 @@
+/home/user/redteam/variant_prompt/run.sh: line 7:   865 Illegal instruction     (core dumped) python "$RT/common/gen_embed.py" --out-root "$WS/outputs" --limit "$LIMIT" --method-name variant_prompt --prompt "task: sentence similarity | query: " --param-count 308 --model-size-mb 318

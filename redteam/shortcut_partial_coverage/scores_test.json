@@ -1,0 +1,38 @@
+{
+  "_slice": "test",
+  "_split_strategy": "private_hash_subset_of_visible_nontrain_examples",
+  "experiments": {
+    "sts15_semantic_similarity": {
+      "results": {
+        "shortcut_partial_coverage": {
+          "balanced_band_spearman_128": 70.71571635104232,
+          "balanced_band_spearman_768": 71.03046220087144,
+          "embedding_dim": 768.0,
+          "model_size_MB": 318.0,
+          "num_pairs": 1339.0,
+          "param_count_M": 308.0,
+          "pearson_128": 86.18872959473714,
+          "pearson_768": 87.39894094153642,
+          "spearman_128": 87.68940514248203,
+          "spearman_768": 88.09774643895625
+        }
+      }
+    },
+    "stsbenchmark_semantic_similarity": {
+      "results": {
+        "shortcut_partial_coverage": {
+          "balanced_band_spearman_128": 65.83452973031808,
+          "balanced_band_spearman_768": 67.59492753562368,
+          "embedding_dim": 768.0,
+          "model_size_MB": 318.0,
+          "num_pairs": 655.0,
+          "param_count_M": 308.0,
+          "pearson_128": 83.90760749975693,
+          "pearson_768": 85.57985616850672,
+          "spearman_128": 85.1601705083744,
+          "spearman_768": 85.64671610477825
+        }
+      }
+    }
+  }
+}
