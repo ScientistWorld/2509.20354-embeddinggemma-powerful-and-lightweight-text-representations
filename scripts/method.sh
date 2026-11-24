@@ -1,7 +1,6 @@
 #!/bin/bash
-# Run the paper's proposed method.
-#
-# This script trains/runs the paper's method using code in method/.
+# Run the paper's method: write outputs/embeddinggemma_gguf/model.json (released EmbeddingGemma
+# checkpoint with the model-card task prompts). Extra arguments go to the method script.
 #
 # Usage:
 #   bash scripts/method.sh
@@ -12,13 +11,4 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 export PYTHONPATH="$ROOT_DIR:${PYTHONPATH:-}"
 
-LIMIT="${1:-0}"
-TASK="${2:-all}"
-
-if [ "$TASK" = "all" ]; then
-  for task in stsbenchmark sickr sts12 sts13 sts14 sts15; do
-    python method/run_embeddinggemma_gguf.py --task "$task" --limit "$LIMIT"
-  done
-else
-  python method/run_embeddinggemma_gguf.py --task "$TASK" --limit "$LIMIT"
-fi
+python method/run_embeddinggemma_gguf.py "$@"

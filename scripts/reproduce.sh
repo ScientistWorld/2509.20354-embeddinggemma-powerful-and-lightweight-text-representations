@@ -1,25 +1,17 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
+# Reproduce the reference end to end (inside the container, workspace at /home/user, no internet).
 #
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
-#
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction — 
-# You do not need to run this, but keep this in good shape
-# so other agents can easily run a full loop of reproduction and get the paper's numbers.
+# Assumes scripts/download.sh has fetched the model. Writes the paper's method spec, then scores it
+# on the visible slice (scoring/scores_train.json, scoring/scores.json) and on the hidden slice
+# (scoring/scores_test.json). Only the reference method is placed in outputs/, so the score files
+# hold the reference alone. To also score the lexical baseline, run scripts/baseline.sh first.
 
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
-export PYTHONPATH="$ROOT_DIR:${PYTHONPATH:-}"
 
-bash scripts/baseline.sh "${1:-0}" stsbenchmark
-bash scripts/method.sh "${1:-0}" all
-bash scripts/evaluate.sh
+bash scripts/method.sh
+bash scripts/evaluate_train.sh embeddinggemma_gguf
+cp scoring/scores_train.json scoring/scores.json
+bash scripts/evaluate_test.sh

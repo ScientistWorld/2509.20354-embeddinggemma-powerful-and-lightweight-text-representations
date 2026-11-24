@@ -1,17 +1,9 @@
 #!/bin/bash
-# Run a baseline method from the paper.
-#
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
+# Run the lexical baseline: write outputs/hash_baseline/model.json (hashed bag-of-words,
+# built into the evaluators). Extra arguments go to the baseline script (e.g. --dim 256).
 #
 # Usage:
-#   bash scripts/baseline.sh <name>
+#   bash scripts/baseline.sh
 
 set -euo pipefail
 
@@ -19,6 +11,4 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 export PYTHONPATH="$ROOT_DIR:${PYTHONPATH:-}"
 
-LIMIT="${1:-0}"
-TASK="${2:-stsbenchmark}"
-python baseline/hash_sts_baseline.py --task "$TASK" --limit "$LIMIT"
+python baseline/make_hash_baseline.py "$@"

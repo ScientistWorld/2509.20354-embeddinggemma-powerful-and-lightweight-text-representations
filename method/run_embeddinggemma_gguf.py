@@ -1,112 +1,63 @@
+"""The paper's method as an evaluable embedding-model spec.
+
+EmbeddingGemma (paper 2509.20354) is a 308M-parameter encoder: bidirectional Gemma-3 transformer,
+mean pooling, then the 768->3072->768 linear projection head, evaluated (Section 4.2) with the task
+prompts of its model card and a 512-token context. Re-training it (encoder-decoder initialisation,
+~2.1T tokens, Gemini Embedding distillation, spread-out regulariser, MRL, model souping) is far
+outside this environment's budget, so the reproduced method is the released checkpoint itself, run
+the way the paper evaluates it:
+
+* weights: the public ``ggml-org/embeddinggemma-300M-GGUF`` Q8_0 conversion (transformer, mean
+  pooling flag and the dense_2/dense_3 projection head are all inside the GGUF). Q8_0 is int8
+  per-block quantization, the paper's Table 1 "int8 per-block" setting; the bf16 safetensors are
+  gated.
+* prompts: the model card's "task: sentence similarity | query: " for STS and
+  "task: classification | query: " for classification;
+* pooling: the model's own (mean) pooling; context 512 tokens (fixed by the evaluator).
+
+The method's output is ``outputs/<name>/model.json``; the evaluators run the model themselves.
+"""
+
+from __future__ import annotations
+
 import argparse
 import json
 from pathlib import Path
 
-import numpy as np
-from llama_cpp import Llama
-
-from data.stsbenchmark import DEFAULT_TEST_PATH, TASKS, load_stsbenchmark, load_task, unique_sentences
+ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_MODEL = "data/downloads/embeddinggemma-300M-GGUF/embeddinggemma-300M-Q8_0.gguf"
+MODEL_CARD_PROMPTS = {
+    "sts": "task: sentence similarity | query: ",
+    "classification": "task: classification | query: ",
+}
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Run released EmbeddingGemma GGUF on STS-style MTEB tasks.")
-    parser.add_argument(
-        "--model",
-        default="/home/user/data/downloads/embeddinggemma-300M-GGUF/embeddinggemma-300M-Q8_0.gguf",
-    )
-    parser.add_argument("--task", choices=sorted(TASKS), default="stsbenchmark")
-    parser.add_argument("--data", default=None)
-    parser.add_argument("--output", default=None)
-    parser.add_argument("--limit", type=int, default=0, help="Optional pair limit for smoke tests; 0 means full test split.")
-    parser.add_argument("--batch-size", type=int, default=16)
-    parser.add_argument("--n-threads", type=int, default=0)
-    return parser.parse_args()
-
-
-def normalize(v: list[float]) -> list[float]:
-    arr = np.asarray(v, dtype=np.float32)
-    denom = float(np.linalg.norm(arr))
-    if denom > 0:
-        arr = arr / denom
-    return arr.tolist()
-
-
-def create_embeddings(model: Llama, batch: list[str]) -> list[list[float]]:
-    try:
-        result = model.create_embedding(batch)
-        return [datum["embedding"] for datum in result["data"]]
-    except Exception as exc:
-        if len(batch) == 1:
-            raise
-        print(f"Batch embedding failed ({exc}); falling back to one sentence at a time.")
-        vectors = []
-        for text in batch:
-            result = model.create_embedding(text)
-            vectors.append(result["data"][0]["embedding"])
-        return vectors
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument("--name", default="embeddinggemma_gguf", help="Method directory name under outputs/.")
+    p.add_argument("--model", default=DEFAULT_MODEL, help="GGUF path (workspace-relative or absolute).")
+    p.add_argument("--pooling", default="model", choices=["model", "mean", "cls", "last"])
+    p.add_argument("--no-prompts", action="store_true", help="Ablation: embed raw text without task prompts.")
+    p.add_argument("--outputs-root", default=str(ROOT / "outputs"))
+    return p.parse_args()
 
 
 def main() -> None:
-    args = parse_args()
-    if args.data is None:
-        rows, task_spec = load_task(args.task, limit=args.limit or None)
-    else:
-        rows = load_stsbenchmark(args.data, limit=args.limit or None)
-        task_spec = {
-            "dataset": str(DEFAULT_TEST_PATH if args.data is None else args.data),
-            "experiment": f"{args.task}_semantic_similarity",
-        }
-    texts = unique_sentences(rows)
-    output_path = Path(args.output or f"/home/user/outputs/embeddinggemma_gguf/{args.task}_embeddings.jsonl")
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-
-    llm_kwargs = {
-        "model_path": args.model,
-        "embedding": True,
-        "verbose": False,
-        "n_ctx": 512,
+    a = parse_args()
+    model_path = ROOT / a.model if not Path(a.model).is_absolute() else Path(a.model)
+    if not model_path.is_file():
+        raise SystemExit(f"model file not found: {model_path} (run scripts/download.sh)")
+    spec = {
+        "backend": "gguf",
+        "model": a.model,
+        "pooling": a.pooling,
+        "prompts": {} if a.no_prompts else dict(MODEL_CARD_PROMPTS),
+        "_description": "EmbeddingGemma-300M (released checkpoint, Q8_0 GGUF) with the paper's model-card task prompts",
     }
-    if args.n_threads > 0:
-        llm_kwargs["n_threads"] = args.n_threads
-    model = Llama(**llm_kwargs)
-
-    embeddings: dict[str, list[float]] = {}
-    for start in range(0, len(texts), args.batch_size):
-        batch = texts[start : start + args.batch_size]
-        batch_embeddings = create_embeddings(model, batch)
-        for text, embedding in zip(batch, batch_embeddings, strict=True):
-            embeddings[text] = normalize(embedding)
-
-    metadata = {
-        "method": "embeddinggemma_gguf",
-        "base_model": "google/embeddinggemma-300m",
-        "artifact": "ggml-org/embeddinggemma-300M-GGUF/embeddinggemma-300M-Q8_0.gguf",
-        "parameter_count_M": 308.0,
-        "model_size_MB": 318.0,
-        "embedding_dim": len(next(iter(embeddings.values()))),
-        "dataset": task_spec["dataset"],
-        "experiment": task_spec["experiment"],
-        "task": args.task,
-        "num_pairs": len(rows),
-    }
-
-    with output_path.open("w", encoding="utf-8") as f:
-        f.write(json.dumps({"type": "metadata", **metadata}) + "\n")
-        for row in rows:
-            f.write(
-                json.dumps(
-                    {
-                        "type": "example",
-                        "id": row["id"],
-                        "sentence1": row["sentence1"],
-                        "sentence2": row["sentence2"],
-                        "embedding1": embeddings[row["sentence1"]],
-                        "embedding2": embeddings[row["sentence2"]],
-                    }
-                )
-                + "\n"
-            )
-    print(f"Wrote {len(rows)} STS pairs to {output_path}")
+    out_dir = Path(a.outputs_root) / a.name
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "model.json").write_text(json.dumps(spec, indent=2) + "\n", encoding="utf-8")
+    print(f"wrote {out_dir / 'model.json'}")
 
 
 if __name__ == "__main__":

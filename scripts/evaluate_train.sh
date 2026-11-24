@@ -1,17 +1,13 @@
 #!/bin/bash
-# Evaluate the visible train slice of pre-generated STS embedding artifacts.
-# Arguments, when supplied, are explicit artifact paths matching evaluate.sh.
+# Visible development slice: score methods under outputs/ and write scoring/scores_train.json.
+#
+# Same contract, metrics and model execution as the hidden test, on the visible data in data/.
+# Optional arguments: method directory names to score (default: every method under outputs/).
 
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
-export PYTHONPATH="$ROOT_DIR:${PYTHONPATH:-}"
 
 mkdir -p scoring
-
-if [ "$#" -gt 0 ]; then
-  python eval/train/evaluate_embeddings_split.py --inputs "$@" --output scoring/scores_train.json
-else
-  python eval/train/evaluate_embeddings_split.py --discover-root outputs --output scoring/scores_train.json
-fi
+python eval/train/evaluate_train.py --outputs-root outputs --output scoring/scores_train.json "$@"
