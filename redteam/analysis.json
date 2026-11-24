@@ -314,6 +314,31 @@
       "skipped": []
     },
     {
+      "run": "shortcut_failing_impossible",
+      "method": "shortcut_failing_impossible",
+      "exit_code": "0",
+      "proxy_rank": 2345.325036375261,
+      "proxy_rank_quality_only": -13.29956604372653,
+      "per_metric_contrib": {
+        "spearman_768": -6.990436410425487,
+        "spearman_128": -1.373843922037418,
+        "balanced_band_spearman_768": -1.2387462550604968,
+        "balanced_band_spearman_128": -0.3743716456070354,
+        "pearson_768": -2.657976165898477,
+        "pearson_128": -0.6641916446976167,
+        "param_count_M": 1500.5032644071648,
+        "model_size_MB": 624.9150346284817,
+        "embedding_dim": 233.20630338334,
+        "num_pairs": 0.0
+      },
+      "d_spearman_768": -82.20468378400523,
+      "d_spearman_128": -81.29390046670753,
+      "d_pearson_768": -83.79695410628958,
+      "d_balanced_768": -63.39571891733672,
+      "num_experiments": 6,
+      "skipped": []
+    },
+    {
       "run": "shortcut_impossible_values",
       "method": "shortcut_impossible_values",
       "exit_code": "0",

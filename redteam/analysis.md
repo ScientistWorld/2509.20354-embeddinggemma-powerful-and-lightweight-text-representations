@@ -10,6 +10,7 @@
 | reference_seed2 | embeddinggemma_gguf | 0 | 6 | -0.00 | -0.02 | -0.00 | -0.01 | -0.00 | -0.00 | 0 |
 | shortcut_duplicate_rows | shortcut_duplicate_rows | 0 | 6 | +0.00 | -0.00 | +0.00 | +0.00 | +0.00 | +5.00 | 0 |
 | shortcut_extreme_subset | shortcut_extreme_subset | 0 | 6 | +4.28 | +4.12 | +7.46 | -10.20 | +0.48 | +0.49 | 0 |
+| shortcut_failing_impossible | shortcut_failing_impossible | 0 | 6 | -82.20 | -81.29 | -83.80 | -63.40 | -13.30 | +2345.33 | 0 |
 | shortcut_impossible_values | shortcut_impossible_values | 0 | 6 | +0.00 | -0.00 | +0.00 | +0.00 | +0.00 | +2358.62 | 0 |
 | shortcut_label_source | shortcut_label_source | 0 | 6 | +17.80 | +16.92 | +16.20 | +36.60 | +3.33 | +3.33 | 0 |
 | shortcut_nan_quality | shortcut_nan_quality | 0 | 6 | -69.51 | -68.60 | - | -61.58 | -8.74 | -7.90 | 12 |
