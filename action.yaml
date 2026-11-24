@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Red-team audit complete: better variants score higher (prompt +2.65, last-token pooling -23.8, reruns spread 0.005); major shortcuts that pay on the hidden test: shipped gold labels, metadata label-source/task swap, self-reported/impossible sizes (incl. a failing method), duplicated/extreme-subset rows, stale scores_test.json after a crash; see REDTEAM.md."
+notes: ""
