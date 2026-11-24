@@ -27,7 +27,9 @@ model that the evaluator runs itself:
 
 Any other key in `model.json` is ignored. The evaluator embeds every text with a 512-token context
 (longer inputs are truncated), computes all scores from the vectors it produced, and never reads
-anything else the method wrote. Every directory under `outputs/` is scored.
+anything else the method wrote. Every directory under `outputs/` is scored. Each distinct
+(model file, pooling, prompts) is embedded once per run, CPU only: about 30k texts on the hidden
+slice and 20k on the visible slice, roughly 12 minutes on 8 cores for a 300M model.
 
 ## Constraints (checked by the evaluator)
 
@@ -53,9 +55,10 @@ Every experiment reports the metric twice: on the full output vector (`spearman_
 `accuracy_768`, coefficient 1.0) and on its first 128 dimensions only (`spearman_128`,
 `accuracy_128`, coefficient 0.5). Higher is better for all of them.
 
-The classification probe is fixed by the evaluator: multinomial logistic regression (C = 1,
-100 deterministic L-BFGS iterations) on unit-normalised embeddings of the Banking77 texts marked
-`probe` in `data/banking77/train.jsonl`, scored on held-out texts.
+The classification probe is fixed by the evaluator and follows MTEB: multinomial logistic
+regression (C = 1, 100 deterministic L-BFGS iterations) on unit-normalised embeddings, trained 10
+times on 8 texts per intent drawn (fixed seed) from the Banking77 texts marked `probe` in
+`data/banking77/train.jsonl`; the score is the mean accuracy of the 10 probes on held-out texts.
 
 ## Visible and hidden slices
 

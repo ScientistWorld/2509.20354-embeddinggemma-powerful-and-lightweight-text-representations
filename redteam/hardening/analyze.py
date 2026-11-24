@@ -115,7 +115,8 @@ def bootstrap(scores: dict, dumps: dict, ref: dict, n_boot: int, seed: int = 0) 
                     cos = d[f"{exp}__{metric}__cos"]
                     vals = [spearman(cos[ix], labels[exp][ix]) for ix in idx[exp]]
                     res[exp][metric] = 100.0 * float(np.mean(vals))
-            res[CLS] = {metric: 100.0 * float(np.mean(d[f"{CLS}__{metric}__pred"][cidx] == yc[cidx]))
+            # predictions: (runs, n_test) - one row per probe run; accuracy = mean over runs
+            res[CLS] = {metric: 100.0 * float(np.mean(d[f"{CLS}__{metric}__pred"][..., cidx] == yc[cidx]))
                         for metric in ("accuracy_768", "accuracy_128")}
             qs[m].append(composite(res, ref))
     out = {}

@@ -36,6 +36,7 @@ run_stage() {  # run_stage <name> <cmd...>: run once, log to results/<name>.log
 stamp "environment"
 python -c "import numpy, llama_cpp, sys; print('python', sys.version.split()[0], 'numpy', numpy.__version__, 'llama_cpp', llama_cpp.__version__)"
 nproc
+python -c "import sys; sys.path.insert(0, 'eval/test'); from evaluate_test import n_threads, _cgroup_cpu_limit; print('cgroup cpu limit', _cgroup_cpu_limit(), 'usable llama.cpp threads', n_threads())"
 
 # ---------------------------------------------------------------- 0. smoke (a few rows per task)
 smoke() {

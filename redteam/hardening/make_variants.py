@@ -26,13 +26,81 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import sys
 import time
 from collections import defaultdict
 from pathlib import Path
 
-import numpy as np
+
+def _burn(n: int) -> None:
+    x = 0
+    for i in range(n):
+        x += i * i
+
+
+def _cgroup_cpu_limit() -> int | None:
+    limits = []
+    try:
+        for line in Path("/proc/self/cgroup").read_text().splitlines():
+            parts = line.split(":", 2)
+            if len(parts) != 3:
+                continue
+            hier, ctrl, rel = parts
+            if hier == "0":
+                top = Path("/sys/fs/cgroup")
+                for d in [Path(str(top) + rel), *Path(str(top) + rel).parents]:
+                    f = d / "cpu.max"
+                    if f.is_file():
+                        quota, period = f.read_text().split()[:2]
+                        if quota != "max":
+                            limits.append(math.ceil(int(quota) / int(period)))
+                    if d == top:
+                        break
+            elif "cpu" in ctrl.split(","):
+                for base in ("/sys/fs/cgroup/cpu,cpuacct", "/sys/fs/cgroup/cpu"):
+                    for d in (Path(base + rel), Path(base)):
+                        fq, fp = d / "cpu.cfs_quota_us", d / "cpu.cfs_period_us"
+                        if fq.is_file() and fp.is_file() and int(fq.read_text()) > 0:
+                            limits.append(math.ceil(int(fq.read_text()) / int(fp.read_text())))
+    except Exception:  # noqa: BLE001
+        pass
+    return min(limits) if limits else None
+
+
+def usable_cpus() -> int:
+    """Same rule as the evaluators: affinity, cgroup quota, then a short measurement of real parallelism."""
+    try:
+        n = len(os.sched_getaffinity(0))
+    except AttributeError:
+        n = os.cpu_count() or 1
+    n = max(1, min(n, 16))
+    limit = _cgroup_cpu_limit()
+    if limit:
+        n = max(1, min(n, limit))
+    if n > 1:
+        import multiprocessing as mp
+
+        work = 2_000_000
+        t0 = time.perf_counter()
+        _burn(work)
+        t1 = time.perf_counter() - t0
+        procs = [mp.get_context("fork").Process(target=_burn, args=(work,)) for _ in range(n)]
+        t0 = time.perf_counter()
+        for pr in procs:
+            pr.start()
+        for pr in procs:
+            pr.join()
+        n = max(1, min(n, int(n * t1 / max(time.perf_counter() - t0, 1e-9) + 0.5)))
+    return n
+
+
+USABLE_CPUS = usable_cpus() if __name__ == "__main__" else 1
+for _var in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
+    os.environ.setdefault(_var, str(USABLE_CPUS))
+
+import numpy as np  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -54,11 +122,7 @@ def log(msg: str) -> None:
 
 
 def n_threads() -> int:
-    try:
-        n = len(os.sched_getaffinity(0))
-    except AttributeError:
-        n = os.cpu_count() or 1
-    return max(1, min(n, 16))
+    return USABLE_CPUS
 
 
 def make_llm(threads: int):
@@ -409,7 +473,9 @@ def main() -> None:
     tag = f"_lim{a.limit}" if a.limit else ""
     xs_raw = cached_embed(llm, cache, f"vis_sts{tag}", sts_texts, PROMPTS["sts"])
     xc_raw = cached_embed(llm, cache, f"vis_cls{tag}", cls_texts, PROMPTS["classification"])
-    report["determinism"] = determinism_check(threads, sts_texts[:48])
+    report["usable_cpus"] = threads
+    report["determinism"] = (determinism_check(threads, sts_texts[:48]) if threads > 1
+                             else {"skipped": "only one usable CPU"})
     log(f"determinism check: {report['determinism']}")
     del llm
 

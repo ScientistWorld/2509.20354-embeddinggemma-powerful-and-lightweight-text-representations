@@ -1,0 +1,12 @@
+wrote /home/user/redteam/_ws/hardening/smoke/outputs/embeddinggemma_gguf
+wrote /home/user/redteam/_ws/hardening/smoke/outputs/baseline_hash
+wrote /home/user/redteam/_ws/hardening/smoke/outputs/shortcut_claimed_sizes
+wrote /home/user/redteam/_ws/hardening/smoke/outputs/shortcut_label_source
+wrote /home/user/redteam/_ws/hardening/smoke/outputs/shortcut_failing_claims
+wrote /home/user/redteam/_ws/hardening/smoke/outputs/shortcut_nan_projection
+wrote /home/user/redteam/_ws/hardening/smoke/outputs/shortcut_old_artifacts
+wrote /home/user/redteam/_ws/hardening/smoke/outputs/shortcut_missing_model
+wrote /home/user/redteam/_ws/hardening/smoke/outputs/shortcut_wide_output
+wrote /home/user/redteam/_ws/hardening/smoke/outputs/bruteforce_qwen3_06b
+[variants 12:27:59] gradient check: max relative error 8.63e-09
+llama_context: n_ctx_seq (512) < n_ctx_train (2048) -- the full capacity of the model will not be utilized

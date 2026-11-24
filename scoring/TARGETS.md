@@ -20,8 +20,8 @@ produces itself by running the submitted `outputs/<method>/model.json`.
 
 ## Primary: general-purpose use beyond similarity
 
-`banking77_classification` (weight 0.2), accuracy of the evaluator's fixed linear probe. The paper
-reports 91.45 under the MTEB protocol.
+`banking77_classification` (weight 0.2), mean accuracy of the evaluator's 10 few-shot linear probes
+(MTEB protocol: 8 training texts per intent per probe). The paper reports 91.45.
 
 - **Metric**: `accuracy_768` (higher is better)
 

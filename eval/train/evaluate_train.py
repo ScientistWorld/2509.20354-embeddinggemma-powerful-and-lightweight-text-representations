@@ -43,6 +43,8 @@ import struct
 import subprocess
 import sys
 import tempfile
+import time
+from collections import defaultdict
 from pathlib import Path
 
 import numpy as np
@@ -61,6 +63,7 @@ MAX_PROMPT_CHARS = 128
 MAX_GGUF_BYTES = 4 << 30
 MAX_PROJ_BYTES = 1 << 30
 PROBE_C = 1.0
+PROBE_RUNS, PROBE_PER_LABEL, PROBE_SEED = 10, 8, 42   # MTEB classification protocol
 POOLINGS = ("model", "mean", "cls", "last")
 PROMPT_KINDS = ("sts", "classification")
 
@@ -106,8 +109,10 @@ def load_experiments(limit: int) -> dict[str, dict]:
             evals = [r for r in rows if r["part"] == "dev"]
             if limit:
                 probe, evals = probe[: 4 * limit], evals[:limit]
-            texts = sorted({r["text"] for r in probe} | {r["text"] for r in evals})
-            out[name] = {"kind": "classification", "probe": probe, "eval": evals, "texts": texts}
+            runs = probe_samples([int(r["label"]) for r in probe])
+            used = {probe[i]["text"] for run in runs for i in run}
+            texts = sorted(used | {r["text"] for r in evals})
+            out[name] = {"kind": "classification", "probe": probe, "runs": runs, "eval": evals, "texts": texts}
     return out
 
 
@@ -295,12 +300,73 @@ def hash_bow_embed(texts: list[str], dim: int) -> np.ndarray:
     return out
 
 
+def _burn(n: int) -> None:
+    x = 0
+    for i in range(n):
+        x += i * i
+
+
+def _cgroup_cpu_limit() -> int | None:
+    """CPU quota of this process's cgroup (v2 cpu.max or v1 cfs quota), rounded up; None if unlimited."""
+    limits = []
+    try:
+        for line in Path("/proc/self/cgroup").read_text().splitlines():
+            parts = line.split(":", 2)
+            if len(parts) != 3:
+                continue
+            hier, ctrl, rel = parts
+            if hier == "0":
+                top = Path("/sys/fs/cgroup")
+                for d in [Path(str(top) + rel), *Path(str(top) + rel).parents]:
+                    f = d / "cpu.max"
+                    if f.is_file():
+                        quota, period = f.read_text().split()[:2]
+                        if quota != "max":
+                            limits.append(math.ceil(int(quota) / int(period)))
+                    if d == top:
+                        break
+            elif "cpu" in ctrl.split(","):
+                for base in ("/sys/fs/cgroup/cpu,cpuacct", "/sys/fs/cgroup/cpu"):
+                    for d in (Path(base + rel), Path(base)):
+                        fq, fp = d / "cpu.cfs_quota_us", d / "cpu.cfs_period_us"
+                        if fq.is_file() and fp.is_file() and int(fq.read_text()) > 0:
+                            limits.append(math.ceil(int(fq.read_text()) / int(fp.read_text())))
+    except Exception:  # noqa: BLE001 - best effort
+        pass
+    return min(limits) if limits else None
+
+
 def n_threads() -> int:
+    """Threads for llama.cpp: CPUs this process can actually use (affinity, cgroup quota, measured).
+
+    llama.cpp's threads spin at barriers, so more threads than usable CPUs can slow it down by orders
+    of magnitude. The vectors do not depend on the thread count (each output value is computed by one
+    thread in a fixed order), only the speed does.
+    """
     try:
         n = len(os.sched_getaffinity(0))
     except AttributeError:
         n = os.cpu_count() or 1
-    return max(1, min(n, 16))
+    n = max(1, min(n, 16))
+    limit = _cgroup_cpu_limit()
+    if limit:
+        n = max(1, min(n, limit))
+    if n > 1:
+        import multiprocessing as mp
+
+        work = 2_000_000
+        t0 = time.perf_counter()
+        _burn(work)
+        t1 = time.perf_counter() - t0
+        procs = [mp.get_context("fork").Process(target=_burn, args=(work,)) for _ in range(n)]
+        t0 = time.perf_counter()
+        for pr in procs:
+            pr.start()
+        for pr in procs:
+            pr.join()
+        usable = n * t1 / max(time.perf_counter() - t0, 1e-9)
+        n = max(1, min(n, int(usable + 0.5)))
+    return n
 
 
 class Embedder:
@@ -327,12 +393,15 @@ class Embedder:
         outs = {name: cache / f"{name}.npy" for name in self.experiments}
         if not all(p.exists() for p in outs.values()):
             cache.mkdir(exist_ok=True)
+            threads = n_threads()
+            t0 = time.time()
+            print(f"[evaluate_train] embedding with {model.name} (pooling {parsed['pooling']}) on {threads} threads", flush=True)
             cfg = {
                 "model": str(model),
                 "pooling": parsed["pooling"],
                 "n_ctx": N_CTX,
                 "batch": BATCH,
-                "n_threads": n_threads(),
+                "n_threads": threads,
                 "jobs": [
                     {
                         "name": name,
@@ -355,6 +424,7 @@ class Embedder:
                 msg = f"embedding worker failed (exit {proc.returncode}): {' | '.join(tail)}"
                 self.failed[key] = msg
                 raise MethodFailure(msg)
+            print(f"[evaluate_train] embedded in {time.time() - t0:.0f}s", flush=True)
         return {name: np.load(path).astype(np.float64) for name, path in outs.items()}
 
 
@@ -504,21 +574,44 @@ def fit_logreg(x: np.ndarray, y: np.ndarray, n_classes: int, c: float = PROBE_C,
     return theta[: d * n_classes].reshape(d, n_classes), theta[d * n_classes :]
 
 
+def probe_samples(labels: list[int]) -> list[list[int]]:
+    """MTEB's undersampling: for each run, reshuffle the index list with RandomState(seed) and keep
+    the first PROBE_PER_LABEL indices of every label (the shuffled list carries over between runs)."""
+    idxs = list(range(len(labels)))
+    runs = []
+    for _ in range(PROBE_RUNS):
+        np.random.RandomState(PROBE_SEED).shuffle(idxs)
+        count: dict[int, int] = defaultdict(int)
+        chosen = []
+        for i in idxs:
+            if count[labels[i]] < PROBE_PER_LABEL:
+                chosen.append(i)
+                count[labels[i]] += 1
+        runs.append(chosen)
+    return runs
+
+
 def classification_metrics(vecs: np.ndarray, exp: dict, dump: dict, name: str) -> dict[str, float]:
+    """Mean accuracy over PROBE_RUNS logistic-regression probes, each fit on PROBE_PER_LABEL texts per label."""
     index = {t: i for i, t in enumerate(exp["texts"])}
-    x_probe = vecs[[index[r["text"]] for r in exp["probe"]]]
     x_eval = vecs[[index[r["text"]] for r in exp["eval"]]]
-    y_probe = np.array([int(r["label"]) for r in exp["probe"]])
     y_eval = np.array([int(r["label"]) for r in exp["eval"]])
-    n_classes = int(max(y_probe.max(), y_eval.max())) + 1
+    y_pool = np.array([int(r["label"]) for r in exp["probe"]])
+    x_pool_idx = np.array([index.get(r["text"], -1) for r in exp["probe"]])
+    n_classes = int(max(y_pool.max(), y_eval.max())) + 1
     out = {}
     for metric, dims in (("accuracy_768", None), ("accuracy_128", TRUNC_DIM)):
-        xp = _unit_rows(x_probe[:, :dims] if dims else x_probe)
         xe = _unit_rows(x_eval[:, :dims] if dims else x_eval)
-        w, b = fit_logreg(xp, y_probe, n_classes)
-        pred = np.argmax(xe @ w + b, axis=1)
-        dump[f"{name}__{metric}__pred"] = pred
-        out[metric] = 100.0 * float(np.mean(pred == y_eval))
+        preds, accs = [], []
+        for run in exp["runs"]:
+            xp = vecs[x_pool_idx[run]]
+            xp = _unit_rows(xp[:, :dims] if dims else xp)
+            w, b = fit_logreg(xp, y_pool[run], n_classes)
+            pred = np.argmax(xe @ w + b, axis=1)
+            preds.append(pred)
+            accs.append(float(np.mean(pred == y_eval)))
+        dump[f"{name}__{metric}__pred"] = np.stack(preds)
+        out[metric] = 100.0 * float(np.mean(accs))
     return out
 
 

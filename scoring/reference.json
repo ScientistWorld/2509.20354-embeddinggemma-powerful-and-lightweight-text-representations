@@ -179,14 +179,14 @@
       "_paper_128d_aggregate": "MTEB(Multilingual, v2) STS task-type mean: 73.8 at 128d vs 74.7 at 768d (Table 6)."
     },
     "banking77_classification": {
-      "description": "Banking77 intent classification (77 classes, English). The evaluator fits a fixed logistic-regression probe (C=1, 100 L-BFGS iterations, unit-normalised embeddings) on the embeddings of a fixed set of public training texts and reports accuracy on the held-out public test split. Added to cover the paper's general-purpose claim beyond similarity (classification is one of MTEB's task types).",
+      "description": "Banking77 intent classification (77 classes, English), MTEB protocol: a logistic-regression probe (C=1, 100 L-BFGS iterations, on unit-normalised embeddings) is trained 10 times on 8 texts per intent, drawn with a fixed seed from a fixed pool of public training texts, and the mean accuracy on held-out public test texts is reported. Added to cover the paper's general-purpose claim beyond similarity (classification is one of MTEB's task types).",
       "weight": 0.2,
       "primary_metric": "accuracy_768",
       "metrics": {
         "accuracy_768": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "100 x accuracy of the evaluator's linear probe on the full output embeddings."
+          "description": "100 x mean accuracy of the evaluator's 10 few-shot linear probes on the full output embeddings."
         },
         "accuracy_128": {
           "higher_is_better": true,
@@ -200,7 +200,7 @@
           "accuracy_768": 91.45
         }
       },
-      "_paper_source": "Paper Table 10/11: Banking77Classification = 91.45 (MTEB protocol, bf16). The gym's probe protocol (one deterministic probe on ~70% of the public train split) differs from MTEB's, so this is indicative.",
+      "_paper_source": "Paper Table 10/11: Banking77Classification = 91.45 (MTEB protocol: 10 logistic-regression runs on 8 examples per label, bf16 weights). The gym draws the 8-per-label samples from ~70% of the public train split, with MTEB's sampling rule and seed.",
       "_paper_128d_aggregate": "MTEB(Eng, v2) classification task-type mean: 85.9 at 128d vs 87.6 at 768d (Table 7)."
     }
   }
