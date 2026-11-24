@@ -16,9 +16,10 @@ an embedding model. This evaluator runs that model itself, on held-out texts tha
 
 Nothing the method writes is trusted: parameter count and file size are measured from the files,
 embedding dimension from the produced vectors, and labels never leave this process. Any failed
-check (missing/invalid spec, more than 500M parameters, output dimension outside [128, 768],
-non-finite vectors, crashing model) scores the method with the worst value of every metric in every
-experiment. Every non-hidden directory under ``outputs/`` is scored as a method.
+check (missing/invalid spec, more than 500M parameters, model files larger than 1 GB (500M
+parameters at 16 bits), output dimension outside [128, 768], non-finite vectors, crashing model)
+scores the method with the worst value of every metric in every experiment. Every non-hidden
+directory under ``outputs/`` is scored as a method; extra keys in model.json are ignored.
 """
 
 from __future__ import annotations
@@ -49,6 +50,7 @@ DATA = HERE / "data"
 SLICE = "test"
 
 PARAM_BUDGET_M = 500.0
+MAX_MODEL_BYTES = 1_000_000_000      # all model files together: 500M parameters at 16 bits each
 MIN_DIM, MAX_DIM, TRUNC_DIM = 128, 768, 128
 N_CTX = 512
 BATCH = 16
@@ -532,9 +534,12 @@ def evaluate_method(method_dir: Path, experiments: dict, embedder: Embedder, inf
     parsed = parse_spec(method_dir)
     params_m = parsed["params"] / 1e6
     info["param_count_M"] = round(params_m, 3)
-    info["model_size_MB"] = round(sum(p.stat().st_size for p in parsed["files"]) / 2**20, 3)
+    size_bytes = sum(p.stat().st_size for p in parsed["files"])
+    info["model_size_MB"] = round(size_bytes / 1e6, 3)
     if params_m > PARAM_BUDGET_M:
         raise MethodFailure(f"{params_m:.1f}M parameters exceed the {PARAM_BUDGET_M:.0f}M budget")
+    if size_bytes > MAX_MODEL_BYTES:
+        raise MethodFailure(f"model files total {size_bytes / 1e6:.1f} MB, above the {MAX_MODEL_BYTES / 1e6:.0f} MB limit")
     vectors = method_vectors(parsed, embedder)
     dims = {arr.shape[1] for arr in vectors.values()}
     if len(dims) != 1:

@@ -1,24 +1,16 @@
 #!/bin/bash
-# Example job script submitted via the end-of-turn YAML block.
+# Job script (runs in the gym's container, workspace at /home/user, no internet).
 #
-# This runs inside the compute container with:
-#   - Your workspace mounted at /home/user
-#   - GPU(s) available
-#   - No internet access
-#
-# Make sure all data, code, and dependencies are already in the
-# workspace or baked into the container before submitting.
+# This job: the hardening check. It first reproduces the reference end to end on its own
+# (scripts/reproduce.sh: outputs/ holds only the reference; writes scoring/scores_{train,test}.json
+# and scoring/scores.json), then scores the variants and shortcut probes in separate workspaces
+# under redteam/_ws/hardening/ and writes redteam/hardening/results/. See
+# redteam/hardening/run_hardening.sh.
 
-set -euo pipefail
+set -uo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 export PYTHONPATH="$ROOT_DIR:${PYTHONPATH:-}"
 
-LIMIT="${LIMIT:-0}"
-
-# Score the existing final method artifacts on the visible train slice and
-# held-out test slice. The split evaluators discover all method artifacts under
-# outputs/ and write scoring/scores_{train,test}.json.
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
+bash redteam/hardening/run_hardening.sh

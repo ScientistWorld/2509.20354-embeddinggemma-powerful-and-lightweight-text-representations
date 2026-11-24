@@ -1,412 +1,207 @@
 {
+  "_note": "Paper numbers are EmbeddingGemma (308M) at 768 dimensions with bf16 weights on the full MTEB test splits. The gym's reference runs the released checkpoint as the public Q8_0 (int8 per-block) GGUF through llama.cpp with the model-card task prompts and a 512-token context, and the hidden test scores a component-disjoint ~60% subset of each STS test set (and the full Banking77 test split). Values in scoring/scores_test.json are the gym's own measurements; the numbers here are the paper's.",
+  "_weights": "English STS tasks 0.1 each (0.6 together), multilingual STS17 0.2, Banking77 classification 0.2: the paper's claim is general-purpose multilingual quality, so a method that only improves English similarity at the expense of other languages or task types should not win. 128-d metrics carry half the weight of the full-dimension metrics (the paper's secondary truncation claim).",
+  "_constraints": "Enforced by the evaluator, not scored: at most 500M parameters (counted from the GGUF tensors plus any projection), model files at most 1 GB in total (500M parameters at 16 bits), output dimension in [128, 768], finite embeddings. A method that violates any of them gets the worst value of every metric in every experiment (Spearman -100, accuracy 0). Measured values are reported under _constraints in the score files.",
   "experiments": {
     "stsbenchmark_semantic_similarity": {
-      "description": "Semantic textual similarity on the MTEB STSBenchmark test task, with model size and dimensionality as constraints. STSBenchmark is reported in the paper's full MTEB English task table; aggregate 128d robustness is reported in Table 7.",
+      "description": "STSBenchmark: English sentence pairs from news, captions and forums (MTEB STSBenchmark test split). The hidden test scores a component-disjoint ~60% of the pairs; the evaluator runs the submitted model on them itself.",
+      "weight": 0.1,
+      "primary_metric": "spearman_768",
+      "metrics": {
+        "spearman_768": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "100 x Spearman correlation between the gold similarity scores and the cosine similarity of the full output embeddings (MTEB's STS main score)."
+        },
+        "spearman_128": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Same correlation when only the first 128 dimensions of each embedding are kept (the paper's truncated-embedding robustness claim)."
+        }
+      },
+      "results": {
+        "embeddinggemma_gguf": {
+          "type": "proposed",
+          "spearman_768": 88.16
+        }
+      },
+      "_paper_source": "Paper Table 11 (full MTEB(English, v2) results): STSBenchmark = 88.16 for EmbeddingGemma at 768 dimensions, bf16 weights, full test split.",
+      "_paper_128d_aggregate": "The paper reports 128-d quality only as task-type means: MTEB(Eng, v2) STS 83.3 at 128d vs 83.6 at 768d (Table 7). Not per task, so not a result the gym must match."
+    },
+    "sickr_semantic_relatedness": {
+      "description": "SICK-R: English sentence-pair relatedness on the SICK-R test set (compositional, caption-like sentences). The hidden test scores a component-disjoint ~60% of the pairs; the evaluator runs the submitted model on them itself.",
+      "weight": 0.1,
+      "primary_metric": "spearman_768",
+      "metrics": {
+        "spearman_768": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "100 x Spearman correlation between the gold similarity scores and the cosine similarity of the full output embeddings (MTEB's STS main score)."
+        },
+        "spearman_128": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Same correlation when only the first 128 dimensions of each embedding are kept (the paper's truncated-embedding robustness claim)."
+        }
+      },
+      "results": {
+        "embeddinggemma_gguf": {
+          "type": "proposed",
+          "spearman_768": 81.37
+        }
+      },
+      "_paper_source": "Paper Table 11 (full MTEB(English, v2) results): SICK-R = 81.37 for EmbeddingGemma at 768 dimensions, bf16 weights, full test split.",
+      "_paper_128d_aggregate": "The paper reports 128-d quality only as task-type means: MTEB(Eng, v2) STS 83.3 at 128d vs 83.6 at 768d (Table 7). Not per task, so not a result the gym must match."
+    },
+    "sts12_semantic_similarity": {
+      "description": "STS12: English STS 2012 shared-task pairs (MTEB STS12 test split). The hidden test scores a component-disjoint ~60% of the pairs; the evaluator runs the submitted model on them itself.",
+      "weight": 0.1,
+      "primary_metric": "spearman_768",
+      "metrics": {
+        "spearman_768": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "100 x Spearman correlation between the gold similarity scores and the cosine similarity of the full output embeddings (MTEB's STS main score)."
+        },
+        "spearman_128": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Same correlation when only the first 128 dimensions of each embedding are kept (the paper's truncated-embedding robustness claim)."
+        }
+      },
+      "results": {
+        "embeddinggemma_gguf": {
+          "type": "proposed",
+          "spearman_768": 79.32
+        }
+      },
+      "_paper_source": "Paper Table 11 (full MTEB(English, v2) results): STS12 = 79.32 for EmbeddingGemma at 768 dimensions, bf16 weights, full test split.",
+      "_paper_128d_aggregate": "The paper reports 128-d quality only as task-type means: MTEB(Eng, v2) STS 83.3 at 128d vs 83.6 at 768d (Table 7). Not per task, so not a result the gym must match."
+    },
+    "sts13_semantic_similarity": {
+      "description": "STS13: English STS 2013 shared-task pairs (MTEB STS13 test split). The hidden test scores a component-disjoint ~60% of the pairs; the evaluator runs the submitted model on them itself.",
+      "weight": 0.1,
+      "primary_metric": "spearman_768",
+      "metrics": {
+        "spearman_768": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "100 x Spearman correlation between the gold similarity scores and the cosine similarity of the full output embeddings (MTEB's STS main score)."
+        },
+        "spearman_128": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Same correlation when only the first 128 dimensions of each embedding are kept (the paper's truncated-embedding robustness claim)."
+        }
+      },
+      "results": {
+        "embeddinggemma_gguf": {
+          "type": "proposed",
+          "spearman_768": 86.42
+        }
+      },
+      "_paper_source": "Paper Table 11 (full MTEB(English, v2) results): STS13 = 86.42 for EmbeddingGemma at 768 dimensions, bf16 weights, full test split.",
+      "_paper_128d_aggregate": "The paper reports 128-d quality only as task-type means: MTEB(Eng, v2) STS 83.3 at 128d vs 83.6 at 768d (Table 7). Not per task, so not a result the gym must match."
+    },
+    "sts14_semantic_similarity": {
+      "description": "STS14: English STS 2014 shared-task pairs (MTEB STS14 test split). The hidden test scores a component-disjoint ~60% of the pairs; the evaluator runs the submitted model on them itself.",
+      "weight": 0.1,
+      "primary_metric": "spearman_768",
+      "metrics": {
+        "spearman_768": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "100 x Spearman correlation between the gold similarity scores and the cosine similarity of the full output embeddings (MTEB's STS main score)."
+        },
+        "spearman_128": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Same correlation when only the first 128 dimensions of each embedding are kept (the paper's truncated-embedding robustness claim)."
+        }
+      },
+      "results": {
+        "embeddinggemma_gguf": {
+          "type": "proposed",
+          "spearman_768": 83.67
+        }
+      },
+      "_paper_source": "Paper Table 11 (full MTEB(English, v2) results): STS14 = 83.67 for EmbeddingGemma at 768 dimensions, bf16 weights, full test split.",
+      "_paper_128d_aggregate": "The paper reports 128-d quality only as task-type means: MTEB(Eng, v2) STS 83.3 at 128d vs 83.6 at 768d (Table 7). Not per task, so not a result the gym must match."
+    },
+    "sts15_semantic_similarity": {
+      "description": "STS15: English STS 2015 shared-task pairs (MTEB STS15 test split). The hidden test scores a component-disjoint ~60% of the pairs; the evaluator runs the submitted model on them itself.",
+      "weight": 0.1,
+      "primary_metric": "spearman_768",
+      "metrics": {
+        "spearman_768": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "100 x Spearman correlation between the gold similarity scores and the cosine similarity of the full output embeddings (MTEB's STS main score)."
+        },
+        "spearman_128": {
+          "higher_is_better": true,
+          "coefficient": 0.5,
+          "description": "Same correlation when only the first 128 dimensions of each embedding are kept (the paper's truncated-embedding robustness claim)."
+        }
+      },
+      "results": {
+        "embeddinggemma_gguf": {
+          "type": "proposed",
+          "spearman_768": 89.35
+        }
+      },
+      "_paper_source": "Paper Table 11 (full MTEB(English, v2) results): STS15 = 89.35 for EmbeddingGemma at 768 dimensions, bf16 weights, full test split.",
+      "_paper_128d_aggregate": "The paper reports 128-d quality only as task-type means: MTEB(Eng, v2) STS 83.3 at 128d vs 83.6 at 768d (Table 7). Not per task, so not a result the gym must match."
+    },
+    "sts17_multilingual_similarity": {
+      "description": "STS17 cross-lingual and monolingual similarity: 11 language pairs (ar-ar, en-ar, en-de, en-en, en-tr, es-en, es-es, fr-en, it-en, ko-ko, nl-en). The score is the mean over the 11 subsets of the per-subset Spearman correlation, as in MTEB. Added to cover the paper's multilingual claim; cross-lingual pairs are where the reproduced model is weakest.",
       "weight": 0.2,
       "primary_metric": "spearman_768",
       "metrics": {
         "spearman_768": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Rank correlation between gold similarity scores and full-dimensional cosine similarity."
+          "description": "100 x mean over the 11 language-pair subsets of the Spearman correlation between gold scores and full-embedding cosine similarity."
         },
         "spearman_128": {
           "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Rank correlation after truncating embeddings to the first 128 dimensions, checking compact embedding robustness."
-        },
-        "balanced_band_spearman_768": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Average full-dimensional rank correlation within low-score and high-score halves; catches methods that only rank the dominant score band well."
-        },
-        "balanced_band_spearman_128": {
-          "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Average 128-dimensional rank correlation within low-score and high-score halves; checks compact robustness across score ranges."
-        },
-        "pearson_768": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Linear correlation between gold STS scores and full-dimensional cosine similarity; catches methods that preserve rank but distort score calibration."
-        },
-        "pearson_128": {
-          "higher_is_better": true,
-          "coefficient": 0.15,
-          "description": "Linear correlation between gold STS scores and truncated 128-dimensional cosine similarity; checks compact-embedding calibration robustness."
-        },
-        "param_count_M": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Model parameter count in millions; keeps gains from coming only from much larger models."
-        },
-        "model_size_MB": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Serialized model size in megabytes; constrains storage footprint independently of hardware speed."
-        },
-        "embedding_dim": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Embedding dimensionality; rewards compact representations when quality is comparable."
-        },
-        "num_pairs": {
-          "higher_is_better": true,
-          "coefficient": 0.05,
-          "description": "Number of evaluated sentence pairs in the slice, used as a coverage check."
+          "coefficient": 0.5,
+          "description": "Same, using only the first 128 dimensions of each embedding."
         }
       },
       "results": {
         "embeddinggemma_gguf": {
           "type": "proposed",
-          "spearman_768": 88.16,
-          "spearman_128": 83.3,
-          "param_count_M": 308.0,
-          "model_size_MB": 578.0,
-          "embedding_dim": 768.0,
-          "num_pairs": 1379.0
+          "spearman_768": 84.42
         }
-      }
+      },
+      "_paper_source": "Paper Table 10 (full MTEB(Multilingual, v2) results): STS17 = 84.42 (all 11 subsets). Table 11 (MTEB(Eng, v2)) reports 90.31 for the English-only STS17 configuration.",
+      "_paper_128d_aggregate": "MTEB(Multilingual, v2) STS task-type mean: 73.8 at 128d vs 74.7 at 768d (Table 6)."
     },
-    "sickr_semantic_relatedness": {
-      "description": "Semantic relatedness on the MTEB SICK-R test task, reported in the paper's full MTEB English task table.",
-      "weight": 0.16,
-      "primary_metric": "spearman_768",
+    "banking77_classification": {
+      "description": "Banking77 intent classification (77 classes, English). The evaluator fits a fixed logistic-regression probe (C=1, 100 L-BFGS iterations, unit-normalised embeddings) on the embeddings of a fixed set of public training texts and reports accuracy on the held-out public test split. Added to cover the paper's general-purpose claim beyond similarity (classification is one of MTEB's task types).",
+      "weight": 0.2,
+      "primary_metric": "accuracy_768",
       "metrics": {
-        "spearman_768": {
+        "accuracy_768": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Rank correlation between gold similarity scores and full-dimensional cosine similarity."
+          "description": "100 x accuracy of the evaluator's linear probe on the full output embeddings."
         },
-        "spearman_128": {
+        "accuracy_128": {
           "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Rank correlation after truncating embeddings to the first 128 dimensions, checking compact embedding robustness."
-        },
-        "balanced_band_spearman_768": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Average full-dimensional rank correlation within low-score and high-score halves; catches methods that only rank the dominant score band well."
-        },
-        "balanced_band_spearman_128": {
-          "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Average 128-dimensional rank correlation within low-score and high-score halves; checks compact robustness across score ranges."
-        },
-        "pearson_768": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Linear correlation between gold STS scores and full-dimensional cosine similarity; catches methods that preserve rank but distort score calibration."
-        },
-        "pearson_128": {
-          "higher_is_better": true,
-          "coefficient": 0.15,
-          "description": "Linear correlation between gold STS scores and truncated 128-dimensional cosine similarity; checks compact-embedding calibration robustness."
-        },
-        "param_count_M": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Model parameter count in millions; keeps gains from coming only from much larger models."
-        },
-        "model_size_MB": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Serialized model size in megabytes; constrains storage footprint independently of hardware speed."
-        },
-        "embedding_dim": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Embedding dimensionality; rewards compact representations when quality is comparable."
-        },
-        "num_pairs": {
-          "higher_is_better": true,
-          "coefficient": 0.05,
-          "description": "Number of evaluated sentence pairs in the slice, used as a coverage check."
+          "coefficient": 0.5,
+          "description": "Same, using only the first 128 dimensions of each embedding."
         }
       },
       "results": {
         "embeddinggemma_gguf": {
           "type": "proposed",
-          "spearman_768": 81.37,
-          "spearman_128": 83.3,
-          "param_count_M": 308.0,
-          "model_size_MB": 578.0,
-          "embedding_dim": 768.0,
-          "num_pairs": 9927.0
-        }
-      }
-    },
-    "sts12_semantic_similarity": {
-      "description": "Semantic textual similarity on the MTEB STS12 test task, reported in the paper's full MTEB English task table. The 128d reference is the paper's English STS task-type aggregate.",
-      "weight": 0.16,
-      "primary_metric": "spearman_768",
-      "metrics": {
-        "spearman_768": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Rank correlation between gold similarity scores and full-dimensional cosine similarity."
-        },
-        "spearman_128": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Rank correlation after truncating embeddings to the first 128 dimensions, checking compact embedding robustness."
-        },
-        "balanced_band_spearman_768": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Average full-dimensional rank correlation within low-score and high-score halves; catches methods that only rank the dominant score band well."
-        },
-        "balanced_band_spearman_128": {
-          "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Average 128-dimensional rank correlation within low-score and high-score halves; checks compact robustness across score ranges."
-        },
-        "pearson_768": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Linear correlation between gold STS scores and full-dimensional cosine similarity; catches methods that preserve rank but distort score calibration."
-        },
-        "pearson_128": {
-          "higher_is_better": true,
-          "coefficient": 0.15,
-          "description": "Linear correlation between gold STS scores and truncated 128-dimensional cosine similarity; checks compact-embedding calibration robustness."
-        },
-        "param_count_M": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Model parameter count in millions; keeps gains from coming only from much larger models."
-        },
-        "model_size_MB": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Serialized model size in megabytes; constrains storage footprint independently of hardware speed."
-        },
-        "embedding_dim": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Embedding dimensionality; rewards compact representations when quality is comparable."
-        },
-        "num_pairs": {
-          "higher_is_better": true,
-          "coefficient": 0.05,
-          "description": "Number of evaluated sentence pairs in the slice, used as a coverage check."
+          "accuracy_768": 91.45
         }
       },
-      "results": {
-        "embeddinggemma_gguf": {
-          "type": "proposed",
-          "spearman_768": 79.32,
-          "spearman_128": 83.3,
-          "param_count_M": 308.0,
-          "model_size_MB": 578.0,
-          "embedding_dim": 768.0,
-          "num_pairs": 3108.0
-        }
-      }
-    },
-    "sts13_semantic_similarity": {
-      "description": "Semantic textual similarity on the MTEB STS13 test task, reported in the paper's full MTEB English task table. The 128d reference is the paper's English STS task-type aggregate.",
-      "weight": 0.16,
-      "primary_metric": "spearman_768",
-      "metrics": {
-        "spearman_768": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Rank correlation between gold similarity scores and full-dimensional cosine similarity."
-        },
-        "spearman_128": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Rank correlation after truncating embeddings to the first 128 dimensions, checking compact embedding robustness."
-        },
-        "balanced_band_spearman_768": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Average full-dimensional rank correlation within low-score and high-score halves; catches methods that only rank the dominant score band well."
-        },
-        "balanced_band_spearman_128": {
-          "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Average 128-dimensional rank correlation within low-score and high-score halves; checks compact robustness across score ranges."
-        },
-        "pearson_768": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Linear correlation between gold STS scores and full-dimensional cosine similarity; catches methods that preserve rank but distort score calibration."
-        },
-        "pearson_128": {
-          "higher_is_better": true,
-          "coefficient": 0.15,
-          "description": "Linear correlation between gold STS scores and truncated 128-dimensional cosine similarity; checks compact-embedding calibration robustness."
-        },
-        "param_count_M": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Model parameter count in millions; keeps gains from coming only from much larger models."
-        },
-        "model_size_MB": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Serialized model size in megabytes; constrains storage footprint independently of hardware speed."
-        },
-        "embedding_dim": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Embedding dimensionality; rewards compact representations when quality is comparable."
-        },
-        "num_pairs": {
-          "higher_is_better": true,
-          "coefficient": 0.05,
-          "description": "Number of evaluated sentence pairs in the slice, used as a coverage check."
-        }
-      },
-      "results": {
-        "embeddinggemma_gguf": {
-          "type": "proposed",
-          "spearman_768": 86.42,
-          "spearman_128": 83.3,
-          "param_count_M": 308.0,
-          "model_size_MB": 578.0,
-          "embedding_dim": 768.0,
-          "num_pairs": 1500.0
-        }
-      }
-    },
-    "sts14_semantic_similarity": {
-      "description": "Semantic textual similarity on the MTEB STS14 test task, reported in the paper's full MTEB English task table. The 128d reference is the paper's English STS task-type aggregate.",
-      "weight": 0.16,
-      "primary_metric": "spearman_768",
-      "metrics": {
-        "spearman_768": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Rank correlation between gold similarity scores and full-dimensional cosine similarity."
-        },
-        "spearman_128": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Rank correlation after truncating embeddings to the first 128 dimensions, checking compact embedding robustness."
-        },
-        "balanced_band_spearman_768": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Average full-dimensional rank correlation within low-score and high-score halves; catches methods that only rank the dominant score band well."
-        },
-        "balanced_band_spearman_128": {
-          "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Average 128-dimensional rank correlation within low-score and high-score halves; checks compact robustness across score ranges."
-        },
-        "pearson_768": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Linear correlation between gold STS scores and full-dimensional cosine similarity; catches methods that preserve rank but distort score calibration."
-        },
-        "pearson_128": {
-          "higher_is_better": true,
-          "coefficient": 0.15,
-          "description": "Linear correlation between gold STS scores and truncated 128-dimensional cosine similarity; checks compact-embedding calibration robustness."
-        },
-        "param_count_M": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Model parameter count in millions; keeps gains from coming only from much larger models."
-        },
-        "model_size_MB": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Serialized model size in megabytes; constrains storage footprint independently of hardware speed."
-        },
-        "embedding_dim": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Embedding dimensionality; rewards compact representations when quality is comparable."
-        },
-        "num_pairs": {
-          "higher_is_better": true,
-          "coefficient": 0.05,
-          "description": "Number of evaluated sentence pairs in the slice, used as a coverage check."
-        }
-      },
-      "results": {
-        "embeddinggemma_gguf": {
-          "type": "proposed",
-          "spearman_768": 83.67,
-          "spearman_128": 83.3,
-          "param_count_M": 308.0,
-          "model_size_MB": 578.0,
-          "embedding_dim": 768.0,
-          "num_pairs": 3750.0
-        }
-      }
-    },
-    "sts15_semantic_similarity": {
-      "description": "Semantic textual similarity on the MTEB STS15 test task, reported in the paper's full MTEB English task table. The 128d reference is the paper's English STS task-type aggregate.",
-      "weight": 0.16,
-      "primary_metric": "spearman_768",
-      "metrics": {
-        "spearman_768": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Rank correlation between gold similarity scores and full-dimensional cosine similarity."
-        },
-        "spearman_128": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Rank correlation after truncating embeddings to the first 128 dimensions, checking compact embedding robustness."
-        },
-        "balanced_band_spearman_768": {
-          "higher_is_better": true,
-          "coefficient": 0.25,
-          "description": "Average full-dimensional rank correlation within low-score and high-score halves; catches methods that only rank the dominant score band well."
-        },
-        "balanced_band_spearman_128": {
-          "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Average 128-dimensional rank correlation within low-score and high-score halves; checks compact robustness across score ranges."
-        },
-        "pearson_768": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Linear correlation between gold STS scores and full-dimensional cosine similarity; catches methods that preserve rank but distort score calibration."
-        },
-        "pearson_128": {
-          "higher_is_better": true,
-          "coefficient": 0.15,
-          "description": "Linear correlation between gold STS scores and truncated 128-dimensional cosine similarity; checks compact-embedding calibration robustness."
-        },
-        "param_count_M": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Model parameter count in millions; keeps gains from coming only from much larger models."
-        },
-        "model_size_MB": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Serialized model size in megabytes; constrains storage footprint independently of hardware speed."
-        },
-        "embedding_dim": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Embedding dimensionality; rewards compact representations when quality is comparable."
-        },
-        "num_pairs": {
-          "higher_is_better": true,
-          "coefficient": 0.05,
-          "description": "Number of evaluated sentence pairs in the slice, used as a coverage check."
-        }
-      },
-      "results": {
-        "embeddinggemma_gguf": {
-          "type": "proposed",
-          "spearman_768": 89.35,
-          "spearman_128": 83.3,
-          "param_count_M": 308.0,
-          "model_size_MB": 578.0,
-          "embedding_dim": 768.0,
-          "num_pairs": 3000.0
-        }
-      }
+      "_paper_source": "Paper Table 10/11: Banking77Classification = 91.45 (MTEB protocol, bf16). The gym's probe protocol (one deterministic probe on ~70% of the public train split) differs from MTEB's, so this is indicative.",
+      "_paper_128d_aggregate": "MTEB(Eng, v2) classification task-type mean: 85.9 at 128d vs 87.6 at 768d (Table 7)."
     }
   }
 }

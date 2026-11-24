@@ -1,36 +1,39 @@
 # Evaluation Targets
 
-## Primary: stsbenchmark_semantic_similarity
+Every number is computed by `scripts/evaluate_test.sh` (hidden slice, `scoring/scores_test.json`) and
+`scripts/evaluate_train.sh` (visible slice, `scoring/scores_train.json`) from vectors the evaluator
+produces itself by running the submitted `outputs/<method>/model.json`.
 
-Tests whether compact text embeddings preserve sentence-level semantic similarity on a standard MTEB English task.
+## Primary: English semantic similarity
 
-- **Metric**: `spearman_768` (higher is better)
-- **How to run**: `bash scripts/reproduce.sh` followed by `bash scripts/evaluate.sh`
-
-## Primary: sickr_semantic_relatedness
-
-Tests whether compact text embeddings preserve sentence-level semantic relatedness on a second paper-reported MTEB English task.
-
-- **Metric**: `spearman_768` (higher is better)
-- **How to run**: `bash scripts/reproduce.sh` followed by `bash scripts/evaluate.sh`
-
-## Primary: sts12_semantic_similarity, sts13_semantic_similarity, sts14_semantic_similarity, sts15_semantic_similarity
-
-Tests whether the same compact embedding model reproduces additional paper-reported English STS task results.
+`stsbenchmark_semantic_similarity`, `sickr_semantic_relatedness`, `sts12_semantic_similarity`,
+`sts13_semantic_similarity`, `sts14_semantic_similarity`, `sts15_semantic_similarity`
+(weight 0.1 each). The paper reports 88.16 / 81.37 / 79.32 / 86.42 / 83.67 / 89.35.
 
 - **Metric**: `spearman_768` (higher is better)
-- **How to run**: `bash scripts/reproduce.sh` followed by `bash scripts/evaluate.sh`
 
-## Constraint: compact_model_budget
+## Primary: multilingual semantic similarity
 
-Checks whether quality is achieved within the small-model regime targeted by the paper.
+`sts17_multilingual_similarity` (weight 0.2), mean over 11 language pairs. The paper reports 84.42.
 
-- **Metrics**: `param_count_M`, `model_size_MB`, and `embedding_dim` (lower is better for fixed or better quality)
-- **How to run**: included in `bash scripts/evaluate.sh` for each experiment
+- **Metric**: `spearman_768` (higher is better)
 
-## Constraint: truncated_embedding_quality
+## Primary: general-purpose use beyond similarity
 
-Checks whether the same embeddings remain useful when scored using only the first 128 dimensions.
+`banking77_classification` (weight 0.2), accuracy of the evaluator's fixed linear probe. The paper
+reports 91.45 under the MTEB protocol.
 
-- **Metric**: `spearman_128` (higher is better)
-- **How to run**: included in `bash scripts/evaluate.sh` for each experiment
+- **Metric**: `accuracy_768` (higher is better)
+
+## Secondary: truncated-embedding quality
+
+The same experiments with only the first 128 dimensions of each embedding: `spearman_128` and
+`accuracy_128` (coefficient 0.5 in every experiment). The paper reports small aggregate drops at 128
+dimensions (e.g. English STS 83.6 → 83.3).
+
+## Constraint: compact model budget (enforced, not scored)
+
+At most 500M parameters (GGUF tensors + projection), at most 1 GB of model files, output dimension
+in [128, 768], finite vectors. The evaluator measures these from the files and vectors; a violating
+method gets the worst value of every metric in every experiment. Measured values are reported under
+`_constraints` in the score files.

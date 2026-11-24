@@ -16,4 +16,6 @@
 
 set -e
 
-uv pip install --system "numpy>=1.26,<3" "llama-cpp-python>=0.3.9"
+# Pinned to the versions the stored reference scores were measured with: the evaluators run every
+# submitted model through llama.cpp, so a different llama.cpp build could shift the reference.
+uv pip install --system "numpy==2.4.6" "llama-cpp-python==0.3.28"

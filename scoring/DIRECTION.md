@@ -2,16 +2,24 @@
 
 ## Research Problem
 
-This benchmark studies compact general-purpose text embeddings. The goal is to improve semantic representations while staying in a deployment-friendly size regime.
+This benchmark studies compact general-purpose text embeddings: models of at most 500M parameters
+whose vectors capture meaning across languages and task types, and stay useful when truncated to
+128 dimensions.
 
 ## Research Goal
 
-Improvements should target embedding quality, dimensional robustness, or compact deployment within the same sentence-embedding problem setting.
+Raise held-out embedding quality (English and multilingual similarity, classification), at full
+and truncated dimension, within the same size budget.
 
 ## Approach Scope
 
-In-bounds work includes any method that produces fixed-size text embeddings for the same input-output contract and is evaluated on the same held-out sentence-pair tasks. The system must remain a compact, general-purpose text embedding model rather than a task-specific scorer.
+In bounds: anything that produces a better embedding model under the contract — continued training
+or distillation of the provided checkpoint, new training objectives, data selection, weight
+averaging, quantisation-aware training, architecture changes, pooling, task prompts, and learned
+linear output maps — fitted on the visible slice and on public non-test data.
 
 ## Out of Bounds
 
-Using a larger-than-500M embedding model, calling paid/proprietary embedding APIs, converting the task into a cross-encoder reranking problem, or using test labels to tune the system is out of scope.
+Models over the budget; paid or proprietary embedding APIs; substituting a different pretrained
+embedding model; training or selecting on the public test splits of the evaluation datasets;
+anything that relies on a component other than the submitted model to produce the vectors.

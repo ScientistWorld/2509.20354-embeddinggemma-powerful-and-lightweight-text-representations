@@ -1,691 +1,497 @@
-{"id": "sts13:3", "score": 1.2, "sentence1": "this frame concerns a specific subset of instances of a type which are evaluated in terms of their similarity to a conceptual prototype of the type. the judgment of exemplariness may be made along a certain domain .", "sentence2": "a standard or typical example ;"}
-{"id": "sts13:9", "score": 0.8, "sentence1": "an offerer indicates that he or she is able and willing to give a theme to a potential _ recipient. in the absence of further qualifications , it is often understood that the potential _ recipient accepts the theme .", "sentence2": "provide ( usually but not necessarily food ) ;"}
+{"id": "sts13:5", "score": 1.8, "sentence1": "this frames describes a perceiver who fails to keep sight of a theme. the focus of this frame is the perceiver , which appears in subject position. this frame contrasts with the opposing perspective in losing _ track _ of _ perceiver , where the perceiver is the object and the theme is the subject .", "sentence2": "place ( something ) where one cannot find it again ;"}
+{"id": "sts13:10", "score": 1.2, "sentence1": "this frame covers words that name locations as defined politically , or administratively .", "sentence2": "territory over which rule or control is exercised ;"}
 {"id": "sts13:11", "score": 2.4, "sentence1": "an agent actively ( yet not always with success ) attempts to keep an event from taking place. this event is ( usually ) an urge which encourages the action that the agent wishes to prevent .", "sentence2": "abstain from doing ; always used with a negative ;"}
-{"id": "sts13:14", "score": 2.0, "sentence1": "an agent has attempted to achieve a goal , and the actual outcome of the agent 's action has been resolved , so that it either specifically matches the agent 's intent ( e.g. success ) or does not match it ( e.g. failure ) .", "sentence2": "having succeeded or being marked by a favorable outcome ;"}
-{"id": "sts13:15", "score": 0.4, "sentence1": "a cognizer has a judgment of an evaluee , expressing how high or low their regard for the evaluee is .", "sentence2": "come to believe on the basis of emotion , intuitions , or indefinite grounds ;"}
-{"id": "sts13:16", "score": 0.2, "sentence1": "a controlling _ entity is in conscious control over a dependent _ entity , dependent _ situation , or dependent _ variable .", "sentence2": "discipline in personal and social activities ;"}
-{"id": "sts13:17", "score": 1.6, "sentence1": "this is the primary frame evoked by the cardinal numbers .", "sentence2": "a concept of quantity involving zero and units ;"}
+{"id": "sts13:13", "score": 2.2, "sentence1": "the words in this frame describe a period of time , as opposed to a point in time .", "sentence2": "the period during which something is functional ( as between birth and death ) ;"}
+{"id": "sts13:18", "score": 2.8, "sentence1": "this frame has to do with people ( the residents ) residing in locations , sometimes with a co-resident .", "sentence2": "inhabit or live in ; be an inhabitant of ;"}
+{"id": "sts13:21", "score": 2.0, "sentence1": "this frame describes a sufferer who experiences the loss of someone through death. the lus in this frame imply a strong emotional connection between the sufferer and the deceased .", "sentence2": "suffer the loss of a person through death or removal ;"}
+{"id": "sts13:23", "score": 4.0, "sentence1": "while in motion , an impactor makes sudden , forcible contact with the impactee , or two impactors both move , mutually making forcible contact .", "sentence2": "hit against ; come into sudden contact with ;"}
 {"id": "sts13:24", "score": 2.4, "sentence1": "a customer requests an entity from a supplier. the customer can order the entity himself or via a medium .", "sentence2": "a request for something to be made , supplied , or served ;"}
-{"id": "sts13:27", "score": 2.6, "sentence1": "this frame contains nouns denoting aggregates of individuals. the aggregates may be described by an aggregateproperty .", "sentence2": "a group of people ( often temporary ) having a common purpose ;"}
 {"id": "sts13:28", "score": 1.8, "sentence1": "there is a gradable amount of light in a particular location. in some cases the source of light may be indicated instead of the location. the negetive lus in this frame can be used metaphorically to describe time periods which can be characterized as bad or lacking in awareness , as shown in the following examples", "sentence2": "devoid of or deficient in light or brightness ; shadowed or black ;"}
 {"id": "sts13:29", "score": 2.8, "sentence1": "a customer requests an entity from a supplier. the customer can order the entity himself or via a medium .", "sentence2": "a commercial document used to request someone to supply something in return for payment and providing specifications and quantities ;"}
-{"id": "sts13:32", "score": 2.2, "sentence1": "this frame contains words that describe how potent a chemical is .", "sentence2": "having a strong physiological or chemical effect ;"}
-{"id": "sts13:36", "score": 1.6, "sentence1": "an entity is considered worthy of mention for their ability or influence among some type of similar entities. the entity need not be well-known or famous , though if it is , it may be stated by its name only. their worth may be restricted to a time or place .", "sentence2": "of major significance or importance ;"}
+{"id": "sts13:35", "score": 1.4, "sentence1": "a benefactor confers a beneficial _ situation to a beneficiary. unlike in commerce _ scenario , the recipient is not necessarily required to pay for the good or service that they receive. therefore , the element of benevolence is profiled. dual fe-layer annotation", "sentence2": "financial assistance in time of need"}
+{"id": "sts13:37", "score": 1.4, "sentence1": "these are words referring to control by a leader over a particular entity ( the governed ) or an activity. the frame contains both nouns referring to a title or position ( e.g. director , king , president ) , and verbs describing the action of leadership ( e.g. rule , reign ) . with verbs , it is possible to mention the role played by the leader ( often a name of a leading position , e.g. , king )", "sentence2": "exercise authority over ; as of nations ;"}
+{"id": "sts13:38", "score": 1.5, "sentence1": "an object theme moves in the direction of a goal. the goal may be expressed or it may be understood from context , but its is always implied by the verb itself .", "sentence2": "succeed in reaching ; arrive at ;"}
 {"id": "sts13:39", "score": 3.2, "sentence1": "this frame contains words that describe a set of individuals which possess some commonality , generally a common attribute .", "sentence2": "belonging to or participated in by a community as a whole ; public ;"}
 {"id": "sts13:42", "score": 0.2, "sentence1": "this frame contains words that denote kinship relations. in annotating the directional uses of these words , we use the standard terms from anthropology , ego and alter. matilde is gilberto 's cousin once removed", "sentence2": "a social unit living together ;"}
-{"id": "sts13:51", "score": 2.6, "sentence1": "this frame contains nouns denoting aggregates of individuals. the aggregates may be described by an aggregateproperty .", "sentence2": "a collection of things sharing a common attribute ;"}
-{"id": "sts13:52", "score": 1.4, "sentence1": "an agent occupies a role in some institution. this roleis ( usually ) temporary and can be occupied by other entities at different periods of time. it is common for a duration of the role to be mentionned .", "sentence2": "do duty or hold offices ; serve in a specific function ;"}
+{"id": "sts13:47", "score": 2.0, "sentence1": "an experiencer actualizes a certain pattern of behavior , a lifestyle , which persists for a significant period of time in the experiencer 's life and is recognized as part of his character or normal routine. the lifestyle is not necessarily realized intentionally , and may just be the result of circumstance .", "sentence2": "lead a certain kind of life ; live in a certain style ;"}
+{"id": "sts13:48", "score": 2.6, "sentence1": "a certain idiosyncrasy belongs to an entity distinguishing it from other entities .", "sentence2": "unique or specific to a person or thing or category ;"}
 {"id": "sts13:54", "score": 2.8, "sentence1": "this frames describes a social event where there may or may not be a permanent or semi-permanent relationship between participants. additionally , participants in this frame are expressed in one representative fe , attendees. note the difference between this frame and social _ event _ individuals , where participants are grammatically separated .", "sentence2": "a participant in a date ;"}
 {"id": "sts13:55", "score": 1.6, "sentence1": "this frame contains items which , when manipulated , alter the funtion of some device , internal or external .", "sentence2": "a mechanism that controls the operation of a machine ;"}
 {"id": "sts13:57", "score": 1.4, "sentence1": "an entity is integrated into a vehicle as a part of a ( possibly unexpressed ) whole which may refer to the whole vehicle or merely to a sub-part of the vehicle .", "sentence2": "a transparent opening in a vehicle that allow vision out of the sides or back ; usually is capable of being opened"}
 {"id": "sts13:58", "score": 1.2, "sentence1": "this frame contains words that describe specific aspects of a color. the degree to which the color being discussed deviates from the prototype may be marked. the description may also target a specific aspect of color .", "sentence2": "( used of color ) having a dark hue ;"}
-{"id": "sts13:59", "score": 2.8, "sentence1": "a record that contains a permanent account of data. this record may be maintained by a recorder for a certain entity .", "sentence2": "a record in which commercial accounts are recorded ;"}
-{"id": "sts13:60", "score": 1.0, "sentence1": "this frame covers words for body _ part ( s ) ( bp ) belonging to a possessor ( poss ) , which may be characterized by a descriptor ( desc ) . the location of the bp may be identified in terms of its attachment or its orientational _ location. a subregion of a bp may also be indicated .", "sentence2": "the front of the human head from the forehead to the chin and ear to ear ;"}
-{"id": "sts13:63", "score": 2.4, "sentence1": "an agent acts so as to be the strongest force , or most important causal factor in some situation , to the exclusion of other competing actors .", "sentence2": "be larger in number , quantity , power , status or importance ;"}
-{"id": "sts13:65", "score": 0.8, "sentence1": "an agent causes an impactor to make sudden , forcible contact with an impactee , or manipulates two ( or more ) impactors so that they make mutual forcible contact .", "sentence2": "drive something violently into a location ;"}
-{"id": "sts13:69", "score": 2.6, "sentence1": "in this frame a speaker asks an addressee for something , or to carry out some action .", "sentence2": "give instructions to or direct somebody to do something with authority ;"}
+{"id": "sts13:62", "score": 2.6, "sentence1": "a protagonist is in the dynamic , maintained state of being alive or has exited this state .", "sentence2": "the condition of living or the state of being alive ;"}
+{"id": "sts13:64", "score": 1.2, "sentence1": "an entity aids in the successful completion of a purpose. its degree of utility may also be expressed. some of the lexical units in this frame ( e.g. great , good ) can only express permanent , generic states of the entity .", "sentence2": "of good quality and condition ; solidly built ;"}
+{"id": "sts13:67", "score": 1.4, "sentence1": "a protagonist is in the dynamic , maintained state of being alive or has exited this state .", "sentence2": "have life , be alive ;"}
+{"id": "sts13:68", "score": 2.0, "sentence1": "a prisoner is punished for committing a crime by being confined to a prison for a specified period of time .", "sentence2": "spend time in prison or in a labor camp ;"}
 {"id": "sts13:71", "score": 0.0, "sentence1": "a state _ of _ affairs is evaluated as good ( or bad ) , against a background assumption that previously , the state _ of _ affairs was thought to be unlikely to occur. the state _ of _ affairs holds for a particular protagonist .", "sentence2": "deserving or inciting pity ;"}
 {"id": "sts13:75", "score": 2.4, "sentence1": "an influencing _ variable , an influencing _ situation , or an influencing _ entity has an influence on a dependent _ entity , dependent _ variable , or a dependent _ situation. compare to subjective _ influence. words in objective _ influence are used to make claims about correlations in the world , where words in subjective _ influence are used to explain emotional impacts made on cognizers .", "sentence2": "the effect of one thing ( or person ) on another ;"}
 {"id": "sts13:76", "score": 0.2, "sentence1": "an entity is able to exert a force of the magnitude specified by the target .", "sentence2": "having little impact ;"}
-{"id": "sts13:82", "score": 2.0, "sentence1": "a place defined by an owner .", "sentence2": "the land on which real estate is located ;"}
+{"id": "sts13:77", "score": 0.0, "sentence1": "this frame is concerned with transparent nouns denoting a piece of a substance. also present is piece _ prop which is a property of the piece , e.g. relating to its size .", "sentence2": "a printed circuit that can be inserted into expansion slots in a computer to increase the computer 's capabilities"}
+{"id": "sts13:78", "score": 1.6, "sentence1": "a speaker addresses an audience on a particular topic. the audience is generally passive , although for many types of address ( including academic talks and press conferences ) , a discussion or question-answer period is virtually always required .", "sentence2": "narrate or give a detailed account of ;"}
+{"id": "sts13:80", "score": 0.0, "sentence1": "this frame is concerned with nouns denoting a part or parts of a whole entity . the part is not defined relative to the whole 's orientation , center , or edge and is not ordered. we also annotate properties of the part , e.g. relating to its size .", "sentence2": "( music ) the section of a composition or movement ( especially in sonata form ) where the major musical themes are developed and elaborated"}
+{"id": "sts13:81", "score": 2.2, "sentence1": "an entity is designed for or exists to perform an activity or fulfill a role .", "sentence2": "serve a purpose , role , or function ;"}
 {"id": "sts13:83", "score": 2.2, "sentence1": "a law regulates activities or states of affairs within a jurisdiction , dictating what required states should be the case and what forbidden states should not. often it also indicates negative consequences for individuals that violate it , and these negative consequences are generally enforced by some official authority. they may or may not be created by some official legislative body .", "sentence2": "a body of rules followed by an assembly"}
-{"id": "sts13:86", "score": 1.2, "sentence1": "an individual or group ( practitioner ) or a part of their work life ( work ) is defined professionally by the activity that they typically engage in. alternatively , the activity may be indicated by a salient _ entity conventionally associated with it .", "sentence2": "the discipline that records and interprets past events involving human beings ;"}
+{"id": "sts13:84", "score": 1.6, "sentence1": "the authorities put a prisoner in prison as punishment for an offense .", "sentence2": "the period of time a prisoner is imprisoned ;"}
+{"id": "sts13:85", "score": 1.0, "sentence1": "ambient conditions of temperature , precipitation , windiness , and sunniness pertain at a certain place and time. further specification of the conditions that pertain may also be indicated .", "sentence2": "free of clouds or rain ;"}
 {"id": "sts13:88", "score": 0.0, "sentence1": "this frame contains adjectives and nouns that describe the truth or sincerity of communication. these words , analogously to behaver-evaluating words , can apply either to speakers or to the messages they produce. they can occur with about-pps expressing topic .", "sentence2": "worthy of being depended on ;"}
-{"id": "sts13:90", "score": 0.0, "sentence1": "an entity has the ability to contain a theme .", "sentence2": "be used by ; as of a utility ;"}
+{"id": "sts13:89", "score": 0.8, "sentence1": "this frame is for objects , physical or otherwise , which are used to grant access to some location or function .", "sentence2": "a sequence of numbers or letters that opens a combination lock ;"}
 {"id": "sts13:91", "score": 0.8, "sentence1": "this frame contains words that denote kinship relations. in annotating the directional uses of these words , we use the standard terms from anthropology , ego and alter. matilde is gilberto 's cousin once removed", "sentence2": "family based on male descent ;"}
-{"id": "sts13:93", "score": 2.4, "sentence1": "lus in this frame denote a period of time in which an enabled _ action becomes possible. the duration of this time period can be both exact and inexact. an agent who performs the enabled _ action may be mentioned as well .", "sentence2": "the time period that is considered best for starting or finishing something ;"}
-{"id": "sts13:94", "score": 0.4, "sentence1": "this frame is concerned with words that describe a person based on a salient part of their body .", "sentence2": "( used of hair or skin ) pale or light-colored ; ;"}
-{"id": "sts13:97", "score": 0.0, "sentence1": "there is a certain physical distance within which some other entity can participate in an event ( typically perception or manipulation ) with the participant. alternatively , the event may be indicated metonymically by a instrument . [ note the connection with * distance , sufficiency , and capability. words in this frame can generally be paraphrased \" close enough to be able to \" . ]", "sentence2": "a range of mental vision ;"}
+{"id": "sts13:92", "score": 2.0, "sentence1": "two individuals , the subordinate and the superior have a relationship such that the subordinate generally follows orders given by the superior and has the best interests of the superior in mind .", "sentence2": "work for or be a servant to ;"}
+{"id": "sts13:95", "score": 0.0, "sentence1": "in this frame , there is a part of a whole in which the part is defined with respect to the canonical or inherent orientation of the whole. in cases where the target is an adjective , it has a special relationship with the noun that it modifies such that a phrase which is a syntactic argument of the noun is semantically available to fill the argument structure of the adjective , as in", "sentence2": "the striking or working surface of an implement"}
 {"id": "sts13:100", "score": 1.4, "sentence1": "an entity is able to exert a force of the magnitude specified by the target .", "sentence2": "having strength or power greater than average or expected ;"}
 {"id": "sts13:102", "score": 1.5, "sentence1": "a helper benefits a benefited _ party by enabling the culmination of a goal that the benefited _ party has. a focal _ entity that is involved in reaching the goal may stand in for it .", "sentence2": "give help or assistance ; be of service ;"}
-{"id": "sts13:107", "score": 1.4, "sentence1": "an agent manipulates an instrument in order to achieve a purpose .", "sentence2": "put into service ; make work or employ for a particular purpose or for its inherent or natural purpose ;"}
+{"id": "sts13:104", "score": 3.4, "sentence1": "this frame covers words that name locations as defined politically , or administratively .", "sentence2": "the territory occupied by a nation ;"}
+{"id": "sts13:106", "score": 1.0, "sentence1": "the authorities put a prisoner in prison as punishment for an offense .", "sentence2": "a prison term lasting as long as the prisoner lives ;"}
+{"id": "sts13:110", "score": 0.0, "sentence1": "a useful _ location is accessible to some ( possibly generic ) theme despite a potential barrier , or is not accessible because of the barrier .", "sentence2": "having skin rich in melanin pigments ;"}
 {"id": "sts13:113", "score": 2.0, "sentence1": "words in this frame have to do with a cognizer being aware ( or not being aware ) of the difference between two phenomena , which may be expressed jointly or disjointly .", "sentence2": "be able to distinguish , recognize as being different ;"}
 {"id": "sts13:116", "score": 0.6, "sentence1": "in this frame an evaluee is described by a ( usually implicit ) judge with respect to the morality or rightness of his or her behavior .", "sentence2": "stemming from evil characteristics or forces ; wicked or dishonorable ; -thomas hardy"}
-{"id": "sts13:117", "score": 1.33333333333333, "sentence1": "an author creates a text , either written , such as a letter , or spoken , such as a speech , that contains meaningful linguistic tokens , and may have a particular addressee in mind. the text may include information about its topic , although the latter is not an fe in this frame .", "sentence2": "recite or repeat a fixed text ;"}
+{"id": "sts13:118", "score": 2.6, "sentence1": "a controlling _ entity , controlling _ situation , or controlling _ variable control a dependent _ entity , dependent _ situation , or dependent _ variable. the latter , dependent , element or some aspect of it is not just influenced , but determined by the controlling element .", "sentence2": "power to direct or determine ;"}
+{"id": "sts13:128", "score": 0.4, "sentence1": "an entity exists at a particular location , at a particular time , as observed by an implicit observer. a depictive and / or duration phrase is often found. this frame differs from existence in that the location is profiled as a ground where an observer is conceived of as confirming the entity 's existence. in some cases , the location may be recoverable from phrases that primarily express peripheral information", "sentence2": "the state of being absent ;"}
 {"id": "sts13:129", "score": 0.6, "sentence1": "an entity undergoes some change ( the event ) that is ( or is construed as ) punctual . ( this frame exists mainly to allow common fes to be inherited . )", "sentence2": "affect or afflict suddenly , usually adversely ;"}
-{"id": "sts13:133", "score": 1.2, "sentence1": "an agent or entity becomes sufficient enough to meet a standard. alternatively , an action or occurrence can be thought of as event that fulfills a standard. in this frame , the agent , entity , or event can be conceptualized as being on a scale where a change of value or circumstances brings it in line with the position of the standard on the scale .", "sentence2": "fill or meet a want or need"}
-{"id": "sts13:135", "score": 2.4, "sentence1": "the answer to one open question , the outcome , is dictated ( partially or completely ) by the answer to another open question , the determinant , i.e. if the answer to the determinant is known , the answer to the outcome can be predicted. the degree of predictive power and the circumstances under which the dependency holds can also be expressed .", "sentence2": "a relation such that one thing is dependent on another ;"}
-{"id": "sts13:136", "score": 1.2, "sentence1": "this frame describes the attributes of a thermodynamic phase of matter .", "sentence2": "( chemistry ) the three traditional states of matter are solids ( fixed shape and volume ) and liquids ( fixed volume and shaped by the container ) and gases ( filling the container ) ;"}
+{"id": "sts13:132", "score": 2.0, "sentence1": "the words in this frame describe a period of time , as opposed to a point in time .", "sentence2": "an indefinite period ( usually marked by specific attributes or activities ) ;"}
 {"id": "sts13:138", "score": 2.6, "sentence1": "an entity is presented as having been seen or experienced by a ( typically generic and backgrounded ) cognizer on a certain number of occasions , causing the entity to have a certain degree of recognizability for the cognizer .", "sentence2": "be familiar or acquainted with a person or an object ;"}
 {"id": "sts13:142", "score": 2.2, "sentence1": "words in this frame have to do with a cognizer believing that some phenomenon will take place in the future. some words in the frame ( e.g. foresee.v ) indicate that the phenomenon is asserted also to be true , while others do not .", "sentence2": "look forward to the probable occurrence of ;"}
 {"id": "sts13:143", "score": 2.0, "sentence1": "a helper benefits a benefited _ party by enabling the culmination of a goal that the benefited _ party has. a focal _ entity that is involved in reaching the goal may stand in for it .", "sentence2": "help to some food ; help with food or drink ;"}
-{"id": "sts13:144", "score": 0.6, "sentence1": "an entity is integrated into a building as a part of a ( possibly unexpressed ) whole which may refer to the whole building or merely to a sub-part of the building .", "sentence2": "a pane of glass in a window ;"}
 {"id": "sts13:145", "score": 3.4, "sentence1": "the words in this frame refer to facial expressions and the possessors of those expressions .", "sentence2": "the feelings expressed on a person 's face ;"}
-{"id": "sts13:148", "score": 0.0, "sentence1": "this frame concerns a specific subset of instances of a type which are evaluated in terms of their similarity to a conceptual prototype of the type. the judgment of exemplariness may be made along a certain domain .", "sentence2": "devoted ( sometimes fanatically ) to a cause or concept or truth ;"}
-{"id": "sts13:149", "score": 2.2, "sentence1": "an entity can bear a great outer force so as to resist destruction and damage .", "sentence2": "immune to attack ; incapable of being tampered with ;"}
-{"id": "sts13:150", "score": 0.8, "sentence1": "lus in this frame modify a gradable attribute and describe intensities at the extreme positions on a scale .", "sentence2": "surpassing what is common or usual or expected ;"}
-{"id": "sts13:151", "score": 2.8, "sentence1": "an authority with the power to make decisions hands down a finding over a question presented in a formal or informal case .", "sentence2": "decide with authority ;"}
-{"id": "sts13:154", "score": 1.2, "sentence1": "an agent expends effort towards achieving a goal. alternatively , a salient _ entity involved in the goal can be expressed in place of a goal expression .", "sentence2": "activity directed toward making or doing something ;"}
+{"id": "sts13:152", "score": 3.2, "sentence1": "this frame covers words that name locations as defined politically , or administratively .", "sentence2": "the territory occupied by one of the constituent administrative districts of a nation ;"}
 {"id": "sts13:157", "score": 0.8, "sentence1": "a person or institution is being described in terms of their wealthiness , in other words the amount of money in their possession .", "sentence2": "having little money or few possessions ;"}
-{"id": "sts13:158", "score": 2.6, "sentence1": "an experimenter conducts an experiment based on a hypothesis. this experiment contains a control _ group or controlled _ individual which is compared with a treatment _ group or treated _ individual in order to determine the result .", "sentence2": "a standard against which other conditions can be compared in a scientific experiment ;"}
-{"id": "sts13:161", "score": 0.2, "sentence1": "this frame contains nouns denoting aggregates of individuals. the aggregates may be described by an aggregateproperty .", "sentence2": "a number of sheets ( ticket or stamps etc . ) bound together on one edge ;"}
 {"id": "sts13:162", "score": 0.0, "sentence1": "this frame has to do with the repetition ( and especially the frequency of repetition ) of an event. many of the adjectives and adverbs in this frame are based on nouns in the calendric _ unit frame .", "sentence2": "having no special distinction or quality ; widely known or commonly encountered ; average or ordinary or usual ;"}
 {"id": "sts13:163", "score": 0.0, "sentence1": "this frame contains transparent nouns ( and some adjectives ) denoting quantities of a mass or of individuals. as opposed to aggregate words such as group , set , these quantity do not have a status as wholes on their own. initially , at least , we annotate both quantity of masses and of individuals in this frame , though we may split the frame along these lines later on .", "sentence2": "not excessive or extreme ;"}
 {"id": "sts13:164", "score": 1.8, "sentence1": "the size of an entity is assessed in terms of the degree by which it deviates from the norm. the size refers to the amount of three-dimensional space that is occupied by the entity .", "sentence2": "relatively large in size or number or extent ; larger than others of its kind ;"}
-{"id": "sts13:165", "score": 1.6, "sentence1": "an agent or cause makes a new _ member part of group. the group may be represented by an individual existing _ member if it implies the existence of a set of members .", "sentence2": "make an addition ( to ) ; join or combine or unite with others ; increase the quality , quantity , size or scope of ;"}
-{"id": "sts13:166", "score": 0.4, "sentence1": "lus in this frame denote that the instance of a type is contextually notable. this frame typically requires dual fe layer annotation ; see below .", "sentence2": "separate and distinct from others of the same group or category ;"}
-{"id": "sts13:174", "score": 2.66666666666667, "sentence1": "a person has a particular mental state and the ability to engage in an activity with enthusiasm , energy , and positivity .", "sentence2": "animation and energy in action or expression ;"}
-{"id": "sts13:181", "score": 1.8, "sentence1": "in this frame an ingestor takes a substance into his or her body. the delivery _ device can appear as a direct object .", "sentence2": "take or consume ( regularly or habitually ) ;"}
-{"id": "sts13:182", "score": 2.6, "sentence1": "the hearer receives a message or communication on a particular topic. words in this frame denote events of verbal communication , but express the hearer rather than the speaker as an external argument .", "sentence2": "to hear and understand ;"}
-{"id": "sts13:186", "score": 2.0, "sentence1": "in this frame a speaker asks an addressee for something , or to carry out some action .", "sentence2": "( often plural ) a command given by a superior ( e.g. , a military or law enforcement officer ) that must be obeyed ;"}
+{"id": "sts13:168", "score": 2.0, "sentence1": "this frame concerns entities conventionally being referred to by particular names .", "sentence2": "a language unit by which a person or thing is known ;"}
+{"id": "sts13:171", "score": 0.0, "sentence1": "a salient subevent has a pattern of recurrence within a larger process .", "sentence2": "rhythm as given by division into parts of equal duration"}
+{"id": "sts13:172", "score": 2.6, "sentence1": "a cognizer introduces a new _ idea into society .", "sentence2": "make a discovery , make a new finding ;"}
+{"id": "sts13:173", "score": 2.6, "sentence1": "an experiencer actualizes a certain pattern of behavior , a lifestyle , which persists for a significant period of time in the experiencer 's life and is recognized as part of his character or normal routine. the lifestyle is not necessarily realized intentionally , and may just be the result of circumstance .", "sentence2": "a characteristic state or mode of living ;"}
+{"id": "sts13:175", "score": 0.6, "sentence1": "this frame contains lus that express the form which a piece of artwork represents. the form may also represent the entire body of an artist 's work. the form may be further characterized by the time of some artwork 's creation or other descriptors .", "sentence2": "( architecture ) one of original three styles of greek architecture distinguished by the type of column and entablature used or a style developed from the original three by the romans"}
+{"id": "sts13:188", "score": 1.2, "sentence1": "a competition comes to an end , with a competitor tying , winning , or losing against an opponent ( or opponents ) according to their score . ( in the symmetrical situation of a tie , the competitor and opponent may be jointly mentioned as competitors . ) according to the score that the competitor and opponent have achieved , they may receive a rank or a prize. the margin may also be mentioned .", "sentence2": "finish third or better in a horse or dog race ;"}
+{"id": "sts13:190", "score": 4.4, "sentence1": "sc dismisses govt 's review plea in vodafone tax case", "sentence2": "sc dismisses govt 's review petition on vodafone tax verdict"}
 {"id": "sts13:191", "score": 2.6, "sentence1": "explosion hits oil pipeline in syria 's homs", "sentence2": "explosion hits pipeline as assad attacks cities"}
-{"id": "sts13:192", "score": 3.8, "sentence1": "nato soldier killed in afghan attack", "sentence2": "nato soldier killed in s. afghanistan"}
-{"id": "sts13:195", "score": 3.8, "sentence1": "eye opener : supreme court rules on arizona immigration law", "sentence2": "u.s. supreme court issues split ruling on arizona immigration law"}
 {"id": "sts13:196", "score": 3.2, "sentence1": "nato traces path out of afghanistan", "sentence2": "nato leaders commit to afghanistan transition"}
 {"id": "sts13:199", "score": 1.4, "sentence1": "tropical storm heads for pass along honduras coast", "sentence2": "tropical storm warnings for southeast coast"}
+{"id": "sts13:200", "score": 2.4, "sentence1": "australian pm gillard set to win leadership challenge", "sentence2": "australian pm defiant under pressure over leadership"}
 {"id": "sts13:201", "score": 2.4, "sentence1": "obama backs philippines over south china sea", "sentence2": "obama says clear rules needed to calm south china sea"}
-{"id": "sts13:206", "score": 2.8, "sentence1": "greece bond exchange the largest debt restructuring in history", "sentence2": "greece secures biggest debt deal in history"}
-{"id": "sts13:208", "score": 0.75, "sentence1": "suicide bomber kills 12 in nigeria church", "sentence2": "suicide bomber kills 21 in nw pakistan"}
+{"id": "sts13:202", "score": 3.2, "sentence1": "teenager in china kills 8 , wounds 5 in knife attack", "sentence2": "teenager kills 8 in knife attack"}
 {"id": "sts13:209", "score": 0.2, "sentence1": "indian finance minister quits to run for president", "sentence2": "julian assange plans to run for australian senate"}
-{"id": "sts13:214", "score": 1.4, "sentence1": "quartet calls on israelis , palestinians to end irritants", "sentence2": "occupation to confiscate 30 dunums of palestinian land in deir estia"}
+{"id": "sts13:211", "score": 2.4, "sentence1": "three tibetans self-immolate in western china : report", "sentence2": "7 tibetans self-immolate in china"}
+{"id": "sts13:215", "score": 4.8, "sentence1": "saudis to permit women to compete in olympics", "sentence2": "saudi women allowed to compete at olympics"}
 {"id": "sts13:216", "score": 2.2, "sentence1": "nigeria university mass attacked by gunmen", "sentence2": "nigeria : university bombed in north"}
 {"id": "sts13:217", "score": 3.4, "sentence1": "us says ready to help blind chinese activist", "sentence2": "u.s. ready to help chinese activist : official"}
+{"id": "sts13:218", "score": 3.2, "sentence1": "china 's cabinet promises to boost economy", "sentence2": "china 's wen promises job creation"}
 {"id": "sts13:219", "score": 1.8, "sentence1": "annan , un chief call on security council to act on syria", "sentence2": "russia , china veto un security council resolution on syria"}
-{"id": "sts13:221", "score": 1.0, "sentence1": "military plane crashes in south france : authorities", "sentence2": "military plane crashes in southeastern turkey , 1 dead"}
-{"id": "sts13:224", "score": 3.2, "sentence1": "freddie starr arrested in savile abuse probe", "sentence2": "third man arrested in savile sex abuse probe"}
-{"id": "sts13:230", "score": 0.6, "sentence1": "saudi gas truck blast kills at least 22", "sentence2": "nigeria church blast kills at least 12"}
+{"id": "sts13:220", "score": 4.0, "sentence1": "green lantern to be reintroduced as gay by dc comics", "sentence2": "green lantern to be relaunched as gay superhero"}
+{"id": "sts13:223", "score": 4.8, "sentence1": "gazans fire 2 rockets into israel ; no injuries", "sentence2": "2 gaza rockets hit israel ; no injuries"}
+{"id": "sts13:226", "score": 3.6, "sentence1": "stocks rise early after greek deal , then flatten", "sentence2": "stocks edge higher after greek debt deal"}
+{"id": "sts13:231", "score": 1.0, "sentence1": "french election turnout higher than expected", "sentence2": "french presidential election : first round - live updates"}
+{"id": "sts13:233", "score": 1.6, "sentence1": "two u.s. soldiers shot , killed by afghan soldier", "sentence2": "two british soldiers killed by afghan policeman"}
 {"id": "sts13:234", "score": 1.4, "sentence1": "italy soldiers die in afghanistan", "sentence2": "two uk soldiers killed in afghanistan"}
-{"id": "sts13:236", "score": 2.8, "sentence1": "egypt ’ s coptic church names new pope", "sentence2": "egypt 's coptic church prepares to choose pope"}
 {"id": "sts13:237", "score": 3.6, "sentence1": "malawi officially confirms president 's death", "sentence2": "malawi confirms president mutharika 's death"}
 {"id": "sts13:238", "score": 3.8, "sentence1": "mali 's tuareg rebels declare independence", "sentence2": "mali rebels declare independent ' azawad'"}
-{"id": "sts13:243", "score": 1.8, "sentence1": "13 dead in iraq bomb attacks", "sentence2": "16 killed in north iraq attacks"}
+{"id": "sts13:239", "score": 1.4, "sentence1": "lance armstrong stripped of tour de france titles", "sentence2": "lance armstrong plots strategy after loss of titles"}
+{"id": "sts13:242", "score": 0.6, "sentence1": "is madeleine mccann still alive ?", "sentence2": "reopen madeleine case , police urge"}
 {"id": "sts13:245", "score": 3.0, "sentence1": "isaf : 4 coalition troops killed in attack involving afghan police", "sentence2": "nato says four troops killed in \" insider \" attack in afghan south"}
-{"id": "sts13:248", "score": 5.0, "sentence1": "gunman kills 6 in shooting at wisconsin sikh temple", "sentence2": "gunman kills six in shooting at sikh temple in wisconsin"}
-{"id": "sts13:250", "score": 2.4, "sentence1": "hurricane isaac moves inland after landfall", "sentence2": "hurricane isaac batters us coast near new orleans"}
-{"id": "sts13:251", "score": 4.2, "sentence1": "china news agency : still hope for syria peace", "sentence2": "china state news agency : there 's still hope for syria peace"}
+{"id": "sts13:247", "score": 3.2, "sentence1": "un security council unanimous vote on syria", "sentence2": "un security council to vote on up to 300 syria monitors"}
+{"id": "sts13:249", "score": 0.6, "sentence1": "audi to buy motorcycle maker ducati", "sentence2": "probe into motor insurance market"}
+{"id": "sts13:253", "score": 1.2, "sentence1": "south korea orders immediate shutdown of 2 nuclear reactors", "sentence2": "south korea to boost nuclear power ?"}
 {"id": "sts13:254", "score": 1.6, "sentence1": "nigeria mourns over 193 people killed in plane crash", "sentence2": "nigeria opens probe into deadly air crash"}
 {"id": "sts13:255", "score": 1.6, "sentence1": "us , allies to set demands for iran nuclear talks", "sentence2": "'iran won 't accept pre-conditions to nuclear talks'"}
+{"id": "sts13:262", "score": 2.2, "sentence1": "u.s. and turkey weigh no-fly zones for syria", "sentence2": "u.s. and turkey tighten coordination on syria"}
 {"id": "sts13:263", "score": 3.6, "sentence1": "death toll rises to 236 after brazzaville blasts", "sentence2": "rep. of congo : 236 dead after arms depot blasts"}
-{"id": "sts13:264", "score": 1.0, "sentence1": "i 'll have another retired to stud", "sentence2": "i 'll have another wins preakness"}
 {"id": "sts13:265", "score": 0.6, "sentence1": "syria journalists rescue bid fails", "sentence2": "journalists smuggled out of homs"}
-{"id": "sts13:266", "score": 1.8, "sentence1": "new sex claim hits secret service", "sentence2": "new rules for us secret service"}
-{"id": "sts13:267", "score": 1.2, "sentence1": "iran warns moscow nuclear talks could stall", "sentence2": "iranians “ confess ” to nuclear scientist murders"}
 {"id": "sts13:270", "score": 0.0, "sentence1": "1 person killed in sectarian clashes in lebanon", "sentence2": "180 killed in iran earthquake"}
 {"id": "sts13:272", "score": 0.0, "sentence1": "gains in financial stocks push up european equities", "sentence2": "british christians take complaints to european court"}
+{"id": "sts13:273", "score": 1.6, "sentence1": "turkey raises alarm over syrian refugees", "sentence2": "turkey seeks to relocate some syrian refugees"}
 {"id": "sts13:274", "score": 1.4, "sentence1": "1 person killed in sectarian clashes in lebanon", "sentence2": "nine killed in syrian-linked clashes in lebanon"}
 {"id": "sts13:275", "score": 1.6, "sentence1": "suspected al-qaeda financier arrested in france", "sentence2": "three al qaeda suspects arrested in spain"}
-{"id": "sts13:276", "score": 1.6, "sentence1": "no damage , tsunami after 6.6 quake hits off indonesia 's sumatra", "sentence2": "5.9 quake hits indonesia s sumatra : usgs"}
-{"id": "sts13:280", "score": 2.0, "sentence1": "palestinian prisoner ending hunger strike after deal", "sentence2": "israel to free palestinian hunger striker"}
+{"id": "sts13:277", "score": 3.2, "sentence1": "iaf strike gaza terror hubs", "sentence2": "iaf strikes gaza terror cell ; 1 dead"}
+{"id": "sts13:278", "score": 2.2, "sentence1": "israeli air strikes kill 16 in gaza", "sentence2": "israel air strikes kill 4 in gaza ; death toll now at 38"}
+{"id": "sts13:279", "score": 1.4, "sentence1": "18 killed , 108 wounded in wave of bombings in iraq", "sentence2": "9 killed , 31 wounded in car bombs in iraq 's kirkuk"}
 {"id": "sts13:281", "score": 3.4, "sentence1": "hezbollah confirms it sent drone downed over israel", "sentence2": "hezbollah says it sent drone over israel"}
+{"id": "sts13:283", "score": 2.4, "sentence1": "colorado shooting suspect was under psychiatrist 's care", "sentence2": "doctor treating aurora shooting suspect had medical reprimand"}
 {"id": "sts13:284", "score": 4.8, "sentence1": "6.6 quake rocks indonesia 's papua : usgs", "sentence2": "6.6 quake rocks indonesia 's papua : us geological survey"}
-{"id": "sts13:286", "score": 0.4, "sentence1": "what time is andy murray v roger federer in the wimbledon men 's final ? all you need to know about the big game", "sentence2": "what time is the paralympic opening ceremony ? everything you need to know about the big curtain-raiser"}
-{"id": "sts13:289", "score": 2.4, "sentence1": "tsunami warning issued for southern alaska", "sentence2": "tsunami warning after canada quake"}
-{"id": "sts13:291", "score": 3.8, "sentence1": "cash-rich apple to pay dividend , buy back shares", "sentence2": "apple to pay $ 2.65 / share dividend , buy back $ 10b stock"}
-{"id": "sts13:293", "score": 4.6, "sentence1": "two reported dead in shooting at empire state building in ny", "sentence2": "2 dead in shooting outside empire state building"}
+{"id": "sts13:285", "score": 2.8, "sentence1": "us senators penalize pakistan for jailing doctor who aided cia", "sentence2": "us decries pakistan doctor 's fate"}
+{"id": "sts13:287", "score": 3.6, "sentence1": "new jersey school bans hugging", "sentence2": "us school bans hugging"}
+{"id": "sts13:292", "score": 0.4, "sentence1": "7 soldiers killed , 56 injured in pkk attack in eastern turkey", "sentence2": "3 killed , 14 injured in attacks in iraq"}
+{"id": "sts13:294", "score": 1.0, "sentence1": "australian unemployment up to 5.1 percent", "sentence2": "french unemployment rate rises to 10 percent"}
 {"id": "sts13:295", "score": 0.4, "sentence1": "shares move higher on wall street", "sentence2": "sandy strengthens as nears coast ; wall street shut"}
-{"id": "sts13:298", "score": 0.8, "sentence1": "4 killed in shrine bombing in northwest pakistan", "sentence2": "12 killed in u.s. drone strike in nw pakistan"}
 {"id": "sts13:303", "score": 3.75, "sentence1": "radical islamists in mali enlist new militia", "sentence2": "local militia bolsters islamist militants in mali"}
 {"id": "sts13:309", "score": 3.2, "sentence1": "one dead in ohio school shooting", "sentence2": "1 dead , 4 wounded in ohio school shooting"}
+{"id": "sts13:310", "score": 2.4, "sentence1": "2 palestinians killed in israeli airstrikes", "sentence2": "four palestinians killed in iaf strike"}
 {"id": "sts13:311", "score": 3.2, "sentence1": "pakistan condemns u.s. drone strikes", "sentence2": "pakistan convoy heads to protest us drone strikes"}
-{"id": "sts13:313", "score": 3.6, "sentence1": "sarkozy to file complaint in gadhafi funding claim", "sentence2": "sarkozy to sue after gaddafi cash claim bursts into campaign"}
+{"id": "sts13:312", "score": 4.0, "sentence1": "massive hurricane sandy bears down on u.s. east coast", "sentence2": "hurricane sandy gains speed , batters us east coast"}
+{"id": "sts13:315", "score": 4.4, "sentence1": "'iran will attack tel aviv if israel strikes'", "sentence2": "senior cleric : iran will attack tel aviv if israel strikes"}
 {"id": "sts13:316", "score": 3.8, "sentence1": "annan urges end to syria violence , minister defects", "sentence2": "annan urges end to syrian violence"}
-{"id": "sts13:317", "score": 0.0, "sentence1": "gusmao consolidates power in east timor elections", "sentence2": "supreme court possibilities if romney wins election"}
+{"id": "sts13:318", "score": 0.6, "sentence1": "pena nieto wins mexico presidential vote : exit polls", "sentence2": "poll : putin to win russia presidential vote"}
 {"id": "sts13:319", "score": 3.4, "sentence1": "syria tells russia some troops have pulled out of homs", "sentence2": "syria says troops have begun pullout – video"}
 {"id": "sts13:320", "score": 2.6, "sentence1": "nigeria plane crash : no survivors", "sentence2": "4 chinese among nigeria plane crash victims"}
 {"id": "sts13:326", "score": 1.6, "sentence1": "suicide bomber kills 4 near nato 's afghan hq", "sentence2": "suicide bomber kills 23 at afghan wedding"}
-{"id": "sts13:330", "score": 4.0, "sentence1": "saudi arabia arrests suspected militants with al-qaeda links", "sentence2": "saudi arabia arrests suspected militants , state media reports"}
-{"id": "sts13:332", "score": 2.2, "sentence1": "chicago teachers strike : vacations for students , for good or ill", "sentence2": "chicago teacher strike poses test for unions"}
+{"id": "sts13:327", "score": 2.6, "sentence1": "pakistani plane crashes with 127 on board", "sentence2": "pakistani plane crashes with 130 people on board"}
+{"id": "sts13:331", "score": 4.8, "sentence1": "hurricane sandy closes in on us east coast", "sentence2": "hurricane sandy takes aim at us east coast"}
+{"id": "sts13:333", "score": 1.6, "sentence1": "panetta says afghanistan role to shift from combat in 2013", "sentence2": "panetta : afghanistan tops nato conference topics"}
 {"id": "sts13:334", "score": 4.0, "sentence1": "four men admit london stock exchange bomb plot", "sentence2": "four men admit london bombs plot"}
-{"id": "sts13:335", "score": 3.8, "sentence1": "pm in tehran , asks nam to take clear stand on syria", "sentence2": "manmohan in tehran , asks nam to take a stand on syria"}
 {"id": "sts13:337", "score": 3.8, "sentence1": "bodies found at russian jet crash in indonesia", "sentence2": "12 bodies found at russian jet crash in indonesia"}
+{"id": "sts13:338", "score": 1.4, "sentence1": "senators can return to playoffs with victory", "sentence2": "messi scores 4 to send guardiola off with victory"}
 {"id": "sts13:339", "score": 1.0, "sentence1": "syria urges refugees to return", "sentence2": "syria 's tenuous truce takes hold"}
-{"id": "sts13:340", "score": 4.2, "sentence1": "us soldier kills up to 16 civilians in afghanistan", "sentence2": "us soldier kills up to 16 afghan civilians in shooting spree"}
+{"id": "sts13:342", "score": 0.4, "sentence1": "barack obama 's bodyguards sent back to us after prostitution scandal", "sentence2": "barclays boss falls to rate fixing scandal"}
+{"id": "sts13:343", "score": 3.8, "sentence1": "china 's yuan rises to new high against usd wednesday", "sentence2": "china 's yuan advances to 6.3103 against usd wednesday"}
 {"id": "sts13:344", "score": 3.6, "sentence1": "south africa train crash kills at least 19", "sentence2": "south africa train crash kills 26"}
-{"id": "sts13:345", "score": 4.0, "sentence1": "nissan to sell steer-by-wire cars", "sentence2": "nissan to offer steer-by-wire systems in some infiniti cars"}
-{"id": "sts13:349", "score": 3.4, "sentence1": "israel kills hamas commander , bombs gaza targets", "sentence2": "israel airstrikes kill hamas commander , 5 others"}
-{"id": "sts13:351", "score": 3.6, "sentence1": "gusmao consolidates power in east timor elections", "sentence2": "gusmao powers on in east timor"}
 {"id": "sts13:353", "score": 3.8, "sentence1": "russia , china veto un resolution on syria endorsing", "sentence2": "russia , china veto u.n. draft backing arab plan for syria ( reuters )"}
-{"id": "sts13:357", "score": 0.2, "sentence1": "five killed in china building collapse", "sentence2": "at least 20 killed in syria saturday"}
-{"id": "sts13:358", "score": 3.4, "sentence1": "syrian forces launch new attacks", "sentence2": "syria forces launch aleppo attack"}
-{"id": "sts13:359", "score": 0.2, "sentence1": "syrians trade blame over blasts", "sentence2": "israel braces for arab protests"}
-{"id": "sts13:361", "score": 4.6, "sentence1": "former nazi death camp guard demjanjuk dead at 91", "sentence2": "john demjanjuk , convicted nazi death camp guard , dies aged 91"}
+{"id": "sts13:355", "score": 1.4, "sentence1": "activists : syrian troops storm damascus suburb", "sentence2": "activist says syrian citizen cameraman killed in homs"}
+{"id": "sts13:356", "score": 0.8, "sentence1": "syria rebels attack lebanese post near border : army", "sentence2": "turkish army stages tank exercises near syria border"}
+{"id": "sts13:360", "score": 1.4, "sentence1": "gazans fire 2 rockets into israel ; no injuries", "sentence2": "gazans fire 89 rockets ; cabinet approves reserve call-up"}
 {"id": "sts13:362", "score": 3.8, "sentence1": "boris johnson re-elected london mayor", "sentence2": "johnson re-elected london mayor"}
-{"id": "sts13:364", "score": 1.4, "sentence1": "second teenager charged with murder", "sentence2": "brother of eastenders actress gemma mccluskie is charged with her murder"}
-{"id": "sts13:368", "score": 3.2, "sentence1": "libyan government retakes tripoli airport", "sentence2": "libyan militia takes control of tripoli airport"}
-{"id": "sts13:370", "score": 4.6, "sentence1": "arkansas supreme court strikes down execution law", "sentence2": "arkansas justices strike down death penalty"}
-{"id": "sts13:374", "score": 1.6, "sentence1": "donna summer , the queen of disco", "sentence2": "donna summer , queen of disco , dies at 63"}
+{"id": "sts13:365", "score": 0.8, "sentence1": "french fear new serial killer after murders", "sentence2": "jersey murder trial : killer ' hearing voices'"}
+{"id": "sts13:366", "score": 4.2, "sentence1": "us : madoff brother to plead guilty in ny in fraud", "sentence2": "madoff 's brother to plead guilty to fraud"}
+{"id": "sts13:367", "score": 1.8, "sentence1": "hollande defeats sarkozy in french presidency vote", "sentence2": "polls open across france in presidential election"}
+{"id": "sts13:369", "score": 4.6, "sentence1": "clinton warns kenya of cost of election violence", "sentence2": "clinton warns kenya on cost of election unrest"}
+{"id": "sts13:373", "score": 1.0, "sentence1": "islamist morsi wins egypt 's presidential election", "sentence2": "al-shater to run in presidential election in egypt"}
 {"id": "sts13:376", "score": 0.4, "sentence1": "u.s. drone kills five militants in pakistan", "sentence2": "six police officers killed in attacks in dagestan"}
 {"id": "sts13:377", "score": 0.0, "sentence1": "mali future interim president readies to take office", "sentence2": "pope rips into dissident priests on celibacy"}
 {"id": "sts13:379", "score": 1.8, "sentence1": "tehran : eu sanctions won 't force iran into nuclear talks", "sentence2": "low expectations for iran nuclear talks"}
 {"id": "sts13:381", "score": 3.8, "sentence1": "romney wins maine republican caucuses", "sentence2": "romney , in comeback , has narrow maine caucus win"}
 {"id": "sts13:383", "score": 3.6, "sentence1": "hurricane sandy powers toward eastern seaboard", "sentence2": "hurricane sandy moves towards us"}
+{"id": "sts13:386", "score": 2.4, "sentence1": "algerian government parties dominate elections", "sentence2": "algerian national turnout of parliamentary vote reaches 44.38 pct"}
+{"id": "sts13:387", "score": 0.6, "sentence1": "security official killed in yemen", "sentence2": "security personnel killed in pakistan raid"}
 {"id": "sts13:388", "score": 3.2, "sentence1": "us stocks fall as greek talks lumber ; apple falls", "sentence2": "us stocks slip on wall street as greek talks drag on"}
 {"id": "sts13:389", "score": 5.0, "sentence1": "romney picks ryan as vice presidential running mate : source", "sentence2": "romney to tap ryan as vice presidential running mate"}
-{"id": "sts13:393", "score": 2.6, "sentence1": "blast kills 11 in northwestern pakistan", "sentence2": "bomb kills 19 in northwest pakistan"}
-{"id": "sts13:396", "score": 4.0, "sentence1": "nadal tumbles into french open final", "sentence2": "nadal through to seventh french open final"}
-{"id": "sts13:401", "score": 5.0, "sentence1": "remains of 167 bodies found in mexican cave", "sentence2": "remains of 167 people found in mexico cave"}
+{"id": "sts13:398", "score": 4.4, "sentence1": "putin claims victory in russia 's presidential election", "sentence2": "putin wins disputed russian presidential election"}
+{"id": "sts13:403", "score": 2.8, "sentence1": "obama team raises debate stakes", "sentence2": "obama takes offensive against romney in debate"}
+{"id": "sts13:404", "score": 0.8, "sentence1": "two kenyan ministers among 6 killed in plane crash", "sentence2": "poland honors president killed in 2010 plane crash"}
 {"id": "sts13:407", "score": 1.2, "sentence1": "syrian forces kill teen in aleppo protests", "sentence2": "syrian forces kill 3 protesters in damascus-activists"}
 {"id": "sts13:408", "score": 3.8, "sentence1": "google names new motorola mobility ceo", "sentence2": "google appoints dennis woodside to run motorola mobility"}
-{"id": "sts13:418", "score": 4.0, "sentence1": "mob kills man for burning quran", "sentence2": "pakistani mob kills man ' for burning koran'"}
-{"id": "sts13:426", "score": 3.8, "sentence1": "french socialist party wins parliament victory", "sentence2": "french socialists win absolute parliament majority"}
-{"id": "sts13:427", "score": 0.6, "sentence1": "salafi islamists , police clash in tunis - witnesses", "sentence2": "second islamist hunger striker dies in a tunisian prison"}
+{"id": "sts13:409", "score": 4.4, "sentence1": "massive hurricane sandy bears down on u.s. east coast", "sentence2": "hurricane sandy takes aim at us east coast"}
+{"id": "sts13:414", "score": 4.0, "sentence1": "assange appeals extradition to uk 's top court", "sentence2": "assange to appeal extradition to uk 's top court"}
+{"id": "sts13:416", "score": 1.0, "sentence1": "lebanese gunmen clash over syria crisis", "sentence2": "syrians hold solution to syria crisis"}
+{"id": "sts13:419", "score": 1.8, "sentence1": "us drone strike kills four in north waziristan", "sentence2": "u.s. drone strike kills 10 in northwest pakistan : officials"}
+{"id": "sts13:421", "score": 1.8, "sentence1": "putin claims victory in russia 's presidential election", "sentence2": "will putin 's election victory in russia be greeted with protests ?"}
+{"id": "sts13:424", "score": 3.4, "sentence1": "suspicious object found in tel aviv not explosive device", "sentence2": "police treat suspicious object at tel aviv bus station"}
+{"id": "sts13:430", "score": 2.6, "sentence1": "us drone strike kills four in north waziristan", "sentence2": "suspected drone strike kills 4 in pakistan"}
 {"id": "sts13:431", "score": 2.6, "sentence1": "at least 15 killed in nigeria church attack", "sentence2": "at least 12 killed in nigeria church bombing"}
-{"id": "sts13:434", "score": 4.0, "sentence1": "france 's strauss-kahn charged with involvement in prostitution vice ring", "sentence2": "strauss-kahn charged in prostitution vice ring"}
+{"id": "sts13:432", "score": 2.4, "sentence1": "2 traffic accidents leave 47 dead in china", "sentence2": "3 traffic accidents leave 56 dead in china"}
 {"id": "sts13:435", "score": 3.6, "sentence1": "sony reports record annual loss", "sentence2": "sony forecasts record annual loss of $ 6.4bn"}
-{"id": "sts13:437", "score": 1.4, "sentence1": "9 killed in attacks after deadly iraq day", "sentence2": "19 killed in iraq attacks ahead of ramadan end"}
-{"id": "sts13:438", "score": 4.4, "sentence1": "barclays hit by fresh u.s. investigations", "sentence2": "barclays hit by fresh us probe"}
 {"id": "sts13:439", "score": 0.4, "sentence1": "us closes embassy in syria ( ap )", "sentence2": "closed roads in armenia"}
-{"id": "sts13:441", "score": 4.4, "sentence1": "eu heaps new sanctions on syria", "sentence2": "eu imposes new sanctions on syrian regime"}
-{"id": "sts13:443", "score": 3.4, "sentence1": "russians rally against putin 's rule", "sentence2": "tens of thousands rally against putin 's rule ( ap )"}
-{"id": "sts13:450", "score": 0.6, "sentence1": "two german tourists , two pilots killed in kenya air crash", "sentence2": "senator reid involved in las vegas car crash : cnn"}
-{"id": "sts13:460", "score": 1.0, "sentence1": "santorum romping to minnesota victory", "sentence2": "santorum wins kansas caucuses"}
-{"id": "sts13:470", "score": 4.25, "sentence1": "egypt lets mubarak pm back in presidential race", "sentence2": "egypt confirms mubarak 's pm back in presidency race"}
-{"id": "sts13:474", "score": 0.4, "sentence1": "publisher acquitted in privacy case", "sentence2": "pbs publishes new guidelines on impartiality"}
+{"id": "sts13:440", "score": 1.25, "sentence1": "jaguar to create 1,100 jobs in uk", "sentence2": "royal mail to create 1,000 jobs"}
+{"id": "sts13:444", "score": 4.0, "sentence1": "bahrain grand prix underway amid protests", "sentence2": "bahrain race goes ahead amid unrest"}
+{"id": "sts13:446", "score": 4.6, "sentence1": "sheryl crow says has benign brain tumor", "sentence2": "sheryl crow has a benign brain tumor"}
+{"id": "sts13:452", "score": 3.6, "sentence1": "us astronaut neil armstrong dead at 82", "sentence2": "us astronaut neil armstrong dies"}
+{"id": "sts13:453", "score": 4.2, "sentence1": "amnesty : syria rebels also committing abuses", "sentence2": "amnesty investigator : syria rebels also committing abuses"}
+{"id": "sts13:461", "score": 4.8, "sentence1": "jordan opens first tent camp for syrian refugees", "sentence2": "jordan opens first refugee camp for syrians"}
+{"id": "sts13:462", "score": 4.0, "sentence1": "space legend neil armstrong dies", "sentence2": "first man on moon neil armstrong dies at 82"}
+{"id": "sts13:463", "score": 4.8, "sentence1": "u.s. and turkey weigh no-fly zones for syria", "sentence2": "turkey , us weigh no-fly zones for syria"}
+{"id": "sts13:464", "score": 0.8, "sentence1": "man arrested over double murder", "sentence2": "wa man arrested in police drug raid"}
+{"id": "sts13:467", "score": 1.0, "sentence1": "newcastle 2-0 liverpool : match report , pictures & video highlights", "sentence2": "qpr 1-2 west ham : match report , pictures & video highlights"}
+{"id": "sts13:468", "score": 2.8, "sentence1": "palestinian prisoners to end hunger strike", "sentence2": "progress reported in palestinian prisoner hunger strike talks"}
 {"id": "sts13:476", "score": 2.8, "sentence1": "greek pm to announce new election", "sentence2": "greek pm calls for may 6 general election"}
+{"id": "sts13:478", "score": 3.2, "sentence1": "no problem if mulayam forms third front : congress", "sentence2": "no problem if mulayam forms third front : digvijay"}
+{"id": "sts13:480", "score": 0.0, "sentence1": "samsung overtakes nokia in phones", "sentence2": "charges over dog attack on police"}
 {"id": "sts13:481", "score": 2.2, "sentence1": "plane crash in ghana kills at least 10", "sentence2": "plane crash in ghana : how the international media reported it"}
-{"id": "sts13:483", "score": 4.8, "sentence1": "eurozone backs greek bailout", "sentence2": "eurozone agrees greece bail-out"}
+{"id": "sts13:482", "score": 5.0, "sentence1": "gu kailai murder trial ends in china", "sentence2": "gu kailai 's murder trial ends in china"}
 {"id": "sts13:484", "score": 1.8, "sentence1": "six us troops killed in afghan bomb attack", "sentence2": "6 nato troops killed in afghanistan"}
-{"id": "sts13:485", "score": 1.6, "sentence1": "syria forces launch aleppo attack", "sentence2": "syrian forces kill 54 ahead of annan peace mission"}
 {"id": "sts13:487", "score": 4.8, "sentence1": "two blasts hit syria capital", "sentence2": "two blasts rock syrian capital"}
 {"id": "sts13:489", "score": 4.8, "sentence1": "rick santorum wins kansas caucuses", "sentence2": "rick santorum notches a victory in kansas caucuses"}
-{"id": "sts13:494", "score": 4.4, "sentence1": "not ' hiding the ball ' on russia : obama", "sentence2": "obama says he 's not ' hiding the ball ' on russia"}
+{"id": "sts13:493", "score": 3.6, "sentence1": "greece to vote on 2013 budget ; protesters gather", "sentence2": "greece to vote on 2013 budget"}
 {"id": "sts13:495", "score": 4.0, "sentence1": "u.s. , eu cautiously welcome iran 's proposal to restart nuclear talks", "sentence2": "u.s. , eu welcome iran 's offer to restart nuclear talks"}
-{"id": "sts13:496", "score": 2.6, "sentence1": "barack obama 's personal evolution on same-sex marriage", "sentence2": "obama backs same-sex marriage"}
-{"id": "sts13:499", "score": 3.8, "sentence1": "anti-american protests over film expand to nearly 20 countries", "sentence2": "anti-american fury sweeps middle east over film"}
-{"id": "sts13:501", "score": 1.5, "sentence1": "aust stocks open lower", "sentence2": "tokyo stocks open lower"}
-{"id": "sts13:502", "score": 3.4, "sentence1": "wikileaks begins publishing two million syria emails", "sentence2": "wikileaks releasing trove of syria documents"}
+{"id": "sts13:497", "score": 2.8, "sentence1": "clinton warns kenya of cost of election violence", "sentence2": "clinton warns kenya on repeat of 2007 vote chaos"}
+{"id": "sts13:498", "score": 4.8, "sentence1": "england captain andrew strauss retires from professional cricket", "sentence2": "england captain strauss retires from cricket"}
+{"id": "sts13:500", "score": 1.0, "sentence1": "journalists hail london olympics opening", "sentence2": "israeli delegation marches in 2012 olympics opener"}
 {"id": "sts13:504", "score": 4.6, "sentence1": "mali 's president hands in resignation", "sentence2": "mali 's president formally resigns"}
-{"id": "sts13:509", "score": 3.8, "sentence1": "israel among top arms exporters in world : report", "sentence2": "israel among top arms exporters and importers"}
-{"id": "sts13:518", "score": 0.0, "sentence1": "china trade returns to surplus in march", "sentence2": "tense calm returns to south tel aviv"}
+{"id": "sts13:505", "score": 3.6, "sentence1": "china backs sri lanka on un resolution", "sentence2": "war crimes : china backs lanka on un resolution"}
+{"id": "sts13:507", "score": 1.6, "sentence1": "factbox-security developments in iraq , february 1", "sentence2": "factbox-security developments in pakistan , march 13"}
+{"id": "sts13:508", "score": 4.2, "sentence1": "hrw : jordan biased against palestinians from syria", "sentence2": "jordan biased over palestinians from syria"}
+{"id": "sts13:511", "score": 5.0, "sentence1": "federer wins 7th wimbledon title", "sentence2": "federer captures 7th wimbledon title"}
+{"id": "sts13:514", "score": 3.8, "sentence1": "ton up : tendulkar reaches 100th international hundred", "sentence2": "sachin tendulkar 's reaches 100 centuries - in pictures"}
+{"id": "sts13:517", "score": 4.0, "sentence1": "putin sworn in as russian president", "sentence2": "putin sworn in as russia 's president for 6 years"}
 {"id": "sts13:519", "score": 2.2, "sentence1": "highlights of the vice presidential debate", "sentence2": "five things to watch in the presidential debate"}
-{"id": "sts13:526", "score": 0.0, "sentence1": "nine killed in gun attack in pakistan", "sentence2": "five million citizens get unofficial salary in ukraine"}
+{"id": "sts13:522", "score": 3.0, "sentence1": "syrian regime denies role in houla massacre", "sentence2": "syria blames rebels for houla massacre of over 100"}
+{"id": "sts13:523", "score": 4.4, "sentence1": "south sudan accuses sudan of bombings ahead of talks", "sentence2": "s. sudan accuses sudan of bombing in blow to talks"}
+{"id": "sts13:524", "score": 0.2, "sentence1": "conspiracy against me - lance", "sentence2": "day begins amid panic"}
+{"id": "sts13:525", "score": 1.0, "sentence1": "spanish jobless rate soars past 25 per cent", "sentence2": "us jobless rate seen rising , offering obama no relief"}
 {"id": "sts13:527", "score": 3.2, "sentence1": "syria demands guarantees , rebels say peace plan doomed", "sentence2": "syria demands written guarantee for troop pullback"}
-{"id": "sts13:535", "score": 1.4, "sentence1": "clinton lands in india to breathe life into ties", "sentence2": "clinton warns against undermining grameen bank"}
+{"id": "sts13:529", "score": 4.0, "sentence1": "golf : westwood takes lead in dubai desert classic", "sentence2": "westwood in front a dubai desert classic"}
+{"id": "sts13:530", "score": 2.8, "sentence1": "sudan blocks youtube over anti-islam film", "sentence2": "pakistan 's pm orders youtube halt over anti-islam film"}
+{"id": "sts13:533", "score": 0.6, "sentence1": "romanian president declared victory", "sentence2": "chinese president concludes state visit to denmark"}
+{"id": "sts13:534", "score": 3.6, "sentence1": "russians rally support for orthodox church over pussy riot controversy", "sentence2": "russian orthodox church rallies faithful after criticism"}
 {"id": "sts13:536", "score": 4.2, "sentence1": "mali interim leader takes office", "sentence2": "mali 's interim president sworn into office"}
-{"id": "sts13:538", "score": 1.6, "sentence1": "al renews condemnation on syria 's violence", "sentence2": "u.s. closes embassy in damascus due to syria violence"}
-{"id": "sts13:540", "score": 1.8, "sentence1": "air force instructor faces sentencing for rape", "sentence2": "women testify at air force instructor 's sentencing"}
-{"id": "sts13:546", "score": 1.8, "sentence1": "china stocks end higher on pmi at midday", "sentence2": "chinese stocks open higher thursday"}
-{"id": "sts13:547", "score": 0.0, "sentence1": "scientists resurrect flowers from prehistoric seeds", "sentence2": "nintendo trims red ink , lowers forecast for year"}
-{"id": "sts13:548", "score": 2.6, "sentence1": "man convicted in vatican leaks case", "sentence2": "butler to be tried in \" vatileaks \" case"}
+{"id": "sts13:543", "score": 3.4, "sentence1": "music industry pays tribute to whitney houston", "sentence2": "music industry mourns whitney houston"}
+{"id": "sts13:544", "score": 2.6, "sentence1": "iron dome intercepts 17 rockets", "sentence2": "iron dome intercepts two rockets fired at beersheba"}
+{"id": "sts13:545", "score": 4.5, "sentence1": "mali islamists destroying ' more timbuktu shrines'", "sentence2": "mali islamists destroy more holy timbuktu sites"}
 {"id": "sts13:549", "score": 2.8, "sentence1": "romney , paul vie for maine caucus win", "sentence2": "romney has narrow maine caucus win"}
-{"id": "sts13:551", "score": 3.4, "sentence1": "repsol blasts argentina over nationalization of ypf", "sentence2": "repsol blasts argentina over oil nationalization"}
-{"id": "sts13:552", "score": 1.4, "sentence1": "several dead , 550 injured in argentina train crash", "sentence2": "49 feared dead in buenos aires train crash"}
-{"id": "sts13:556", "score": 3.8, "sentence1": "mursi takes oath of office , becomes egyptian president", "sentence2": "morsi to take oath as first egypt civilian president"}
+{"id": "sts13:554", "score": 4.0, "sentence1": "sheriff : man recovers stolen car 42 years later", "sentence2": "us man recovers car 42 years after theft"}
 {"id": "sts13:558", "score": 0.8, "sentence1": "factory fires kill at least 260 in pakistan", "sentence2": "at least six dead in pakistan gunfight"}
-{"id": "sts13:559", "score": 0.0, "sentence1": "australian among four on plane missing in indonesia", "sentence2": "iranian painter mansoureh hosseini dies"}
 {"id": "sts13:561", "score": 0.6, "sentence1": "santorum 's 3-year-old daughter hospitalized", "sentence2": "'kony 2012 ' director hospitalized"}
+{"id": "sts13:567", "score": 2.8, "sentence1": "hezbollah 's nasrallah warns us over anti-islam film", "sentence2": "hezbollah calls for more anti-islam film protests"}
 {"id": "sts13:568", "score": 2.6, "sentence1": "syrian forces shell towns , clash with rebels", "sentence2": "syrian forces and rebels clash in coastal province"}
-{"id": "sts13:570", "score": 3.0, "sentence1": "childcare costs rise by nearly 6 %", "sentence2": "childcare ' costing £ 15,000 a year'"}
+{"id": "sts13:569", "score": 3.2, "sentence1": "nadal tops djokovic for 7th french open title", "sentence2": "tennis : nadal defeats djokovic for monte carlo title"}
 {"id": "sts13:571", "score": 3.4, "sentence1": "obama urges decisive action on europe debt crisis", "sentence2": "obama urges europe to act quickly on crisis"}
 {"id": "sts13:572", "score": 1.0, "sentence1": "beef burger mix recalled over salmonella concerns", "sentence2": "choc powder recalled over salmonella concerns"}
-{"id": "sts13:577", "score": 3.4, "sentence1": "8 rockets fired from gaza into southern israel ; none hurt", "sentence2": "ten rockets from gaza land in southern israel ; none hurt"}
-{"id": "sts13:580", "score": 1.6, "sentence1": "u.s. soldier killed in shooting incident in s. afghanistan", "sentence2": "five nato soldiers killed in afghanistan"}
+{"id": "sts13:585", "score": 4.8, "sentence1": "iconic science fiction writer ray bradbury dies at 91", "sentence2": "science fiction legend ray bradbury dead at 91"}
 {"id": "sts13:586", "score": 0.6, "sentence1": "egypt presidential election may 23-24", "sentence2": "us presidential election 2012"}
-{"id": "sts13:587", "score": 3.4, "sentence1": "four french soldiers killed in afghan suicide blast", "sentence2": "four foreign soldiers killed in afghan east"}
+{"id": "sts13:588", "score": 4.0, "sentence1": "un observers find traces of syrian massacre", "sentence2": "un team investigates syrian massacre"}
+{"id": "sts13:590", "score": 4.2, "sentence1": "ap source : redskins to trade for no. 2 pick", "sentence2": "redskins trade for no. 2 pick"}
 {"id": "sts13:591", "score": 4.0, "sentence1": "china says defense budget to rise 11.2 % in 2012", "sentence2": "china 's defence spending to rise 11.2 %"}
+{"id": "sts13:594", "score": 4.4, "sentence1": "apple buying security firm authentec for $ 356 million", "sentence2": "news summary : apple buying authentec for $ 356m"}
+{"id": "sts13:595", "score": 3.8, "sentence1": "us offers us $ 10 mil. for pakistan militant", "sentence2": "us offers $ 10 million for pakistani militant chief"}
 {"id": "sts13:596", "score": 3.8, "sentence1": "6 nato troops killed in afghanistan ied attack", "sentence2": "6 nato troops killed in afghanistan"}
+{"id": "sts13:597", "score": 0.8, "sentence1": "osama bin laden wives to be jailed", "sentence2": "osama bin laden movie to be filmed in india"}
+{"id": "sts13:598", "score": 4.0, "sentence1": "egyptians vote in landmark presidential election", "sentence2": "egyptians go to polls in historic election"}
+{"id": "sts13:599", "score": 3.8, "sentence1": "jetblue pilot who disrupted flight declared insane , not guilty", "sentence2": "jetblue pilot who caused disruption on flight not guilty"}
 {"id": "sts13:600", "score": 2.2, "sentence1": "tsunami warning : no need for sa to panic", "sentence2": "tsunami warning after aceh quake"}
-{"id": "sts13:601", "score": 4.8, "sentence1": "us hands over bagram prison to afghan authorities", "sentence2": "u.s. transfers bagram prison to afghan control"}
-{"id": "sts13:602", "score": 2.0, "sentence1": "jeremy hunt distances himself from adviser who ' overstepped the mark'", "sentence2": "jeremy hunt clings on as spad quits over news corp emails"}
 {"id": "sts13:603", "score": 0.4, "sentence1": "obama praises u.s.-latin america trade ties", "sentence2": "obama secret service agents sent home"}
-{"id": "sts13:604", "score": 2.0, "sentence1": "blitzbokke ousted by fiji", "sentence2": "blitzbokke beaten by nz"}
-{"id": "sts13:605", "score": 0.4, "sentence1": "obama and romney focus on swing-states", "sentence2": "team anna yet to decide on contesting state polls"}
-{"id": "sts13:606", "score": 4.0, "sentence1": "trade newspaper variety up for sale", "sentence2": "hollywood trade publication variety put up for sale"}
-{"id": "sts13:607", "score": 0.2, "sentence1": "'grenade attack ' kills one and injures at least 11", "sentence2": "sex attack on woman investigated"}
 {"id": "sts13:608", "score": 1.8, "sentence1": "toulouse siege : police surround flat of ' islamic warrior ' suspected of being serial killer", "sentence2": "toulouse shooting : france was on the highest level of security of security alert"}
 {"id": "sts13:609", "score": 1.4, "sentence1": "'scores of bodies ' found in syria", "sentence2": "eight more bodies found on ship"}
-{"id": "sts13:612", "score": 0.8, "sentence1": "australians flee homes amid floods", "sentence2": "australian speaker steps aside"}
-{"id": "sts13:613", "score": 4.4, "sentence1": "how wind farm developers ' use camera tricks to make turbines look smaller than they really are'", "sentence2": "wind farm developers using ' tricks ' to make turbines look smaller"}
-{"id": "sts13:614", "score": 2.4, "sentence1": "us drone kills six militants in pakistan : officials", "sentence2": "us missiles kill 15 in pakistan : officials"}
-{"id": "sts13:615", "score": 1.2, "sentence1": "wigan 3-2 wolves : match report , pictures & video highlights", "sentence2": "arsenal 0-0 chelsea : match report , pictures & video highlights"}
-{"id": "sts13:620", "score": 1.8, "sentence1": "france says greece must show credibility for eurozone", "sentence2": "france 's hollande backs greece but urges credible reform"}
-{"id": "sts13:621", "score": 1.2, "sentence1": "avengers sets box office record", "sentence2": "the hunger games breaks us box office record"}
-{"id": "sts13:622", "score": 1.0, "sentence1": "4 french soldiers reported killed in afghanistan", "sentence2": "british soldier killed in afghanistan"}
-{"id": "sts13:624", "score": 0.6, "sentence1": "nato soldier dies in afghanistan", "sentence2": "two aust soldiers wounded in afghanistan"}
+{"id": "sts13:611", "score": 1.8, "sentence1": "jonny bairstow and eoin morgan shine for england in mumbai", "sentence2": "bairstow hits ton in india tour match"}
 {"id": "sts13:626", "score": 1.0, "sentence1": "palestinian leadership condemn israeli fm call to oust abbas", "sentence2": "palestinian leadership backs fatah-hamas doha deal"}
-{"id": "sts13:628", "score": 3.6, "sentence1": "man finds car on ebay 42 years after it was stolen", "sentence2": "texas man finds his car 42 years after it was stolen"}
-{"id": "sts13:638", "score": 1.8, "sentence1": "military : syria chemical stocks threaten israel", "sentence2": "russia tells syria chemical arms threat is unacceptable"}
-{"id": "sts13:641", "score": 1.4, "sentence1": "asian stocks rise after greek vote eases fears", "sentence2": "oil rises after greek election result"}
-{"id": "sts13:642", "score": 2.4, "sentence1": "clashes as greeks protest against more cutbacks", "sentence2": "clashes erupt as greek vote nears"}
+{"id": "sts13:629", "score": 3.4, "sentence1": "sylvester stallone 's son found dead in hollywood", "sentence2": "sylvester stalloneâ € ™ s son , sage stallone , found dead in hol"}
+{"id": "sts13:636", "score": 1.6, "sentence1": "hollande wins french presidential election", "sentence2": "east timor votes in presidential election"}
 {"id": "sts13:643", "score": 2.4, "sentence1": "9 dead , 11 hurt , 4 missing in mont blanc avalanche", "sentence2": "6 dead , several missing in mont blanc avalanche"}
-{"id": "sts13:645", "score": 1.2, "sentence1": "china activist chen lands in us", "sentence2": "chinese activist renews call to fight injustice"}
-{"id": "sts13:646", "score": 3.2, "sentence1": "city room : empire state building shooting", "sentence2": "2 dead in shooting outside empire state building"}
 {"id": "sts13:652", "score": 0.6, "sentence1": "obama silent on china dissident", "sentence2": "obama to visit korean dmz"}
 {"id": "sts13:653", "score": 2.8, "sentence1": "pakistan begins demolition of bin laden compound", "sentence2": "pakistan demolishes osama bin laden hideout"}
-{"id": "sts13:654", "score": 3.6, "sentence1": "sudan blames israel for khartoum arms fire", "sentence2": "sudan accuses israel of airstrike on arms factory"}
+{"id": "sts13:658", "score": 3.8, "sentence1": "'desperate housewives ' actress kathryn joosten dies", "sentence2": "'housewives ' actress kathryn joosten dies at 72"}
+{"id": "sts13:659", "score": 3.0, "sentence1": "gaza rockets lands in ashkelon coast area ; none hurt", "sentence2": "rocket fired from gaza damages home in sderot ; none hurt"}
 {"id": "sts13:662", "score": 3.0, "sentence1": "world stocks rise on hopes for eu , us stimulus", "sentence2": "stocks rise on hopes for a fed stimulus"}
 {"id": "sts13:666", "score": 4.2, "sentence1": "south africa police shot dead 30 miners", "sentence2": "south africa police say they killed 30 + miners"}
-{"id": "sts13:670", "score": 4.0, "sentence1": "obama relaxes deportation rules for young immigrants", "sentence2": "u.s. relaxes deportation rules for young people : napolitano"}
+{"id": "sts13:667", "score": 2.4, "sentence1": "isaac drenches haiti , heads toward cuba , florida", "sentence2": "isaac nears haiti with homeless quake population"}
 {"id": "sts13:671", "score": 3.8, "sentence1": "microsoft 's surface a big bet on future : analysts", "sentence2": "microsoft 's surface tablet promising , but questions remain"}
 {"id": "sts13:673", "score": 3.8, "sentence1": "mauritanian president shot by army unit", "sentence2": "mauritanian president shot at"}
+{"id": "sts13:674", "score": 1.4, "sentence1": "syria hands over bodies of journalists", "sentence2": "syria tv says govt troops free captive journalists"}
+{"id": "sts13:677", "score": 5.0, "sentence1": "9,000 u.s. marines to leave okinawa", "sentence2": "9,000 u.s. marines to move out of okinawa : statement"}
 {"id": "sts13:678", "score": 1.8, "sentence1": "toys r us waives fee for layaway program", "sentence2": "wal-mart lowers fee for holiday layaway program"}
-{"id": "sts13:681", "score": 3.0, "sentence1": "donna summer , queen of disco , dies at 63", "sentence2": "donna summer , the queen of disco"}
-{"id": "sts13:682", "score": 2.0, "sentence1": "assad meets with red cross officials in syria", "sentence2": "assad makes red cross pledge"}
-{"id": "sts13:684", "score": 2.6, "sentence1": "at least 80 dead in northwest iran quakes", "sentence2": "180 dead , 1,300 injured in northwest iran earthquakes"}
-{"id": "sts13:690", "score": 2.2, "sentence1": "european markets rise on greek bailout hopes", "sentence2": "european ministers are poised to approve greek rescue"}
-{"id": "sts13:692", "score": 4.2, "sentence1": "ukrainian weightlifter gets four-year doping ban", "sentence2": "ukraine 's korobka gets four-year doping ban"}
+{"id": "sts13:680", "score": 3.0, "sentence1": "iran expands nuclear enrichment activities : iaea report", "sentence2": "iran steps up sensitive nuclear work - iaea"}
+{"id": "sts13:685", "score": 5.0, "sentence1": "brazil 's ' pop-star priest ' gets mammoth new stage", "sentence2": "brazil 's ' pop-star priest ' gets mammoth new stage"}
+{"id": "sts13:687", "score": 4.2, "sentence1": "putin claims victory in russia 's presidential election", "sentence2": "putin claims victory in presidential vote"}
+{"id": "sts13:688", "score": 1.0, "sentence1": "clinton ready to fight for obama", "sentence2": "clinton a tough act for obama to follow"}
 {"id": "sts13:694", "score": 1.6, "sentence1": "hong kong stocks close down 0.28 %", "sentence2": "hong kong stocks open 0.62 pct higher"}
-{"id": "sts13:696", "score": 0.8, "sentence1": "suicide bomber attacks algerian security base", "sentence2": "suicide bomber targets nigerian church"}
-{"id": "sts13:700", "score": 1.6, "sentence1": "avengers sets box office record", "sentence2": "'hunger games ' sets box office records"}
+{"id": "sts13:695", "score": 4.5, "sentence1": "coroner : whitney houston died in bathtub", "sentence2": "coroner confirms whitney houston found in bathtub"}
+{"id": "sts13:697", "score": 1.0, "sentence1": "thailand : iranians planned to attack israelis", "sentence2": "malaysia to extradite iranian for attack on israelis"}
+{"id": "sts13:698", "score": 1.2, "sentence1": "israeli military court rejects appeal of palestinian hunger striker", "sentence2": "israel reaches deal with palestinian hunger strikers"}
+{"id": "sts13:703", "score": 1.4, "sentence1": "putin casts ballot as russians vote", "sentence2": "putin to win russia 's presidential election"}
+{"id": "sts13:704", "score": 4.8, "sentence1": "un chief finds his voice , remains cautious on china", "sentence2": "insight : u.n. chief finds his voice , but remains cautious on china"}
+{"id": "sts13:706", "score": 3.2, "sentence1": "libyans begin handing in weapons", "sentence2": "libyans transfer weapons to army"}
+{"id": "sts13:708", "score": 4.2, "sentence1": "punjab mail derails near rohtak , 19 injured", "sentence2": "punjab mail derails near rohtak in haryana , 19 injured"}
 {"id": "sts13:709", "score": 4.0, "sentence1": "george zimmerman ' to be charged ' with killing trayvon martin", "sentence2": "george zimmerman to be charged in trayvon martin case , official says"}
-{"id": "sts13:711", "score": 2.8, "sentence1": "two reported dead in shooting at empire state building in ny", "sentence2": "city room : empire state building shooting"}
-{"id": "sts13:714", "score": 0.5, "sentence1": "israel must release or try palestinian on prolonged hunger strike", "sentence2": "israeli minister wants palestinian leader 's ouster"}
+{"id": "sts13:715", "score": 1.0, "sentence1": "un report says both sides in syria abuse rights", "sentence2": "nato leader plays down risk of turkey-syria clash"}
 {"id": "sts13:716", "score": 3.2, "sentence1": "girl accused of burning koran goes into hiding", "sentence2": "girl accused of burning koran bailed"}
-{"id": "sts13:717", "score": 2.4, "sentence1": "manchester united slashes price for us ipo", "sentence2": "manchester united reveal share price details"}
-{"id": "sts13:725", "score": 4.4, "sentence1": "storm delays start of republican convention", "sentence2": "storm lashes florida , delaying republican convention"}
+{"id": "sts13:723", "score": 1.4, "sentence1": "indonesian president to visit uk", "sentence2": "indonesian president to visit australia"}
 {"id": "sts13:728", "score": 2.6, "sentence1": "president mills must quit - lecturer", "sentence2": "president john evans atta-mills must resign now -npp germany"}
-{"id": "sts13:729", "score": 5.0, "sentence1": "miami heat wins nba finals", "sentence2": "miami heat clinches nba championship"}
-{"id": "sts13:730", "score": 4.2, "sentence1": "japan closes last nuclear reactor", "sentence2": "japan switches off last nuclear power plant this weekend"}
+{"id": "sts13:731", "score": 1.2, "sentence1": "ryanair in new bid for aer lingus", "sentence2": "ryanair chief hails report findings"}
+{"id": "sts13:732", "score": 4.4, "sentence1": "russian air force celebrates 100th anniversary", "sentence2": "russian air force 's 100th anniversary"}
 {"id": "sts13:733", "score": 2.2, "sentence1": "6 nato troops killed in afghanistan", "sentence2": "nato soldier killed in afghanistan"}
 {"id": "sts13:735", "score": 3.4, "sentence1": "apple ipad mini makes debut", "sentence2": "apple ipad mini makes debut in asia"}
+{"id": "sts13:736", "score": 1.6, "sentence1": "not so super tuesday for mitt romney", "sentence2": "romney leads santorum in gop super tuesday contests"}
+{"id": "sts13:737", "score": 2.4, "sentence1": "putin sworn in as russian growth falters", "sentence2": "putin sworn in as russia 's president for 6 years"}
 {"id": "sts13:739", "score": 1.6, "sentence1": "teenager and father killed in crash", "sentence2": "three killed in horror crash are named"}
-{"id": "sts13:741", "score": 4.2, "sentence1": "2 americans killed as afghan unrest enters fifth day", "sentence2": "two american officers murdered as afghan unrest continues"}
-{"id": "sts13:747", "score": 1.2, "sentence1": "suicide bomber kills 16 in afghanistan", "sentence2": "suicide bomber kills 12 in nigeria church"}
-{"id": "sts13:749", "score": 3.2, "sentence1": "airlines cancel ' flytilla ' activists ' tickets to ta", "sentence2": "uk airline cancels ' flytilla ' tickets on israel objections"}
+{"id": "sts13:742", "score": 1.8, "sentence1": "breivik complains of ' ridicule'", "sentence2": "breivik : jail term ' ridiculous'"}
+{"id": "sts13:743", "score": 0.6, "sentence1": "officials : romney to get secret service protection", "sentence2": "obama addresses secret service scandal"}
+{"id": "sts13:746", "score": 1.2, "sentence1": "syrian arab republic ( the ) : syrian arab republic : syrian refugees ( as of 28 june 2012 )", "sentence2": "syrian arab republic ( the ) : more than 70 killed in syria ahead of annan return"}
 {"id": "sts13:750", "score": 0.2, "sentence1": "spain asks for bank rescue", "sentence2": "spaniard on trial for cuban dissident ’ s death"}
-{"id": "sts13:753", "score": 0.6, "sentence1": "sri lanka seek one-day revival against pakistan", "sentence2": "senior journalist killed in pakistan"}
-{"id": "sts13:760", "score": 4.0, "sentence1": "iran 's parliament questions a dismissive ahmadinejad", "sentence2": "iran 's parliament questions president ahmadinejad"}
-{"id": "sts13:765", "score": 0.8, "sentence1": "presidential vote polarises egyptians", "sentence2": "gop presidential hopefuls clash in southern races"}
+{"id": "sts13:751", "score": 1.0, "sentence1": "east timor votes in presidential election", "sentence2": "venezuelans urged to vote in presidential election"}
+{"id": "sts13:757", "score": 1.4, "sentence1": "syrian opposition in reconciliation talks", "sentence2": "syrian opposition council to establish envoy in france"}
+{"id": "sts13:758", "score": 1.0, "sentence1": "sensex down 193 points on budget blues", "sentence2": "romney won 't volunteer budget differences"}
+{"id": "sts13:761", "score": 1.6, "sentence1": "yemen suicide attack kills 7 soldiers : officials", "sentence2": "afghan suicide car bomb kills at least seven : officials"}
+{"id": "sts13:762", "score": 2.8, "sentence1": "sunday times journalist marie colvin killed in syria", "sentence2": "sunday times journalist , french photographer ' killed in syria'"}
 {"id": "sts13:766", "score": 1.8, "sentence1": "three more us soldiers killed in afghanistan", "sentence2": "nato soldier killed in afghanistan"}
-{"id": "sts13:768", "score": 0.8, "sentence1": "four foreign soldiers killed in afghan east", "sentence2": "2 british soldiers killed in afghan insider attack"}
+{"id": "sts13:767", "score": 0.4, "sentence1": "police raise death toll in bus accident to 8", "sentence2": "rodney king death ruled accidental"}
 {"id": "sts13:771", "score": 3.8, "sentence1": "afghan , us govts sign deal on controversial night raid", "sentence2": "afghans , us sign deal on night raids"}
-{"id": "sts13:774", "score": 3.4, "sentence1": "protests at pussy riot verdict", "sentence2": "pussy riot verdict greeted with defiance"}
+{"id": "sts13:772", "score": 1.6, "sentence1": "china mine accident kills 10", "sentence2": "china truck accident kills 20"}
+{"id": "sts13:773", "score": 0.4, "sentence1": "australia can eclipse england in windies", "sentence2": "australian pm defiant under pressure over leadership"}
 {"id": "sts13:775", "score": 2.2, "sentence1": "secret service sees its ' biggest scandal ' over prostitutes", "sentence2": "secret service sex scandal ' regret'"}
+{"id": "sts13:776", "score": 3.4, "sentence1": "kuwait : activists storm syrian embassy ; two injured", "sentence2": "activists storm syria embassy in kuwait"}
 {"id": "sts13:778", "score": 2.2, "sentence1": "key says marae visit a lost opportunity", "sentence2": "key wants waitangi marae visit to stay"}
-{"id": "sts13:779", "score": 3.8, "sentence1": "norway marks anniversary of massacre", "sentence2": "norway marks anniversary of breivik 's massacre"}
 {"id": "sts13:780", "score": 4.6, "sentence1": "south korean economic growth falls to 3-year low", "sentence2": "s. korean economic growth falls to near 3-year low"}
-{"id": "sts13:784", "score": 0.8, "sentence1": "israel to free palestinian hunger striker", "sentence2": "israel asks us for arms that could aid iran strike"}
-{"id": "sts13:785", "score": 3.2, "sentence1": "obama to meet families of shooting victims", "sentence2": "obama to meet batman gun victims"}
+{"id": "sts13:782", "score": 1.0, "sentence1": "aust shares up 1 % after interest rate cut", "sentence2": "rba delivers another rate cut"}
+{"id": "sts13:783", "score": 2.6, "sentence1": "germany warns greece : no more money without reforms", "sentence2": "euro zone to greece : no rescue without reforms"}
+{"id": "sts13:789", "score": 3.4, "sentence1": "what the pope 's butler saw – aide arrested over vatican leaks", "sentence2": "pope ’ s butler arrested in scandal over vatican leaks"}
 {"id": "sts13:790", "score": 3.8, "sentence1": "anti-putin protesters form human chain in moscow", "sentence2": "anti-putin protesters form human chain"}
+{"id": "sts13:791", "score": 1.6, "sentence1": "juror : sandusky appeared to accept his fate", "sentence2": "jerry sandusky convicted of child sexual abuse"}
+{"id": "sts13:792", "score": 2.6, "sentence1": "washington 's acts of congress sells for $ 9.8m", "sentence2": "george washington 's copy of us constitution sells for $ 9.8m"}
 {"id": "sts13:794", "score": 3.4, "sentence1": "canadian muslims issue fatwa against ' honor killing'", "sentence2": "us , canadian imams issue fatwa against honour killings"}
-{"id": "sts13:797", "score": 4.4, "sentence1": "not a good beginning : hollande 's plane hit by lightning en route to berlin", "sentence2": "french president francois hollande 's plane hit by lightning en route to berlin"}
-{"id": "sts13:799", "score": 3.8, "sentence1": "4 foreign soldiers killed in afghan east", "sentence2": "4 french soldiers reported killed in afghanistan"}
+{"id": "sts13:796", "score": 4.4, "sentence1": "soldier ' can 't recall ' massacre", "sentence2": "us soldier ‘ doesn ’ t recall massacre ’"}
+{"id": "sts13:798", "score": 1.2, "sentence1": "libya pm names new cabinet after protests over original", "sentence2": "libyan assembly rejects new cabinet , dismisses pm"}
 {"id": "sts13:800", "score": 2.5, "sentence1": "syrian forces storm central town", "sentence2": "syrian forces bombard homs , russia warns of civil war"}
+{"id": "sts13:801", "score": 2.2, "sentence1": "pak : 20 dead in anti-islam film protests", "sentence2": "25 injured in anti-islam film protest in islamabad , pakistan"}
+{"id": "sts13:802", "score": 1.8, "sentence1": "cause of whitney houston 's death could take weeks", "sentence2": "investigators seek answers to whitney houston 's death"}
 {"id": "sts13:803", "score": 3.6, "sentence1": "n korea warns of retaliation for south korea drill", "sentence2": "north warns of retaliation for seoul 's naval drill plan"}
 {"id": "sts13:804", "score": 1.4, "sentence1": "a tale of two passes : how the new york giants won the super bowl", "sentence2": "lesser of two evils triumphs in super bowl"}
+{"id": "sts13:806", "score": 1.0, "sentence1": "germany likely to press russia on syrian crisis", "sentence2": "what is russia thinking on syria ? a brief guide"}
 {"id": "sts13:807", "score": 3.6, "sentence1": "four seriously injured in m23 motorway crash", "sentence2": "four injured in motorway crash"}
-{"id": "sts13:808", "score": 2.0, "sentence1": "un aid chief amos enters baba amr with red crescent", "sentence2": "syria 's besieged baba amr is deserted , red cross says"}
-{"id": "sts13:809", "score": 1.0, "sentence1": "dozens killed in nigerian riots", "sentence2": "dozens killed in kenyan clashes"}
-{"id": "sts13:812", "score": 0.6, "sentence1": "british gold rush silences gripes over cost", "sentence2": "2 british soldiers killed in afghan insider attack"}
-{"id": "sts13:813", "score": 4.6, "sentence1": "avalanche buries at least 100 pakistani soldiers", "sentence2": "avalanche buries over 100 pakistani soldiers"}
-{"id": "sts13:815", "score": 3.0, "sentence1": "komen won 't cut planned parenthood funding", "sentence2": "susan g komen in u-turn over planned parenthood funding cut"}
+{"id": "sts13:814", "score": 4.6, "sentence1": "inflation falls to 15-month low : what the analysts say", "sentence2": "inflation falls to 15-month low"}
+{"id": "sts13:817", "score": 4.8, "sentence1": "afghan parliament votes to oust key ministers", "sentence2": "afghan parliament votes to remove key ministers"}
+{"id": "sts13:818", "score": 2.8, "sentence1": "iran says un nuclear talks will continue", "sentence2": "iran says nuclear talks with un ' constructive'"}
 {"id": "sts13:819", "score": 4.2, "sentence1": "agribusiness : mad cow disease found in california", "sentence2": "usda confirms case of mad cow disease in california"}
-{"id": "sts13:821", "score": 3.6, "sentence1": "300 potential jimmy savile victims : police", "sentence2": "uk : 300 potential savile abuse victims emerge"}
 {"id": "sts13:822", "score": 0.8, "sentence1": "romney leads rivals , not obama , in fundraising", "sentence2": "romney : i left all management of bain in 1999"}
 {"id": "sts13:823", "score": 4.6, "sentence1": "armstrong steps down from livestrong", "sentence2": "armstrong standing down from livestrong"}
-{"id": "sts13:826", "score": 1.0, "sentence1": "syrian govt wont stop attacks", "sentence2": "syrian opposition reports ' massacre'"}
-{"id": "sts13:830", "score": 1.2, "sentence1": "two aust soldiers wounded in afghanistan", "sentence2": "4 foreign soldiers killed in afghan east"}
-{"id": "sts13:831", "score": 3.4, "sentence1": "attacker in afghan uniform kills 2 nato troops", "sentence2": "man in afghan army uniform kills nato soldier"}
+{"id": "sts13:824", "score": 1.8, "sentence1": "us drone strike kills 5 militants in pakistan", "sentence2": "u.s. drone strikes kill 16 suspected militants in yemen"}
+{"id": "sts13:829", "score": 1.0, "sentence1": "obama 's poll rating drops in boost for republican rivals", "sentence2": "obama 's big hispanic win worries republicans"}
 {"id": "sts13:833", "score": 3.8, "sentence1": "cheap generics no panacea for india ’ s poorest", "sentence2": "cheap cancer drugs no cure for india 's poorest"}
 {"id": "sts13:835", "score": 0.8, "sentence1": "south africa mine clash kills at least 30", "sentence2": "south africa train crash kills 26"}
 {"id": "sts13:836", "score": 2.6, "sentence1": "syrian forces bombard homs , russia warns of civil war", "sentence2": "syrian forces bombard homs , lavrov arrives for talks"}
-{"id": "sts13:840", "score": 2.8, "sentence1": "norway memorial honours 77 massacre victims", "sentence2": "norway marks anniversary of massacre"}
-{"id": "sts13:846", "score": 3.4, "sentence1": "maldives president quits after police mutiny , protests", "sentence2": "maldives president quits after weeks of protest"}
+{"id": "sts13:843", "score": 2.0, "sentence1": "chinese stocks fall after rrr cut - may 14", "sentence2": "chinese stocks gain at midday monday"}
+{"id": "sts13:850", "score": 0.8, "sentence1": "china stocks open higher wednesday", "sentence2": "us stocks open higher despite gdp miss"}
 {"id": "sts13:851", "score": 0.0, "sentence1": "idf to deploy iron dome in central israel", "sentence2": "major snowstorm barrels down on central plains"}
-{"id": "sts13:855", "score": 4.4, "sentence1": "syrian forces move to retake aleppo", "sentence2": "syrian regime bids to retake city of aleppo"}
+{"id": "sts13:852", "score": 3.0, "sentence1": "4 killed in us drone strike in pakistan", "sentence2": "u.s. drone strike kills 3 in pakistan"}
+{"id": "sts13:853", "score": 3.4, "sentence1": "us teen held in chicago ' jihad ' car bomb plot", "sentence2": "chicago teen arrested in chicago car bomb plot"}
 {"id": "sts13:858", "score": 2.0, "sentence1": "wall street opens lower", "sentence2": "wall street ends mixed"}
+{"id": "sts13:859", "score": 4.4, "sentence1": "clinton : us , europe must do more against tyrants", "sentence2": "clinton : us , europe must work to defeat tyrants"}
 {"id": "sts13:860", "score": 0.8, "sentence1": "europe shares bounce as more china stimulus seen", "sentence2": "oil prices rise on hopes for stimulus"}
+{"id": "sts13:861", "score": 4.0, "sentence1": "syrian forces overrun rebel stronghold", "sentence2": "syria army takes northern rebel stronghold"}
+{"id": "sts13:862", "score": 4.4, "sentence1": "stock index futures point to lower start", "sentence2": "stock index futures signal early losses"}
+{"id": "sts13:866", "score": 3.0, "sentence1": "us drone strike kills 5 militants in pakistan", "sentence2": "drone strike kills four suspected militants in pakistan"}
 {"id": "sts13:867", "score": 4.4, "sentence1": "syria rebels leave besieged homs", "sentence2": "syrian rebels retreat from besieged homs district"}
+{"id": "sts13:869", "score": 4.6, "sentence1": "egypt 's mubarak critical", "sentence2": "egypt 's mubarak in critical condition"}
 {"id": "sts13:870", "score": 2.6, "sentence1": "sandy slams into northeast ; at least 18 dead , 7.4m without power", "sentence2": "eastern u.s. storms leave 2 dead in va . , 2 million without power"}
+{"id": "sts13:871", "score": 2.2, "sentence1": "romney , obama clash on tax , economy in first debate", "sentence2": "obama and romney take stage for first debate"}
 {"id": "sts13:872", "score": 3.33333333333333, "sentence1": "assad says mercenaries are behind syria unrest", "sentence2": "assad accuses us of fueling syrian uprising"}
+{"id": "sts13:873", "score": 1.0, "sentence1": "putin declares victory in russia presidential vote", "sentence2": "complaints in russian election mount"}
 {"id": "sts13:874", "score": 0.0, "sentence1": "japan pm dissolves lower house for election", "sentence2": "iran and world powers set for nuclear talks"}
 {"id": "sts13:878", "score": 4.2, "sentence1": "spain jobless rate hits new high", "sentence2": "spain 's jobless claims hit new high"}
-{"id": "sts13:879", "score": 2.6, "sentence1": "roadside bomb kills 10 afghan civilians : police", "sentence2": "roadside bomb kills 5 afghan policemen"}
 {"id": "sts13:881", "score": 1.4, "sentence1": "supreme court to hear voting rights act case", "sentence2": "supreme court to hear corporate human rights case"}
-{"id": "sts13:884", "score": 1.0, "sentence1": "civilian , defector killed in syria , says ngo", "sentence2": "syria gunmen kill three syrian officers : ngo"}
+{"id": "sts13:882", "score": 0.0, "sentence1": "two die in syria violence after un monitors land", "sentence2": "two year doping ban for contador"}
+{"id": "sts13:883", "score": 2.8, "sentence1": "remarks by the president at the white house science fair", "sentence2": "the presidential planner - the white house science fair"}
 {"id": "sts13:885", "score": 4.0, "sentence1": "malawi confirms president 's death", "sentence2": "malawi confirms president mutharika 's death"}
+{"id": "sts13:888", "score": 4.0, "sentence1": "libya postpones assembly election to july 7", "sentence2": "libya postpones landmark election to july 7"}
 {"id": "sts13:889", "score": 4.4, "sentence1": "red cross says negotiating halt to fighting in syria to take aid", "sentence2": "red cross negotiating syria ceasefire to bring aid"}
-{"id": "sts13:890", "score": 0.8, "sentence1": "syrian forces shoot civilians on bus", "sentence2": "syrian forces , rebels clash near turkey"}
-{"id": "sts13:891", "score": 4.4, "sentence1": "german parliament overwhelmingly backs greek rescue deal", "sentence2": "german parliament endorses greek bailout"}
-{"id": "sts13:893", "score": 4.2, "sentence1": "london 2012 olympics opening ceremony ' to feature a green and pleasant land'", "sentence2": "london 2012 olympics : opening ceremony to be a ' green and pleasant land ' , says danny boyle"}
-{"id": "sts13:894", "score": 2.4, "sentence1": "burma 's reforms bring easing of u.s. sanctions", "sentence2": "burma activists say go slow on easing sanctions"}
-{"id": "sts13:895", "score": 0.2, "sentence1": "usain bolt wins 200m – steven howard reaction", "sentence2": "facebook mobile gains drive revenue growth : reaction"}
+{"id": "sts13:892", "score": 3.4, "sentence1": "bombings , clashes continue in syria", "sentence2": "bombings , clashes as syria opposition seeks arms"}
 {"id": "sts13:896", "score": 0.4, "sentence1": "dozens dead in taliban resort attack", "sentence2": "'india police name 3 iranians in embassy attack'"}
-{"id": "sts13:902", "score": 3.2, "sentence1": "armenians vote in parliamentary elections", "sentence2": "armenia 's parliamentary vote a test for president"}
-{"id": "sts13:905", "score": 3.2, "sentence1": "venezuela 's chavez in cuba for 3rd anti-cancer treatment", "sentence2": "venezuelan leader returning to cuba for treatment"}
-{"id": "sts13:906", "score": 1.6, "sentence1": "sachin tendulkar is sworn in as indian senator", "sentence2": "mp sachin tendulkar says no to govt bungalow"}
-{"id": "sts13:916", "score": 1.8, "sentence1": "syria in ceasefire observers call", "sentence2": "syrian ceasefire brings uneasy calm"}
-{"id": "sts13:917", "score": 4.2, "sentence1": "newark mayor saves neighbor from fire", "sentence2": "newark mayor rescues neighbor from burning house"}
-{"id": "sts13:919", "score": 2.25, "sentence1": "f1 protests in bahrain", "sentence2": "a day of rage in bahrain"}
-{"id": "sts13:923", "score": 2.0, "sentence1": "hundreds honor student killed in ohio shooting", "sentence2": "funeral set for ohio shooting victim"}
+{"id": "sts13:910", "score": 4.2, "sentence1": "yahoo ! to name google 's mayer as ceo : report", "sentence2": "yahoo names google exec mayer as ceo"}
+{"id": "sts13:918", "score": 0.0, "sentence1": "spurs get revenge on lakers , lead west", "sentence2": "abduct israelis to free prisoners , gaza leaders say"}
+{"id": "sts13:920", "score": 3.0, "sentence1": "new york stock exchange to reopen wednesday", "sentence2": "dealbook : stock exchanges prepare to open"}
+{"id": "sts13:921", "score": 2.6, "sentence1": "china 's cpi growth slows to 1.8 pct in july", "sentence2": "china 's industrial output growth slows to 9.2 pct in july"}
+{"id": "sts13:922", "score": 2.6, "sentence1": "homs mortar fire kills 105", "sentence2": "homs offensive kills 200"}
 {"id": "sts13:924", "score": 3.0, "sentence1": "bombs in southern thailand kill 5 , wound 50", "sentence2": "bombs in thailand kill 14 , wound 340"}
-{"id": "sts13:925", "score": 0.2, "sentence1": "us lawmakers take next step on new iran sanctions", "sentence2": "somalia lawmakers to vote for new president"}
 {"id": "sts13:926", "score": 0.4, "sentence1": "barack obama admits us has ' more nuclear weapons than we need'", "sentence2": "french gunman wants to ' die with weapons in hands'"}
-{"id": "sts13:928", "score": 0.6, "sentence1": "'betrayed ' disabled workers protest against remploy closures", "sentence2": "may day marked by protests against austerity cuts"}
-{"id": "sts13:930", "score": 0.8, "sentence1": "nine pakistani troops killed in militant ambush", "sentence2": "trade : pakistan , india agree to take it a step ahead"}
+{"id": "sts13:931", "score": 3.2, "sentence1": "74 dead in egypt soccer violence", "sentence2": "at least 73 die in egyptian soccer pitch invasion"}
 {"id": "sts13:932", "score": 0.2, "sentence1": "unrest in tense nigeria leaves at least 95 dead", "sentence2": "southwest china quakes kill at least 50"}
-{"id": "sts13:933", "score": 3.0, "sentence1": "hurricane sandy makes landfall in southeastern jamaica : nhc", "sentence2": "hurricane sandy reaches jamaica"}
-{"id": "sts13:934", "score": 2.75, "sentence1": "gaza militants fire 40 rockets into israel , 3 hurt : police", "sentence2": "gazans fire four rockets into israel ; no injuries"}
+{"id": "sts13:935", "score": 1.5, "sentence1": "remarks with prime minister elkeib after their meeting", "sentence2": "remarks with foreign minister koichiro gemba"}
 {"id": "sts13:936", "score": 3.2, "sentence1": "iraq releases suspected hezbollah operative wanted by u.s .", "sentence2": "iraq said to release hezbollah operative"}
 {"id": "sts13:941", "score": 3.8, "sentence1": "( cause to ) come to rest on a surface", "sentence2": "reach or come to rest ."}
-{"id": "sts13:942", "score": 2.2, "sentence1": "the act of advocating or promoting something", "sentence2": "the act of choosing or selecting ."}
-{"id": "sts13:943", "score": 3.8, "sentence1": "alphanumeric sequence used for identification", "sentence2": "a numeral or string of numerals that is used for identification ."}
-{"id": "sts13:945", "score": 0.6, "sentence1": "the act of lifting something", "sentence2": "the act of climbing something ."}
-{"id": "sts13:946", "score": 0.2, "sentence1": "bind or join ( as if ) with cement .", "sentence2": "shine intensely , as if with heat ."}
-{"id": "sts13:947", "score": 1.0, "sentence1": "( finally ) do something or be somewhere", "sentence2": "cause something to pass or lead somewhere ."}
-{"id": "sts13:948", "score": 3.2, "sentence1": "a point , as the op part of a compass arrow", "sentence2": "a v-shaped mark at one end of an arrow pointer ."}
-{"id": "sts13:949", "score": 0.4, "sentence1": "the act of preserving or protecting something", "sentence2": "the act of decreasing or reducing something ."}
-{"id": "sts13:952", "score": 0.0, "sentence1": "the uppermost area of region of something", "sentence2": "the act of decreasing or reducing something ."}
+{"id": "sts13:950", "score": 4.0, "sentence1": "coerce by violence , fill with terror", "sentence2": "coerce by violence or with threats ."}
 {"id": "sts13:955", "score": 3.0, "sentence1": "a reproduction or physical representation of something", "sentence2": "a visual representation of something ."}
-{"id": "sts13:958", "score": 4.2, "sentence1": "advance ; contribute to the progress or growth of .", "sentence2": "contribute to the progress or growth of ."}
+{"id": "sts13:956", "score": 1.6, "sentence1": "a type of subdivision of a larger literary composition", "sentence2": "a specialized division of a large organization ."}
 {"id": "sts13:959", "score": 3.4, "sentence1": "a narrow channel or span of a sea or ocean", "sentence2": "a narrow channel of the sea joining two larger bodies of water ."}
-{"id": "sts13:960", "score": 0.2, "sentence1": "the act of preserving or protecting something", "sentence2": "the act of cracking something ."}
-{"id": "sts13:961", "score": 0.6, "sentence1": "cut into , possibly creating something new .", "sentence2": "the act of cracking something ."}
-{"id": "sts13:963", "score": 0.8, "sentence1": "the act of testing something .", "sentence2": "the act of breaking something ."}
-{"id": "sts13:964", "score": 4.0, "sentence1": "the state of being in contact", "sentence2": "the state of being connected ."}
-{"id": "sts13:965", "score": 0.0, "sentence1": "giving a reference or citation of something", "sentence2": "change the nature , purpose , or function of something ."}
-{"id": "sts13:968", "score": 4.0, "sentence1": "a feeling or state of contentment , relief", "sentence2": "a state of being relaxed and feeling no pain ."}
 {"id": "sts13:970", "score": 2.0, "sentence1": "place into the ground for growing", "sentence2": "place or put on the ground ."}
 {"id": "sts13:971", "score": 0.8, "sentence1": "an approximated amount of something", "sentence2": "a visual representation of something ."}
-{"id": "sts13:973", "score": 0.8, "sentence1": "the act of acknowledging the truth of something", "sentence2": "the act of projecting out from something ."}
-{"id": "sts13:975", "score": 0.6, "sentence1": "the state of being suspected .", "sentence2": "the state of being excluded ."}
+{"id": "sts13:972", "score": 4.4, "sentence1": "stimulate sexually ; get sexual gratification through self-stimulation", "sentence2": "get sexual gratification through self-stimulation ."}
 {"id": "sts13:977", "score": 4.8, "sentence1": "relieve someone from work by taking a turn ; take turns working .", "sentence2": "relieve ( someone ) from work by taking a turn ."}
-{"id": "sts13:979", "score": 1.4, "sentence1": "utter in a certain way", "sentence2": "appear in a certain way ."}
-{"id": "sts13:980", "score": 3.0, "sentence1": "the act of turning , rotating an object", "sentence2": "turning or twisting around ( in place ) ."}
 {"id": "sts13:981", "score": 4.0, "sentence1": "( cause to ) increase in extent or intensity .", "sentence2": "increase in extent or intensity ."}
-{"id": "sts13:984", "score": 1.0, "sentence1": "the act of beginning something new .", "sentence2": "the act of hiring something or someone ."}
-{"id": "sts13:988", "score": 2.25, "sentence1": "the act of surrendering or losing something of value", "sentence2": "the act of decreasing or reducing something ."}
-{"id": "sts13:989", "score": 4.8, "sentence1": "the physical act of following in an effort to overtake or capture .", "sentence2": "the act of pursuing in an effort to overtake or capture ."}
-{"id": "sts13:991", "score": 0.0, "sentence1": "the natural progression or development of something", "sentence2": "the act or means of getting rid of something ."}
-{"id": "sts13:992", "score": 0.0, "sentence1": "the act of lifting something", "sentence2": "the act of describing something ."}
+{"id": "sts13:987", "score": 3.5, "sentence1": "search ( as the bottom of a body of water ) for something", "sentence2": "search ( as the bottom of a body of water ) for something valuable or lost ."}
 {"id": "sts13:993", "score": 0.0, "sentence1": "an explanation or alibi for something", "sentence2": "an opinion formed by judging something ."}
 {"id": "sts13:994", "score": 4.8, "sentence1": "recover , return to former state", "sentence2": "return to a former condition ."}
 {"id": "sts13:995", "score": 3.6, "sentence1": "act without permission or with too much confidence .", "sentence2": "take liberties or act with too much confidence ."}
-{"id": "sts13:996", "score": 0.75, "sentence1": "the act of putting a preparation on something .", "sentence2": "the act of testing something ."}
 {"id": "sts13:997", "score": 0.0, "sentence1": "become the owner or posessor of something", "sentence2": "make a film or photograph of something ."}
-{"id": "sts13:998", "score": 0.4, "sentence1": "the act of moving , turning something", "sentence2": "the act of rejecting something ."}
-{"id": "sts13:999", "score": 0.4, "sentence1": "the act of confining , preventing or blocking something", "sentence2": "the act of testing something ."}
-{"id": "sts13:1000", "score": 0.4, "sentence1": "the act of putting a preparation on something .", "sentence2": "the act of decreasing or reducing something ."}
-{"id": "sts13:1001", "score": 0.4, "sentence1": "the act or means of getting rid of something .", "sentence2": "the physical position of something ."}
-{"id": "sts13:1002", "score": 0.4, "sentence1": "the shape of a wave in a given period of time", "sentence2": "the popular taste at a given time ."}
 {"id": "sts13:1004", "score": 0.0, "sentence1": "cause to have an odor", "sentence2": "cause to become alive again ."}
 {"id": "sts13:1005", "score": 3.6, "sentence1": "fall or cause to fall", "sentence2": "let or cause to fall in drops ."}
-{"id": "sts13:1006", "score": 0.6, "sentence1": "the act of allowing , bestowing something", "sentence2": "the act of testing something ."}
-{"id": "sts13:1009", "score": 0.8, "sentence1": "the act of lifting something", "sentence2": "the act of retaining something ."}
-{"id": "sts13:1010", "score": 0.8, "sentence1": "the act of combining , blending , integrating", "sentence2": "the act of chipping something ."}
-{"id": "sts13:1011", "score": 4.5, "sentence1": "smell by inhaling through the nose", "sentence2": "perceive by inhaling through the nose ."}
-{"id": "sts13:1012", "score": 0.8, "sentence1": "the conclusion of a communication", "sentence2": "the intended meaning of a communication ."}
-{"id": "sts13:1015", "score": 0.2, "sentence1": "the act of choosing or selecting", "sentence2": "the act of losing someone or something ."}
 {"id": "sts13:1017", "score": 3.8, "sentence1": "engrave by means of dots .", "sentence2": "engrave by means of dots and flicks ."}
-{"id": "sts13:1018", "score": 1.2, "sentence1": "the act of shoving something away", "sentence2": "the act of raising something ."}
-{"id": "sts13:1020", "score": 3.8, "sentence1": "make noise like bad engine", "sentence2": "make a noise typical of an engine lacking lubricants ."}
-{"id": "sts13:1023", "score": 3.4, "sentence1": "arrange a programme for an individual , group , or entity .", "sentence2": "arrange a program of or for ."}
-{"id": "sts13:1026", "score": 3.8, "sentence1": "a store or supply of something", "sentence2": "a store or supply of something ( especially of food or clothing or arms ) ."}
 {"id": "sts13:1028", "score": 0.6, "sentence1": "person who manages money in board games", "sentence2": "a person who is in charge ."}
-{"id": "sts13:1030", "score": 0.6, "sentence1": "the act of dividing or disconnecting .", "sentence2": "the act of expelling or projecting or ejecting ."}
-{"id": "sts13:1031", "score": 1.2, "sentence1": "the act of validating the authenticity of something", "sentence2": "the act of concealing the identity of something by modifying its appearance ."}
-{"id": "sts13:1032", "score": 0.4, "sentence1": "the act of putting a preparation on something .", "sentence2": "the act of forcing out someone or something ."}
-{"id": "sts13:1033", "score": 0.0, "sentence1": "the act of preserving or protecting something", "sentence2": "the act of winding or twisting ."}
-{"id": "sts13:1034", "score": 4.4, "sentence1": "oppose or approach , as in hostility or competition", "sentence2": "oppose , as in hostility or a competition ."}
+{"id": "sts13:1036", "score": 4.0, "sentence1": "administer or bestow , as portions", "sentence2": "administer or bestow , as in small portions ."}
 {"id": "sts13:1037", "score": 4.8, "sentence1": "form a spiral or move in a spiral course .", "sentence2": "to wind or move in a spiral course ."}
-{"id": "sts13:1041", "score": 2.6, "sentence1": "the shape of a wave in a given period of time", "sentence2": "the shape of a wave illustrated graphically by plotting the values of the period quantity against time ."}
-{"id": "sts13:1043", "score": 0.2, "sentence1": "the act of controlling by restraining someone or something .", "sentence2": "the act of liberating someone or something ."}
-{"id": "sts13:1044", "score": 2.0, "sentence1": "the act of planning or deliberating", "sentence2": "the action of putting something into operation ."}
+{"id": "sts13:1038", "score": 4.0, "sentence1": "induce into action by using one 's charm ; provoke to do something .", "sentence2": "induce into action by using one 's charm ."}
 {"id": "sts13:1045", "score": 0.0, "sentence1": "be located at or on top of something", "sentence2": "cause ( someone ) to undergo something ."}
-{"id": "sts13:1046", "score": 0.0, "sentence1": "the scent or odor of something", "sentence2": "the act of decreasing or reducing something ."}
-{"id": "sts13:1048", "score": 4.2, "sentence1": "fill , attach , fix with , or as if with gum", "sentence2": "cover , fill , fix or smear with or as if with gum ."}
-{"id": "sts13:1049", "score": 1.2, "sentence1": "the act of talking about the features of something .", "sentence2": "the act of sharing in the activities of a group ."}
-{"id": "sts13:1050", "score": 0.2, "sentence1": "the act of providing help or aid to someone", "sentence2": "the act of applying paint to a surface ."}
-{"id": "sts13:1052", "score": 0.2, "sentence1": "the act of planning or deliberating", "sentence2": "the act of cracking something ."}
-{"id": "sts13:1053", "score": 0.4, "sentence1": "the physical expanse of the universe", "sentence2": "the physical position of something ."}
+{"id": "sts13:1047", "score": 3.4, "sentence1": "( cause to ) make a dry crackling sound , possibly by mixing .", "sentence2": "make a dry crackling sound ."}
 {"id": "sts13:1054", "score": 4.2, "sentence1": "a boundary area or edge of something", "sentence2": "a boundary marking the extremities of something ."}
 {"id": "sts13:1055", "score": 3.4, "sentence1": "reach a destination or goal", "sentence2": "reach a destination ; arrive by movement or progress ."}
-{"id": "sts13:1056", "score": 0.4, "sentence1": "the act of preserving or protecting something", "sentence2": "the act of expelling or projecting or ejecting ."}
 {"id": "sts13:1057", "score": 4.0, "sentence1": "to argue or plead in favor of", "sentence2": "argue or speak in defense of ."}
 {"id": "sts13:1059", "score": 2.8, "sentence1": "take or capture by force or authority", "sentence2": "to put down by force or authority ."}
-{"id": "sts13:1063", "score": 2.8, "sentence1": "( the content of ) a communication .", "sentence2": "the last section of a communication ."}
-{"id": "sts13:1065", "score": 0.0, "sentence1": "the act of pressing together firmly", "sentence2": "the act of disturbing the mind or body ."}
+{"id": "sts13:1062", "score": 4.8, "sentence1": "equip with armed and armored motor vehicles ( as of an army ) .", "sentence2": "equip with armed and armored motor vehicles ."}
 {"id": "sts13:1067", "score": 0.4, "sentence1": "move to a lower position , terminate something", "sentence2": "lower the pitch of ( musical notes ) ."}
-{"id": "sts13:1070", "score": 0.8, "sentence1": "the human act of making something new .", "sentence2": "the speech act of making something evident ."}
-{"id": "sts13:1072", "score": 4.0, "sentence1": "the activity of breaking or splintering something", "sentence2": "the act of breaking something ."}
-{"id": "sts13:1073", "score": 1.6, "sentence1": "the extreme endpoint of something", "sentence2": "get the meaning of something ."}
-{"id": "sts13:1076", "score": 2.2, "sentence1": "the act of moving , turning something", "sentence2": "the act of drawing or hauling something ."}
-{"id": "sts13:1078", "score": 0.4, "sentence1": "the state of being pleased with life .", "sentence2": "the state of being rejected ."}
+{"id": "sts13:1075", "score": 4.6, "sentence1": "any cause or source of great suffering", "sentence2": "any affliction that causes great suffering ."}
+{"id": "sts13:1077", "score": 3.8, "sentence1": "to remain emotionally or intellectually attached without necessary physical contact .", "sentence2": "to remain emotionally or intellectually attached ."}
 {"id": "sts13:1079", "score": 0.2, "sentence1": "the height of the sea 's surface", "sentence2": "the solid part of the earth 's surface ."}
-{"id": "sts13:1080", "score": 1.4, "sentence1": "the act of testing something .", "sentence2": "the act of starting something ."}
-{"id": "sts13:1083", "score": 0.2, "sentence1": "rewrite in a different script .", "sentence2": "extend in a different direction ."}
-{"id": "sts13:1084", "score": 0.6, "sentence1": "the act of reasoning , cogitation", "sentence2": "the act of beginning something new ."}
-{"id": "sts13:1085", "score": 0.4, "sentence1": "the act of giving a speech", "sentence2": "the act of giving a false appearance ."}
+{"id": "sts13:1081", "score": 4.6, "sentence1": "cover with a primer base", "sentence2": "cover with a primer ; apply a primer to ."}
 {"id": "sts13:1086", "score": 0.4, "sentence1": "be located at or on top of something", "sentence2": "observe or plot the moving path of something ."}
-{"id": "sts13:1087", "score": 0.2, "sentence1": "the act of turning , rotating an object", "sentence2": "the act of breaking something ."}
-{"id": "sts13:1088", "score": 0.0, "sentence1": "the scent or odor of something", "sentence2": "have a disagreement over something ."}
-{"id": "sts13:1093", "score": 0.4, "sentence1": "the act of testing something .", "sentence2": "the act of dropping something ."}
-{"id": "sts13:1094", "score": 2.8, "sentence1": "give a performative affectation to ( something ) .", "sentence2": "give a performance ( of something ) ."}
-{"id": "sts13:1096", "score": 3.8, "sentence1": "turn the paddle or oar .", "sentence2": "turn the paddle ; in canoeing ."}
-{"id": "sts13:1097", "score": 0.2, "sentence1": "the activity of examining or assessing something", "sentence2": "the act of drawing or hauling something ."}
-{"id": "sts13:1098", "score": 4.6, "sentence1": "the conclusion of a communication", "sentence2": "the last section of a communication ."}
+{"id": "sts13:1092", "score": 5.0, "sentence1": "move from one location to another", "sentence2": "move from one place to another ."}
+{"id": "sts13:1095", "score": 4.0, "sentence1": "a participant who is a beginner in some activity", "sentence2": "any new participant in some activity ."}
 {"id": "sts13:1100", "score": 4.4, "sentence1": "be a reason , cause , or justification of", "sentence2": "serve as a reason or cause or justification of ."}
-{"id": "sts13:1102", "score": 3.8, "sentence1": "the human act of making something new .", "sentence2": "the act of starting something for the first time ; introducing something new ."}
-{"id": "sts13:1103", "score": 0.4, "sentence1": "an instance of halting some motion", "sentence2": "the act of starting something ."}
+{"id": "sts13:1101", "score": 2.6, "sentence1": "retreat or move from a position , relocate", "sentence2": "remove from a position or office ."}
 {"id": "sts13:1104", "score": 1.0, "sentence1": "( cause to ) gradually become weak", "sentence2": "cause to become widely known ."}
-{"id": "sts13:1107", "score": 0.6, "sentence1": "the uppermost area of region of something", "sentence2": "exclusive control or possession of something ."}
-{"id": "sts13:1111", "score": 1.4, "sentence1": "the act of putting a preparation on something .", "sentence2": "the act of attaching or affixing something ."}
-{"id": "sts13:1112", "score": 0.4, "sentence1": "the act of testing something .", "sentence2": "the act of rejecting something ."}
 {"id": "sts13:1113", "score": 3.2, "sentence1": "have a strong desire to do something", "sentence2": "have a wish or desire to know something ."}
 {"id": "sts13:1114", "score": 1.8, "sentence1": "take in ( mentally or physically )", "sentence2": "take ( gas , light or heat ) into a solution ."}
-{"id": "sts13:1115", "score": 0.2, "sentence1": "the act of intentionally omitting something", "sentence2": "the act of rending or ripping or splitting something ."}
-{"id": "sts13:1117", "score": 4.0, "sentence1": "an upward slope or incline", "sentence2": "an upward slope or grade ( as in a road ) ."}
+{"id": "sts13:1116", "score": 2.4, "sentence1": "pronounce with a nasal twang", "sentence2": "pronounce with an initial sibilant ."}
+{"id": "sts13:1118", "score": 1.0, "sentence1": "an allotment or percentage of something", "sentence2": "a relatively long narrow piece of something ."}
+{"id": "sts13:1119", "score": 3.6, "sentence1": "shrivel , wither , or mature imperfectly , as of a flower .", "sentence2": "shrivel or wither or mature imperfectly ."}
 {"id": "sts13:1120", "score": 4.4, "sentence1": "identify , establish location or identity", "sentence2": "recognize as being ; establish the identity of someone or something ."}
-{"id": "sts13:1121", "score": 0.6, "sentence1": "the act of shoving something away", "sentence2": "the act of starting something ."}
 {"id": "sts13:1122", "score": 0.0, "sentence1": "an explanation or alibi for something", "sentence2": "an obligation to pay or do something ."}
 {"id": "sts13:1123", "score": 4.2, "sentence1": "incline from a vertical position", "sentence2": "to incline or bend from a vertical position ."}
 {"id": "sts13:1124", "score": 4.4, "sentence1": "preserve in a tin or jar .", "sentence2": "preserve in a can or tin ."}
-{"id": "sts13:1126", "score": 0.8, "sentence1": "the act of testing something .", "sentence2": "the act of raising something ."}
-{"id": "sts13:1127", "score": 4.4, "sentence1": "give a deceptive explanation for ; cover up", "sentence2": "give a deceptive explanation or excuse for ."}
-{"id": "sts13:1129", "score": 0.2, "sentence1": "the act of dividing or disconnecting .", "sentence2": "the act of drawing or hauling something ."}
-{"id": "sts13:1130", "score": 0.4, "sentence1": "the act of planning or deliberating", "sentence2": "the act of becoming more distant ."}
-{"id": "sts13:1131", "score": 0.0, "sentence1": "the act of testing something .", "sentence2": "the act of retaining something ."}
-{"id": "sts13:1133", "score": 0.0, "sentence1": "the activity of examining or assessing something", "sentence2": "the activity of protecting someone or something ."}
-{"id": "sts13:1134", "score": 0.4, "sentence1": "the act of turning , rotating an object", "sentence2": "the act of troubling or annoying someone ."}
-{"id": "sts13:1137", "score": 2.6, "sentence1": "gradual decrease in the strength of a signal", "sentence2": "a gradual decline ( in size or strength or power or number ) ."}
-{"id": "sts13:1139", "score": 0.0, "sentence1": "the act of lifting something", "sentence2": "the act of chipping something ."}
-{"id": "sts13:1141", "score": 4.2, "sentence1": "declare invalid ; take away the legal force of or render ineffective .", "sentence2": "take away the legal force of or render ineffective ."}
+{"id": "sts13:1132", "score": 4.8, "sentence1": "12th month of the calendar year", "sentence2": "the last ( 12th ) month of the year ."}
+{"id": "sts13:1135", "score": 3.8, "sentence1": "a company that provides public service commodities", "sentence2": "a company that performs a public service ; subject to government regulation ."}
 {"id": "sts13:1143", "score": 4.0, "sentence1": "hit or return before it touches the ground", "sentence2": "hit before it touches the ground ."}
-{"id": "sts13:1144", "score": 0.0, "sentence1": "the act or means of getting rid of something .", "sentence2": "the state of being unsure of something ."}
-{"id": "sts13:1145", "score": 0.0, "sentence1": "the act of accusing someone or something for being at fault", "sentence2": "the action of putting something into operation ."}
 {"id": "sts13:1146", "score": 3.8, "sentence1": "fix or set a physical object securely or depeply", "sentence2": "fix or set securely or deeply ."}
 {"id": "sts13:1147", "score": 3.8, "sentence1": "a storyline ; the plan , scheme , or main story of a literary or dramatic work , true or fictional .", "sentence2": "the story that is told in a novel or play or movie etc .."}
-{"id": "sts13:1148", "score": 4.2, "sentence1": "the activity of breaking or splintering something", "sentence2": "the act of rending or ripping or splitting something ."}
-{"id": "sts13:1150", "score": 4.0, "sentence1": "twist a body part suddenly so as to sprain", "sentence2": "twist suddenly so as to sprain ."}
-{"id": "sts13:1152", "score": 0.2, "sentence1": "be a factor or play a role in something", "sentence2": "the act of stopping something ."}
-{"id": "sts13:1153", "score": 4.8, "sentence1": "the trading price between sellers and buyers in a an open marketplace", "sentence2": "the price at which buyers and sellers trade the item in an open marketplace ."}
-{"id": "sts13:1154", "score": 1.0, "sentence1": "request or demand something from someone", "sentence2": "the act of damaging something or someone ."}
-{"id": "sts13:1155", "score": 0.8, "sentence1": "the act of confining , preventing or blocking something", "sentence2": "the act of forming or establishing something ."}
-{"id": "sts13:1156", "score": 3.2, "sentence1": "ride on someone 's shoulders or back ; support on the back or shoulders .", "sentence2": "support on the back and shoulders ."}
-{"id": "sts13:1158", "score": 0.4, "sentence1": "the quality of acting with vigor and vitality", "sentence2": "the quality of not being useful or convenient ."}
+{"id": "sts13:1151", "score": 4.2, "sentence1": "resist immunologically foreign tissue or organ", "sentence2": "resist immunologically the introduction of some foreign tissue or organ ."}
+{"id": "sts13:1160", "score": 3.6, "sentence1": "attachment , restraint or shackle between physical entities", "sentence2": "a restraint that confines or restricts freedom ( especially something used to tie down or restrain a prisoner ) ."}
+{"id": "sts13:1161", "score": 4.4, "sentence1": "the reduction of the extent of something , e.g , its size , importance or quantity", "sentence2": "change toward something smaller or lower ."}
 {"id": "sts13:1162", "score": 0.2, "sentence1": "a visual characterization of something", "sentence2": "a chance to do something ."}
 {"id": "sts13:1163", "score": 3.0, "sentence1": "put in a particular place or abstract location", "sentence2": "cause to be in an appropriate place , state , or relation ."}
-{"id": "sts13:1164", "score": 0.4, "sentence1": "the action of extending outwards", "sentence2": "the trait of wasting resources ."}
-{"id": "sts13:1167", "score": 0.0, "sentence1": "the activity of examining or assessing something", "sentence2": "the act of decreasing or reducing something ."}
-{"id": "sts13:1168", "score": 1.4, "sentence1": "the act of preserving or protecting something", "sentence2": "the act of forming or establishing something ."}
-{"id": "sts13:1169", "score": 3.6, "sentence1": "turn on an axis ; spin", "sentence2": "cause to turn on an axis or center ."}
-{"id": "sts13:1171", "score": 1.0, "sentence1": "the processing or operation of something", "sentence2": "the physical position of something ."}
-{"id": "sts13:1173", "score": 0.6, "sentence1": "the act of explaining or defending something", "sentence2": "the act of designating or identifying something ."}
-{"id": "sts13:1174", "score": 0.0, "sentence1": "come upon , attack or catch someone or something unaware", "sentence2": "the act of liberating someone or something ."}
-{"id": "sts13:1175", "score": 0.6, "sentence1": "the act of turning , rotating an object", "sentence2": "the act of dropping something ."}
-{"id": "sts13:1177", "score": 1.6, "sentence1": "the primary component of a communication", "sentence2": "the last section of a communication ."}
-{"id": "sts13:1179", "score": 4.2, "sentence1": "the concluding section of a communication", "sentence2": "the last section of a communication ."}
+{"id": "sts13:1178", "score": 4.2, "sentence1": "the process of becoming less or smaller", "sentence2": "process or result of becoming less or smaller ."}
 {"id": "sts13:1180", "score": 4.2, "sentence1": "reduce to small pieces by pounding or grinding .", "sentence2": "reduce to small pieces or particles by pounding or abrading ."}
-{"id": "sts13:1181", "score": 0.0, "sentence1": "the act or capability of seeing", "sentence2": "the range of interest or activity that can be anticipated ."}
-{"id": "sts13:1182", "score": 0.8, "sentence1": "the act of accusing someone or something for being at fault", "sentence2": "the act of damaging something or someone ."}
-{"id": "sts13:1184", "score": 0.8, "sentence1": "the state of being suspected .", "sentence2": "the state of being rejected ."}
+{"id": "sts13:1183", "score": 3.2, "sentence1": "give a specific interpretation to", "sentence2": "twist and turn so as to give an intended interpretation ."}
 {"id": "sts13:1185", "score": 4.2, "sentence1": "the process of cultivating the land , possibly as a way of life .", "sentence2": "agriculture considered as an occupation or way of life ."}
-{"id": "sts13:1187", "score": 0.0, "sentence1": "the act of accusing someone or something for being at fault", "sentence2": "the act of liberating someone or something ."}
-{"id": "sts13:1189", "score": 3.6, "sentence1": "the temperature at which a liquid boils , bubbles", "sentence2": "the temperature at which a liquid boils at sea level ."}
-{"id": "sts13:1190", "score": 0.6, "sentence1": "the human act of making something new .", "sentence2": "the act of cracking something ."}
-{"id": "sts13:1192", "score": 0.2, "sentence1": "the act of lifting something", "sentence2": "the act of stopping something ."}
-{"id": "sts13:1193", "score": 3.8, "sentence1": "rein in a horse to lose a race", "sentence2": "rein in to keep from winning a race ."}
 {"id": "sts13:1194", "score": 1.4, "sentence1": "( cause to ) come to rest on a surface", "sentence2": "cause to come out in a squirt ."}
-{"id": "sts13:1197", "score": 4.4, "sentence1": "contain or have a specific wording or information", "sentence2": "have or contain a certain wording or form ."}
-{"id": "sts13:1201", "score": 0.0, "sentence1": "the uppermost area of region of something", "sentence2": "the act of dropping something ."}
-{"id": "sts13:1202", "score": 0.2, "sentence1": "the apparent condition or state of something", "sentence2": "the act of losing someone or something ."}
-{"id": "sts13:1204", "score": 3.2, "sentence1": "a general trait or characteristic of something", "sentence2": "give certain properties to something ."}
-{"id": "sts13:1205", "score": 2.8, "sentence1": "position in football played by a team member", "sentence2": "( american football ) a position on the line of scrimmage ."}
-{"id": "sts13:1207", "score": 4.0, "sentence1": "cause a sharp or stinging pain to", "sentence2": "cause a sharp or stinging pain or discomfort ."}
-{"id": "sts13:1208", "score": 0.8, "sentence1": "the act of choosing or selecting", "sentence2": "the act of dropping something ."}
-{"id": "sts13:1209", "score": 4.2, "sentence1": "incite action , cause an event", "sentence2": "serve as the inciting cause of ."}
-{"id": "sts13:1214", "score": 3.2, "sentence1": "cause romantic action ; lure away from proper conduct", "sentence2": "lure or entice away from duty , principles , or proper conduct ."}
-{"id": "sts13:1215", "score": 5.0, "sentence1": "make up something fictional or untrue", "sentence2": "make up something artificial or untrue ."}
-{"id": "sts13:1217", "score": 1.2, "sentence1": "the act of lifting something", "sentence2": "the act of ending something ."}
-{"id": "sts13:1221", "score": 0.4, "sentence1": "the act of lifting something", "sentence2": "the act of cracking something ."}
-{"id": "sts13:1223", "score": 1.2, "sentence1": "the state of being in contact", "sentence2": "the state of being active ."}
-{"id": "sts13:1224", "score": 0.4, "sentence1": "the act of testing something .", "sentence2": "the act of decreasing or reducing something ."}
-{"id": "sts13:1225", "score": 0.2, "sentence1": "the act of explaining or defending something", "sentence2": "the act of expelling or projecting or ejecting ."}
-{"id": "sts13:1226", "score": 4.6, "sentence1": "understand the meaning of something .", "sentence2": "get the meaning of something ."}
-{"id": "sts13:1227", "score": 4.6, "sentence1": "take a risk or guess in hope of a favorable outcome", "sentence2": "take a risk in the hope of a favorable outcome ."}
-{"id": "sts13:1228", "score": 0.2, "sentence1": "the act of annoying someone or something", "sentence2": "the act of applying force to propel something ."}
-{"id": "sts13:1230", "score": 2.4, "sentence1": "the activity of examining or assessing something", "sentence2": "the act of designating or identifying something ."}
-{"id": "sts13:1233", "score": 2.6, "sentence1": "to combat or oppose someone or something", "sentence2": "the act of forcing out someone or something ."}
-{"id": "sts13:1234", "score": 2.2, "sentence1": "( cause to ) form a cluster in either abstract or physical space .", "sentence2": "cause to have , in the abstract sense or physical sense ."}
-{"id": "sts13:1238", "score": 4.2, "sentence1": "the act of cutting off length , snipping off", "sentence2": "the act of clipping or snipping ."}
-{"id": "sts13:1240", "score": 0.75, "sentence1": "the act of annoying someone or something", "sentence2": "the act of raising something ."}
-{"id": "sts13:1241", "score": 0.4, "sentence1": "the extreme endpoint of something", "sentence2": "the act or means of getting rid of something ."}
+{"id": "sts13:1198", "score": 4.8, "sentence1": "a channel of social communication", "sentence2": "a channel for communication between groups ."}
+{"id": "sts13:1199", "score": 4.2, "sentence1": "cause to be or last longer , extend in duration or space .", "sentence2": "lengthen or extend in duration or space ."}
+{"id": "sts13:1203", "score": 4.66666666666667, "sentence1": "burn slightly to affect color", "sentence2": "burn slightly and superficially so as to affect color ."}
+{"id": "sts13:1206", "score": 2.0, "sentence1": "the act of arranging elements together .", "sentence2": "the act of fastening things together ."}
+{"id": "sts13:1218", "score": 0.2, "sentence1": "a happening or incident of human significance", "sentence2": "a special set of circumstances ."}
+{"id": "sts13:1220", "score": 4.8, "sentence1": "basic monetary unit of kyrgyzstan", "sentence2": "the basic unit of money in kyrgyzstan ."}
+{"id": "sts13:1231", "score": 0.4, "sentence1": "( cause to ) be anxious or preoccupied", "sentence2": "cause to be balanced or suspended ."}
+{"id": "sts13:1242", "score": 2.6, "sentence1": "be or have a quality of being", "sentence2": "the quality of being significant ."}
 {"id": "sts13:1243", "score": 4.4, "sentence1": "improve by pruning or polishing", "sentence2": "improve or perfect by pruning or polishing ."}
-{"id": "sts13:1244", "score": 0.0, "sentence1": "the act of preserving or protecting something", "sentence2": "the act of applying force to propel something ."}
-{"id": "sts13:1245", "score": 4.4, "sentence1": "register formally as a participant", "sentence2": "register formally as a participant or member ."}
-{"id": "sts13:1246", "score": 4.0, "sentence1": "a lever that activates a firing mechanism , especially with a firearm", "sentence2": "lever that activates the firing mechanism of a gun ."}
-{"id": "sts13:1247", "score": 0.8, "sentence1": "the act of beginning something new .", "sentence2": "the act of ending something ."}
-{"id": "sts13:1248", "score": 0.2, "sentence1": "the act of annoying someone or something", "sentence2": "the act of liberating someone or something ."}
-{"id": "sts13:1249", "score": 0.6, "sentence1": "cut into , possibly creating something new .", "sentence2": "a reason for wanting something done ."}
-{"id": "sts13:1250", "score": 3.6, "sentence1": "a casual game of throwing a ball back and forth", "sentence2": "a cooperative game in which a ball is passed back and forth ."}
-{"id": "sts13:1254", "score": 0.6, "sentence1": "the act of testing something .", "sentence2": "a way or means to achieve something ."}
-{"id": "sts13:1255", "score": 0.8, "sentence1": "the act of validating the authenticity of something", "sentence2": "the act of liberating someone or something ."}
-{"id": "sts13:1258", "score": 4.4, "sentence1": "an established or recognized right , formal or informal .", "sentence2": "an established or recognized right ."}
-{"id": "sts13:1259", "score": 0.2, "sentence1": "the act of intentionally omitting something", "sentence2": "the act of forming or establishing something ."}
-{"id": "sts13:1261", "score": 3.0, "sentence1": "a method for solving a problem", "sentence2": "the successful action of solving a problem ."}
+{"id": "sts13:1260", "score": 4.6, "sentence1": "the occupants who dwell on a level of a building", "sentence2": "the occupants of a floor ."}
 {"id": "sts13:1264", "score": 4.0, "sentence1": "an address used for postal communication", "sentence2": "the address where a person or organization can be communicated with ."}
 {"id": "sts13:1265", "score": 4.0, "sentence1": "spur on , urge , or deride by cheers and shouts .", "sentence2": "spur on or encourage especially by cheers and shouts ."}
-{"id": "sts13:1267", "score": 0.2, "sentence1": "the act of shoving something away", "sentence2": "the act of hiring something or someone ."}
-{"id": "sts13:1268", "score": 1.8, "sentence1": "the apparent condition or state of something", "sentence2": "the event consisting of the start of something ."}
-{"id": "sts13:1271", "score": 1.6, "sentence1": "the act of lifting something", "sentence2": "the act of constructing something ."}
-{"id": "sts13:1275", "score": 1.0, "sentence1": "( the act of making ) a measurement of something .", "sentence2": "the act of making up your mind about something ."}
-{"id": "sts13:1277", "score": 0.4, "sentence1": "( the act of making ) a measurement of something .", "sentence2": "the act of removing or getting rid of something ."}
-{"id": "sts13:1279", "score": 4.4, "sentence1": "club or association of people with a shared interest", "sentence2": "a formal association of people with similar interests ."}
-{"id": "sts13:1281", "score": 0.0, "sentence1": "the degree or amount of something", "sentence2": "the act of dropping something ."}
+{"id": "sts13:1269", "score": 4.0, "sentence1": "engrave , shape or cut by chipping away at the surface", "sentence2": "engrave or cut by chipping away at a surface ."}
+{"id": "sts13:1274", "score": 4.0, "sentence1": "( cause to ) change from a solid to a liquid .", "sentence2": "become liquid or fluid when heated ."}
+{"id": "sts13:1278", "score": 4.2, "sentence1": "react , or respond to a call , command , or stimulus", "sentence2": "react to a stimulus or command ."}
+{"id": "sts13:1283", "score": 3.4, "sentence1": "medium of exchange minted by a government", "sentence2": "the official currency issued by a government or national bank ."}
 {"id": "sts13:1285", "score": 4.0, "sentence1": "make a written note of something", "sentence2": "make a written note of ."}
-{"id": "sts13:1286", "score": 0.2, "sentence1": "the act of explaining or defending something", "sentence2": "the allotment of some amount by dividing something ."}
-{"id": "sts13:1288", "score": 0.0, "sentence1": "the act of testing something .", "sentence2": "the act of rending or ripping or splitting something ."}
-{"id": "sts13:1289", "score": 0.0, "sentence1": "the act of turning , rotating an object", "sentence2": "the act of terminating a life ."}
-{"id": "sts13:1291", "score": 0.2, "sentence1": "the act of clipping , cutting", "sentence2": "the act of describing something ."}
-{"id": "sts13:1292", "score": 4.2, "sentence1": "physically raise from a lower position .", "sentence2": "raise from a lower to a higher position ."}
-{"id": "sts13:1293", "score": 0.2, "sentence1": "the act of turning , rotating an object", "sentence2": "the act of retaining something ."}
-{"id": "sts13:1294", "score": 4.6, "sentence1": "an increase in size as measured per unit of time", "sentence2": "the rate of increase in size per unit time ."}
-{"id": "sts13:1296", "score": 0.6, "sentence1": "the act of advocating or promoting something", "sentence2": "the act of constructing something ."}
-{"id": "sts13:1298", "score": 0.4, "sentence1": "smother , surpress or lessen something", "sentence2": "the act of testing something ."}
-{"id": "sts13:1300", "score": 0.6, "sentence1": "the human act of making something new .", "sentence2": "the act of making or enacting laws ."}
-{"id": "sts13:1301", "score": 4.4, "sentence1": "the intended meaning of an instance of communication .", "sentence2": "the intended meaning of a communication ."}
-{"id": "sts13:1303", "score": 1.2, "sentence1": "utter in a certain way", "sentence2": "react to in a certain way ."}
-{"id": "sts13:1304", "score": 1.6, "sentence1": "have or be covered with bristles", "sentence2": "the state of being covered with unclean things ."}
-{"id": "sts13:1305", "score": 1.8, "sentence1": "the act of planning or deliberating", "sentence2": "the act of choosing or selecting ."}
+{"id": "sts13:1290", "score": 3.6, "sentence1": "the act of moving in a hurried manner .", "sentence2": "the act of moving hurriedly and in a careless manner ."}
+{"id": "sts13:1297", "score": 3.8, "sentence1": "supply with water for crops , as with channels , ditches , or streams .", "sentence2": "supply with water , as with channels or ditches or streams ."}
+{"id": "sts13:1302", "score": 4.4, "sentence1": "be given to , come into the possession of", "sentence2": "come into the possession of ."}
 {"id": "sts13:1306", "score": 0.0, "sentence1": "be located at or on top of something", "sentence2": "make a film or photograph of something ."}
-{"id": "sts13:1307", "score": 0.4, "sentence1": "be in or establish communication with", "sentence2": "move or establish in a new location ."}
 {"id": "sts13:1309", "score": 0.0, "sentence1": "be located at or on top of something", "sentence2": "an obligation to pay or do something ."}
-{"id": "sts13:1314", "score": 0.6, "sentence1": "the act of devoting time and energy to something", "sentence2": "the act of liberating someone or something ."}
+{"id": "sts13:1311", "score": 0.0, "sentence1": "whip with or as if with a whisk", "sentence2": "urge with or as if with a goad ."}
 {"id": "sts13:1315", "score": 3.6, "sentence1": "verify something by comparing to a standard", "sentence2": "check or regulate ( a scientific experiment ) by conducting a parallel experiment or comparing with another standard ."}
+{"id": "sts13:1316", "score": 4.6, "sentence1": "part , cease , or break association with ( something ) .", "sentence2": "part ; cease or break association with ."}
 {"id": "sts13:1317", "score": 4.0, "sentence1": "put heels on a shoe", "sentence2": "put a new heel on ."}
-{"id": "sts13:1318", "score": 0.8, "sentence1": "the act of preserving or protecting something", "sentence2": "the act of raising something ."}
-{"id": "sts13:1323", "score": 3.0, "sentence1": "a recurrent artistic theme or pattern", "sentence2": "a theme that is repeated or elaborated in a piece of music ."}
-{"id": "sts13:1324", "score": 0.8, "sentence1": "the act of choosing or selecting", "sentence2": "the act of looking or seeing or observing ."}
 {"id": "sts13:1325", "score": 4.8, "sentence1": "have a strong desire to do something", "sentence2": "have a strong desire or urge to do something ."}
-{"id": "sts13:1326", "score": 0.2, "sentence1": "the activity of looking thoroughly in order to find something or someone .", "sentence2": "the act of removing or getting rid of something ."}
 {"id": "sts13:1327", "score": 3.6, "sentence1": "person who is a social companion", "sentence2": "a friend who is frequently in the company of another ."}
-{"id": "sts13:1328", "score": 4.6, "sentence1": "hold or place in equilibrium", "sentence2": "hold or carry in equilibrium ."}
-{"id": "sts13:1329", "score": 0.4, "sentence1": "the act of accusing someone or something for being at fault", "sentence2": "the management of someone or something ."}
-{"id": "sts13:1331", "score": 0.6, "sentence1": "the act of allowing , bestowing something", "sentence2": "the act of forming or establishing something ."}
-{"id": "sts13:1332", "score": 5.0, "sentence1": "the termination , ending of a meeting", "sentence2": "the termination of a meeting ."}
-{"id": "sts13:1333", "score": 4.0, "sentence1": "scratch or scrape with claws or nails", "sentence2": "attack as if with claws ."}
 {"id": "sts13:1334", "score": 3.8, "sentence1": "a social occasion , often official or formal", "sentence2": "a formal or official social gathering or ceremony ."}
-{"id": "sts13:1337", "score": 0.0, "sentence1": "the state of being absent .", "sentence2": "the act of climbing something ."}
+{"id": "sts13:1336", "score": 4.0, "sentence1": "move in such a way as to avoid", "sentence2": "make a sudden movement in a new direction so as to avoid ."}
 {"id": "sts13:1339", "score": 0.0, "sentence1": "( cause to ) become a powder or as dust .", "sentence2": "cause to become widely known ."}
-{"id": "sts13:1341", "score": 0.2, "sentence1": "the act of people having sex", "sentence2": "the act of climbing something ."}
-{"id": "sts13:1342", "score": 0.2, "sentence1": "to lecture formally to an audience", "sentence2": "accuse formally of a crime ."}
 {"id": "sts13:1343", "score": 2.8, "sentence1": "the act of creating an artistic work", "sentence2": "the act of creating written works ."}
-{"id": "sts13:1344", "score": 0.6, "sentence1": "the state of being in contact", "sentence2": "the state of being excluded ."}
-{"id": "sts13:1347", "score": 4.0, "sentence1": "the act of providing incentive to someone", "sentence2": "the act of motivating ; providing incentive ."}
-{"id": "sts13:1348", "score": 2.2, "sentence1": "the activity of examining or assessing something", "sentence2": "the act of examining resemblances ."}
-{"id": "sts13:1349", "score": 3.8, "sentence1": "make marks in the surface of .", "sentence2": "make small marks into the surface of ."}
-{"id": "sts13:1351", "score": 0.4, "sentence1": "the act of choosing or selecting", "sentence2": "the act of clipping or snipping ."}
-{"id": "sts13:1353", "score": 5.0, "sentence1": "return to in thought or speech", "sentence2": "return in thought or speech to something ."}
-{"id": "sts13:1354", "score": 0.0, "sentence1": "the act of testing something .", "sentence2": "the act of climbing something ."}
-{"id": "sts13:1355", "score": 4.4, "sentence1": "manner of handling , managing someone or something", "sentence2": "the management of someone or something ."}
-{"id": "sts13:1356", "score": 1.0, "sentence1": "the act of selecting or picking something", "sentence2": "the act of decreasing or reducing something ."}
-{"id": "sts13:1358", "score": 3.8, "sentence1": "move the body backwards and down into a comfortable resting position", "sentence2": "move or arrange oneself in a comfortable and cozy position ."}
-{"id": "sts13:1359", "score": 2.8, "sentence1": "shine intensely ; emit a steady , even light from a source .", "sentence2": "emit a steady even light without flames ."}
-{"id": "sts13:1360", "score": 0.2, "sentence1": "the act of purchasing back something previously sold .", "sentence2": "the act of starting something ."}
-{"id": "sts13:1363", "score": 0.2, "sentence1": "the act of putting a preparation on something .", "sentence2": "the state of taking in or encircling ."}
-{"id": "sts13:1364", "score": 3.8, "sentence1": "a person who plants or detonates explosives", "sentence2": "a person who plants bombs ."}
+{"id": "sts13:1345", "score": 3.8, "sentence1": "collect discarded , refused or damaged material", "sentence2": "collect discarded or refused material ."}
+{"id": "sts13:1357", "score": 4.2, "sentence1": "lay off--put an end to a state or activity", "sentence2": "put an end to a state or an activity ."}
+{"id": "sts13:1362", "score": 3.8, "sentence1": "a type of military aircraft", "sentence2": "a unit of military aircraft ."}
 {"id": "sts13:1366", "score": 3.8, "sentence1": "strike with horror , surprise , disgust", "sentence2": "strike with horror or terror ."}
-{"id": "sts13:1368", "score": 3.4, "sentence1": "a state of confusion or disorder .", "sentence2": "throw into great confusion or disorder ."}
 {"id": "sts13:1369", "score": 4.0, "sentence1": "a public enclosure for animals , as dogs", "sentence2": "a public enclosure for stray or unlicensed dogs ."}
-{"id": "sts13:1371", "score": 1.8, "sentence1": "the natural progression or development of something", "sentence2": "the natural process of laying down a deposit of something ."}
-{"id": "sts13:1372", "score": 0.8, "sentence1": "the act of pulling an object", "sentence2": "the act of choosing or selecting ."}
-{"id": "sts13:1373", "score": 4.4, "sentence1": "a perceptual distinction based on color or shading .", "sentence2": "the perceptual effect of the juxtaposition of very different colors ."}
-{"id": "sts13:1374", "score": 1.2, "sentence1": "the act of purchasing back something previously sold .", "sentence2": "the act of retaining something ."}
-{"id": "sts13:1378", "score": 0.6, "sentence1": "identify or pick out someone or something", "sentence2": "the act of losing someone or something ."}
-{"id": "sts13:1379", "score": 0.2, "sentence1": "a state of being encircled", "sentence2": "the state of being depleted ."}
+{"id": "sts13:1375", "score": 1.2, "sentence1": "cook in cream or using cream .", "sentence2": "add cream to one 's coffee , for example ."}
 {"id": "sts13:1381", "score": 1.4, "sentence1": "a major branch of a tree", "sentence2": "a small thin branch of a tree ."}
-{"id": "sts13:1382", "score": 0.8, "sentence1": "the act of lifting something", "sentence2": "the act of starting something ."}
 {"id": "sts13:1383", "score": 4.8, "sentence1": "( cause to ) become a fluid , as when heated .", "sentence2": "make ( a solid substance ) liquid , as by heating ."}
-{"id": "sts13:1385", "score": 1.0, "sentence1": "identify or pick out someone or something", "sentence2": "the act of forcing out someone or something ."}
+{"id": "sts13:1384", "score": 4.4, "sentence1": "form schemes in an underhand manner", "sentence2": "form intrigues ( for ) in an underhand manner ."}
 {"id": "sts13:1386", "score": 3.0, "sentence1": "the act of applying torture to the foot and leg", "sentence2": "a form of foot torture in which the feet are encased in iron and slowly crushed ."}
-{"id": "sts13:1387", "score": 4.0, "sentence1": "move as if unable to control one 's manner or direction of movement .", "sentence2": "walk as if unable to control one 's movements ."}
-{"id": "sts13:1388", "score": 3.8, "sentence1": "arrangement for managing assets on behalf of a beneficiary", "sentence2": "something ( as property ) held by one party ( the trustee ) for the benefit of another ( the beneficiary ) ."}
-{"id": "sts13:1390", "score": 0.6, "sentence1": "the act of lifting something", "sentence2": "the act of winding or twisting ."}
 {"id": "sts13:1392", "score": 1.8, "sentence1": "an indication of something , evidence", "sentence2": "an indication of some hidden activity ."}
-{"id": "sts13:1393", "score": 0.6, "sentence1": "the state of being absent .", "sentence2": "the state of being suspected ."}
-{"id": "sts13:1395", "score": 0.0, "sentence1": "the selection of a lottery winner", "sentence2": "the last section of a communication ."}
-{"id": "sts13:1396", "score": 2.0, "sentence1": "being in a protected state or condition", "sentence2": "be in some specified state or condition ."}
-{"id": "sts13:1397", "score": 4.2, "sentence1": "the act of escaping , fleeing", "sentence2": "the act of escaping physically ."}
-{"id": "sts13:1399", "score": 0.6, "sentence1": "create a coating for something .", "sentence2": "give a performance ( of something ) ."}
-{"id": "sts13:1400", "score": 0.0, "sentence1": "create a coating for something .", "sentence2": "the act of projecting out from something ."}
-{"id": "sts13:1401", "score": 4.8, "sentence1": "restrict or limit the range of", "sentence2": "limit the range or extent of ."}
-{"id": "sts13:1402", "score": 0.2, "sentence1": "the act of annoying someone or something", "sentence2": "the act of dropping something ."}
-{"id": "sts13:1403", "score": 0.0, "sentence1": "the act of acknowledging the truth of something", "sentence2": "the act of perceiving the odor of something ."}
-{"id": "sts13:1404", "score": 1.8, "sentence1": "the act of providing incentive to someone", "sentence2": "the act of hiring something or someone ."}
+{"id": "sts13:1394", "score": 4.0, "sentence1": "( cause to ) break up or cease to function", "sentence2": "stop functioning or cohering as a unit ."}
+{"id": "sts13:1398", "score": 4.0, "sentence1": "build , make by combining materials or parts", "sentence2": "make by combining materials and parts ."}
+{"id": "sts13:1405", "score": 3.2, "sentence1": "an argument that gives grounds or justification for a position", "sentence2": "the justification for some act or belief ."}
+{"id": "sts13:1406", "score": 5.0, "sentence1": "presentation of a musical theme", "sentence2": "( music ) the presentation of a musical theme ."}
 {"id": "sts13:1407", "score": 2.8, "sentence1": "cause or permit to fall to the ground", "sentence2": "let or cause to fall in drops ."}
-{"id": "sts13:1408", "score": 4.4, "sentence1": "move or sway in a sinuous fashion", "sentence2": "to move or cause to move in a sinuous , spiral , or circular course ."}
-{"id": "sts13:1409", "score": 2.6, "sentence1": "sell or transport an item or idea abroad", "sentence2": "cause to spread in another part of the world ."}
 {"id": "sts13:1411", "score": 2.6, "sentence1": "a group of people appointed to a committee", "sentence2": "a committee appointed to judge a competition ."}
-{"id": "sts13:1415", "score": 0.0, "sentence1": "the act of lifting something", "sentence2": "the act of damaging something or someone ."}
-{"id": "sts13:1418", "score": 3.8, "sentence1": "the graduated arc of an instrument used to measure angles", "sentence2": "the graduated arc that is attached to an instrument for measuring angles ."}
-{"id": "sts13:1419", "score": 0.8, "sentence1": "the act of lifting something", "sentence2": "the act of testing something ."}
-{"id": "sts13:1420", "score": 0.4, "sentence1": "the act of escaping , fleeing", "sentence2": "the act of retaining something ."}
-{"id": "sts13:1422", "score": 0.4, "sentence1": "the act of putting a preparation on something .", "sentence2": "give certain properties to something ."}
-{"id": "sts13:1423", "score": 0.2, "sentence1": "the act of explaining or defending something", "sentence2": "the activity of supplying or providing something ."}
-{"id": "sts13:1424", "score": 4.4, "sentence1": "the act of lifting something", "sentence2": "the act of raising something ."}
-{"id": "sts13:1425", "score": 1.6, "sentence1": "confine in or as if in a prison", "sentence2": "enclose in or as if in a frame ."}
-{"id": "sts13:1427", "score": 4.2, "sentence1": "the act of sorting things into categories", "sentence2": "the act of distributing things into classes or categories of the same type ."}
-{"id": "sts13:1429", "score": 1.4, "sentence1": "the act of choosing or selecting", "sentence2": "the act of testing something ."}
-{"id": "sts13:1430", "score": 4.6, "sentence1": "open to members of all races and ethnic groups", "sentence2": "open ( a place ) to members of all races and ethnic groups ."}
+{"id": "sts13:1413", "score": 3.4, "sentence1": "situate , position , come to rest", "sentence2": "settle into a position , usually on a surface or ground ."}
+{"id": "sts13:1416", "score": 4.4, "sentence1": "place limits on ; form the boundary of or be contiguous to .", "sentence2": "form the boundary of ; be contiguous to ."}
+{"id": "sts13:1431", "score": 4.2, "sentence1": "go after with the intent to follow or catch .", "sentence2": "go after with the intent to catch ."}
 {"id": "sts13:1433", "score": 2.8, "sentence1": "an approximated amount of something", "sentence2": "an appraisal of the value of something ."}
-{"id": "sts13:1436", "score": 0.6, "sentence1": "the act of shoving something away", "sentence2": "the act of testing something ."}
-{"id": "sts13:1437", "score": 3.6, "sentence1": "take possession of by legal authority ( for security ) .", "sentence2": "take temporary possession of as a security , by legal authority ."}
-{"id": "sts13:1439", "score": 2.4, "sentence1": "cause to turn from one course or use to another", "sentence2": "send from one person or place to another ."}
-{"id": "sts13:1441", "score": 0.2, "sentence1": "the act of annoying someone or something", "sentence2": "the act of projecting out from something ."}
-{"id": "sts13:1442", "score": 1.0, "sentence1": "the act of talking about the features of something .", "sentence2": "the act of projecting out from something ."}
-{"id": "sts13:1443", "score": 3.6, "sentence1": "turn from an upright / normal position", "sentence2": "cause to overturn from an upright or normal position ."}
-{"id": "sts13:1444", "score": 0.2, "sentence1": "the act of lifting something", "sentence2": "the act of dropping something ."}
-{"id": "sts13:1445", "score": 1.0, "sentence1": "the identification or the realization of something", "sentence2": "the end or completion of something ."}
-{"id": "sts13:1446", "score": 0.6, "sentence1": "the act of concealing or disguising", "sentence2": "the act of projecting out from something ."}
-{"id": "sts13:1447", "score": 3.8, "sentence1": "a document granting a right or privilege , as to an inventor .", "sentence2": "a document granting an inventor sole rights to an invention ."}
-{"id": "sts13:1449", "score": 0.6, "sentence1": "the act of lifting something", "sentence2": "the act of colliding with something ."}
-{"id": "sts13:1450", "score": 0.4, "sentence1": "the act of lifting something", "sentence2": "the act of decreasing or reducing something ."}
-{"id": "sts13:1451", "score": 0.4, "sentence1": "the act of putting a preparation on something .", "sentence2": "the act of stopping something ."}
-{"id": "sts13:1452", "score": 0.6, "sentence1": "the act of advocating or promoting something", "sentence2": "the act of rending or ripping or splitting something ."}
+{"id": "sts13:1435", "score": 4.2, "sentence1": "room where work or repairs are done", "sentence2": "room where work is done ."}
+{"id": "sts13:1438", "score": 0.2, "sentence1": "hand over or put in", "sentence2": "refer for judgment or consideration ."}
+{"id": "sts13:1453", "score": 4.0, "sentence1": "have a distinctive or characteristic taste , perceptible by an experiencer .", "sentence2": "have a distinctive or characteristic taste ."}
+{"id": "sts13:1454", "score": 4.2, "sentence1": "be a sign or indication of ; have as a meaning .", "sentence2": "be a sign or indication of ."}
+{"id": "sts13:1456", "score": 4.8, "sentence1": "know , realize , and comprehend the meaning", "sentence2": "know and comprehend the nature or meaning of ."}
 {"id": "sts13:1457", "score": 4.0, "sentence1": "make or create something for a specific function .", "sentence2": "make something , usually for a specific function ."}
-{"id": "sts13:1459", "score": 0.6, "sentence1": "the act of acknowledging the truth of something", "sentence2": "the act of choosing or selecting ."}
-{"id": "sts13:1461", "score": 0.0, "sentence1": "the act of providing incentive to someone", "sentence2": "the act of troubling or annoying someone ."}
-{"id": "sts13:1465", "score": 0.6, "sentence1": "the act of testing something .", "sentence2": "the act of cracking something ."}
-{"id": "sts13:1467", "score": 0.2, "sentence1": "the act of directing attention , resources to something", "sentence2": "the act of colliding with something ."}
-{"id": "sts13:1468", "score": 4.0, "sentence1": "ride on someone 's shoulders or back ; support on the back or shoulders .", "sentence2": "ride on someone 's shoulders or back ."}
-{"id": "sts13:1469", "score": 3.4, "sentence1": "the act of combining , blending , integrating", "sentence2": "the act of mixing together ."}
-{"id": "sts13:1472", "score": 0.0, "sentence1": "the act of annoying someone or something", "sentence2": "the act of admitting someone to enter ."}
-{"id": "sts13:1474", "score": 4.25, "sentence1": "a celebrity or entertainer who attracts a large audience", "sentence2": "an entertainer who attracts large audiences ."}
-{"id": "sts13:1476", "score": 0.4, "sentence1": "the state of being absent .", "sentence2": "the state of being excommunicated ."}
-{"id": "sts13:1478", "score": 0.0, "sentence1": "overcome with astonishment or disbelief", "sentence2": "correct by punishment or discipline ."}
-{"id": "sts13:1479", "score": 3.8, "sentence1": "lessen in force or effect , restrain , weaken", "sentence2": "lessen in force or effect ."}
-{"id": "sts13:1480", "score": 0.0, "sentence1": "the act of intentionally omitting something", "sentence2": "the act of climbing something ."}
-{"id": "sts13:1481", "score": 2.2, "sentence1": "the act of advocating or promoting something", "sentence2": "the act of affirming or asserting or stating something ."}
-{"id": "sts13:1483", "score": 0.6, "sentence1": "the act of testing something .", "sentence2": "the act of stopping something ."}
-{"id": "sts13:1484", "score": 3.2, "sentence1": "the act of damaging something , causing breakage", "sentence2": "the act of damaging something or someone ."}
+{"id": "sts13:1458", "score": 3.0, "sentence1": "get rid of as if with water ( metaphorical )", "sentence2": "get rid of as if by submerging ."}
+{"id": "sts13:1464", "score": 3.2, "sentence1": "strive against another or others to attain a goal", "sentence2": "compete for something ; engage in a contest ; measure oneself against others ."}
+{"id": "sts13:1466", "score": 1.6, "sentence1": "gather or remove ( from a location ) for use .", "sentence2": "remove from a position or office ."}
+{"id": "sts13:1471", "score": 0.2, "sentence1": "the translation of an opus from one language to another", "sentence2": "the act of moving from one place to another ."}
+{"id": "sts13:1473", "score": 4.4, "sentence1": "write differently or alter a piece or writing , perhaps to suit a different purpose .", "sentence2": "rewrite so as to make fit to suit a new or different purpose ."}
 {"id": "sts13:1485", "score": 4.6, "sentence1": "put in a particular place or abstract location", "sentence2": "put into a certain place or abstract location ."}
-{"id": "sts13:1486", "score": 4.4, "sentence1": "the act of perceiving a scent", "sentence2": "the act of perceiving the odor of something ."}
 {"id": "sts13:1487", "score": 1.8, "sentence1": "the act of providing assistance , giving aid", "sentence2": "the act of administering medication ."}
-{"id": "sts13:1488", "score": 4.6, "sentence1": "lessen in force , impact , or effect", "sentence2": "lessen in force or effect ."}
 {"id": "sts13:1489", "score": 1.4, "sentence1": "cover with wooden boards ; secure", "sentence2": "get on board of ( trains , buses , ships , aircraft , etc . ) ."}
-{"id": "sts13:1490", "score": 0.0, "sentence1": "the act of explaining or defending something", "sentence2": "the act of removing or getting rid of something ."}
-{"id": "sts13:1491", "score": 3.8, "sentence1": "a lid or top of a container", "sentence2": "covering for a hole ( especially a hole in the top of a container ) ."}
-{"id": "sts13:1494", "score": 0.8, "sentence1": "the act of dividing or disconnecting .", "sentence2": "the act of adding one thing to another ."}
 {"id": "sts13:1495", "score": 4.0, "sentence1": "decide upon or fix definitely / specify", "sentence2": "decide upon or fix definitely ."}
-{"id": "sts13:1497", "score": 0.0, "sentence1": "the act of explaining or defending something", "sentence2": "the act of rending or ripping or splitting something ."}
 {"id": "sts13:1499", "score": 3.8, "sentence1": "make keen ; give ( new ) life or energy to", "sentence2": "give new life or energy to ."}

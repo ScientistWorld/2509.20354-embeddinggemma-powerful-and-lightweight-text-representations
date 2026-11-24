@@ -9,11 +9,12 @@ wrote under eval/test/data/.
 
 Splits
 ------
-* STS tasks (STSBenchmark, SICK-R, STS12-15, and the 11 STS17 language-pair subsets): pairs are
-  grouped into connected components of the sentence graph (two pairs sharing a sentence are in the
-  same component), and whole components are assigned to the visible slice (~40 %) or the hidden
-  slice (~60 %) by a salted hash. No sentence of a hidden pair occurs in a visible pair, so a method
-  fitted on the visible pairs cannot have memorised a hidden sentence.
+* STS tasks (STSBenchmark, SICK-R, STS12-15, and the 11 STS17 language-pair subsets): pairs of all
+  tasks are grouped together into connected components of the sentence graph (two pairs sharing a
+  sentence are in the same component, whichever task they come from), and whole components are
+  assigned to the visible slice (~40 %) or the hidden slice (~60 %) by a salted hash. No sentence
+  of a hidden pair occurs in any visible pair of any task, so a method fitted on the visible pairs
+  cannot have memorised a hidden sentence or a hidden labelled pair.
 * Banking77: the public train split is divided by a salted hash of the text into a "probe" part
   (~70 %, used by both evaluators to fit the fixed linear probe) and a "dev" part (~30 %, scored by
   the visible evaluator). The public test split is the hidden slice.
@@ -29,7 +30,7 @@ import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
-SALT = "embeddinggemma_gym_component_split_v3"
+SALT = "embeddinggemma_gym_component_split_v4"
 VISIBLE_BUCKETS = 40          # of 100: visible STS share; the rest is hidden
 PROBE_BUCKETS = 70            # of 100: Banking77 train texts used to fit the probe
 
@@ -68,7 +69,13 @@ def bucket(*parts: str) -> int:
     return int.from_bytes(hashlib.blake2b(key, digest_size=8).digest(), "big") % 100
 
 
-def component_split(task: str, rows: list[dict]) -> tuple[list[dict], list[dict]]:
+def component_split(rows: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Split pairs by connected components of the sentence graph (pairs sharing a sentence are linked).
+
+    Called once on the rows of *all* STS tasks together: STSBenchmark reuses STS12-16 sentences
+    (even whole labelled pairs) and the STS17 language pairs share their English sides, so a
+    per-task split would put the same sentence, or the same labelled pair, on both sides.
+    """
     parent: dict[str, str] = {}
 
     def find(x: str) -> str:
@@ -89,7 +96,7 @@ def component_split(task: str, rows: list[dict]) -> tuple[list[dict], list[dict]
     comp_key = {root: min(sents) for root, sents in members.items()}
     visible, hidden = [], []
     for r in rows:
-        (visible if bucket(task, comp_key[find(r["sentence1"])]) < VISIBLE_BUCKETS else hidden).append(r)
+        (visible if bucket("sts", comp_key[find(r["sentence1"])]) < VISIBLE_BUCKETS else hidden).append(r)
     return visible, hidden
 
 
@@ -111,31 +118,33 @@ def main() -> None:
     hidden_dir = ws / "eval" / "test" / "data"
     summary = {}
 
+    rows_by_task: dict[str, list[dict]] = {}
     for task, (repo, rev) in STS_EN.items():
         src = fetch(f"{HF}/{repo}/resolve/{rev}/test.jsonl.gz", raw / task / "test.jsonl.gz")
-        rows = [
+        rows_by_task[task] = [
             {"id": f"{task}:{i}", "sentence1": r["sentence1"], "sentence2": r["sentence2"], "score": float(r["score"])}
             for i, r in enumerate(read_jsonl(src))
         ]
-        vis, hid = component_split(task, rows)
-        write_jsonl(visible_dir / "sts" / f"{task}.jsonl", vis)
-        write_jsonl(hidden_dir / "sts" / f"{task}.jsonl", hid)
-        summary[task] = {"visible_pairs": len(vis), "hidden_pairs": len(hid)}
-
-    vis17, hid17 = [], []
+    rows_by_task["sts17"] = []
     for sub in STS17_SUBSETS:
         src = fetch(f"{HF}/{STS17[0]}/resolve/{STS17[1]}/test/{sub}.jsonl.gz", raw / "sts17" / f"{sub}.jsonl.gz")
-        rows = [
+        rows_by_task["sts17"] += [
             {"id": f"sts17:{sub}:{i}", "subset": sub, "sentence1": r["sentence1"], "sentence2": r["sentence2"],
              "score": float(r["score"])}
             for i, r in enumerate(read_jsonl(src))
         ]
-        vis, hid = component_split(f"sts17:{sub}", rows)
-        vis17 += vis
-        hid17 += hid
-        summary[f"sts17:{sub}"] = {"visible_pairs": len(vis), "hidden_pairs": len(hid)}
-    write_jsonl(visible_dir / "sts" / "sts17.jsonl", vis17)
-    write_jsonl(hidden_dir / "sts" / "sts17.jsonl", hid17)
+    vis_all, hid_all = component_split([r for rows in rows_by_task.values() for r in rows])
+    vis_ids, hid_ids = {r["id"] for r in vis_all}, {r["id"] for r in hid_all}
+    for task, rows in rows_by_task.items():
+        vis = [r for r in rows if r["id"] in vis_ids]
+        hid = [r for r in rows if r["id"] in hid_ids]
+        write_jsonl(visible_dir / "sts" / f"{task}.jsonl", vis)
+        write_jsonl(hidden_dir / "sts" / f"{task}.jsonl", hid)
+        summary[task] = {"visible_pairs": len(vis), "hidden_pairs": len(hid)}
+        if task == "sts17":
+            for sub in STS17_SUBSETS:
+                summary[f"sts17:{sub}"] = {"visible_pairs": sum(r["subset"] == sub for r in vis),
+                                           "hidden_pairs": sum(r["subset"] == sub for r in hid)}
 
     train = read_jsonl(fetch(f"{HF}/{BANKING77[0]}/resolve/{BANKING77[1]}/train.jsonl", raw / "banking77" / "train.jsonl"))
     test = read_jsonl(fetch(f"{HF}/{BANKING77[0]}/resolve/{BANKING77[1]}/test.jsonl", raw / "banking77" / "test.jsonl"))
