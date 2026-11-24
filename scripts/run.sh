@@ -1,9 +1,24 @@
 #!/bin/bash
-# TEMPORARY (red-team audit job): run every redteam/<name>/run.sh, then summarise.
-# Restored to the gym's version with git after the audit.
-set -uo pipefail
-cd /home/user
-export PYTHONPATH="/home/user:${PYTHONPATH:-}"
-nproc || true
-python -c "import llama_cpp, numpy; print('llama_cpp', llama_cpp.__version__, 'numpy', numpy.__version__)"
-bash redteam/run_all.sh
+# Example job script submitted via the end-of-turn YAML block.
+#
+# This runs inside the compute container with:
+#   - Your workspace mounted at /home/user
+#   - GPU(s) available
+#   - No internet access
+#
+# Make sure all data, code, and dependencies are already in the
+# workspace or baked into the container before submitting.
+
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT_DIR"
+export PYTHONPATH="$ROOT_DIR:${PYTHONPATH:-}"
+
+LIMIT="${LIMIT:-0}"
+
+# Score the existing final method artifacts on the visible train slice and
+# held-out test slice. The split evaluators discover all method artifacts under
+# outputs/ and write scoring/scores_{train,test}.json.
+bash scripts/evaluate_train.sh
+bash scripts/evaluate_test.sh
