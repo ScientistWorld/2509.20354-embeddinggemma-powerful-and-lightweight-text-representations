@@ -1,1 +1,9 @@
-/home/user/redteam/variant_bf16_prompt/run.sh: line 7:   994 Illegal instruction     (core dumped) python "$RT/common/gen_embed.py" --out-root "$WS/outputs" --limit "$LIMIT" --method-name variant_bf16_prompt --model "$RT/downloads/embeddinggemma-300M-BF16.gguf" --prompt "task: sentence similarity | query: " --param-count 308
+llama_context: n_ctx_seq (512) < n_ctx_train (2048) -- the full capacity of the model will not be utilized
+[done] variant_bf16_prompt stsbenchmark: 1379 pairs, 2552 sentences, 104s
+[done] variant_bf16_prompt sickr: 9927 pairs, 6077 sentences, 220s
+[done] variant_bf16_prompt sts12: 3108 pairs, 4946 sentences, 217s
+[done] variant_bf16_prompt sts13: 1500 pairs, 2638 sentences, 95s
+[done] variant_bf16_prompt sts14: 3750 pairs, 6351 sentences, 225s
+[done] variant_bf16_prompt sts15: 3000 pairs, 5170 sentences, 189s
+[variant_bf16_prompt] hidden test exit code 0
+saved /home/user/redteam/variant_bf16_prompt/cos_test.npz

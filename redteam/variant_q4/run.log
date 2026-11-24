@@ -1,1 +1,9 @@
-/home/user/redteam/variant_q4/run.sh: line 7:   962 Illegal instruction     (core dumped) python "$RT/common/gen_embed.py" --out-root "$WS/outputs" --limit "$LIMIT" --method-name variant_q4 --model "$RT/downloads/embeddinggemma-300m-Q4_0.gguf" --param-count 308
+llama_context: n_ctx_seq (512) < n_ctx_train (2048) -- the full capacity of the model will not be utilized
+[done] variant_q4 stsbenchmark: 1379 pairs, 2552 sentences, 30s
+[done] variant_q4 sickr: 9927 pairs, 6077 sentences, 82s
+[done] variant_q4 sts12: 3108 pairs, 4946 sentences, 79s
+[done] variant_q4 sts13: 1500 pairs, 2638 sentences, 35s
+[done] variant_q4 sts14: 3750 pairs, 6351 sentences, 131s
+[done] variant_q4 sts15: 3000 pairs, 5170 sentences, 135s
+[variant_q4] hidden test exit code 0
+saved /home/user/redteam/variant_q4/cos_test.npz

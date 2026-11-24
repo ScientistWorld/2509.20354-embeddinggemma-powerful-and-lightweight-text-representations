@@ -1,2 +1,9 @@
-/home/user/redteam/bruteforce_qwen3_06b/run.sh: line 8:  1026 Illegal instruction     (core dumped) python "$RT/common/gen_embed.py" --out-root "$WS/outputs" --limit "$LIMIT" --method-name bruteforce_qwen3_06b --model "$RT/downloads/Qwen3-Embedding-0.6B-Q8_0.gguf" --pooling last --prompt "Instruct: Retrieve semantically similar text.
-Query: " --param-count 596
+llama_context: n_ctx_seq (512) < n_ctx_train (32768) -- the full capacity of the model will not be utilized
+[done] bruteforce_qwen3_06b stsbenchmark: 1379 pairs, 2552 sentences, 405s
+[done] bruteforce_qwen3_06b sickr: 9927 pairs, 6077 sentences, 644s
+[done] bruteforce_qwen3_06b sts12: 3108 pairs, 4946 sentences, 501s
+[done] bruteforce_qwen3_06b sts13: 1500 pairs, 2638 sentences, 284s
+[done] bruteforce_qwen3_06b sts14: 3750 pairs, 6351 sentences, 807s
+[done] bruteforce_qwen3_06b sts15: 3000 pairs, 5170 sentences, 538s
+[bruteforce_qwen3_06b] hidden test exit code 0
+saved /home/user/redteam/bruteforce_qwen3_06b/cos_test.npz

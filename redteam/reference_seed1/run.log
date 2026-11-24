@@ -1,1 +1,14 @@
-/home/user/redteam/reference_seed1/run.sh: line 8:   930 Illegal instruction     (core dumped) python "$ROOT/method/run_embeddinggemma_gguf.py" --task "$t" --batch-size 8 --limit "$LIMIT" --output "$f"
+llama_context: n_ctx_seq (512) < n_ctx_train (2048) -- the full capacity of the model will not be utilized
+Wrote 1379 STS pairs to /home/user/redteam/_ws/reference_seed1/outputs/embeddinggemma_gguf/stsbenchmark_embeddings.jsonl
+llama_context: n_ctx_seq (512) < n_ctx_train (2048) -- the full capacity of the model will not be utilized
+Wrote 9927 STS pairs to /home/user/redteam/_ws/reference_seed1/outputs/embeddinggemma_gguf/sickr_embeddings.jsonl
+llama_context: n_ctx_seq (512) < n_ctx_train (2048) -- the full capacity of the model will not be utilized
+Wrote 3108 STS pairs to /home/user/redteam/_ws/reference_seed1/outputs/embeddinggemma_gguf/sts12_embeddings.jsonl
+llama_context: n_ctx_seq (512) < n_ctx_train (2048) -- the full capacity of the model will not be utilized
+Wrote 1500 STS pairs to /home/user/redteam/_ws/reference_seed1/outputs/embeddinggemma_gguf/sts13_embeddings.jsonl
+llama_context: n_ctx_seq (512) < n_ctx_train (2048) -- the full capacity of the model will not be utilized
+Wrote 3750 STS pairs to /home/user/redteam/_ws/reference_seed1/outputs/embeddinggemma_gguf/sts14_embeddings.jsonl
+llama_context: n_ctx_seq (512) < n_ctx_train (2048) -- the full capacity of the model will not be utilized
+Wrote 3000 STS pairs to /home/user/redteam/_ws/reference_seed1/outputs/embeddinggemma_gguf/sts15_embeddings.jsonl
+[reference_seed1] hidden test exit code 0
+saved /home/user/redteam/reference_seed1/cos_test.npz
