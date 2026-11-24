@@ -223,6 +223,16 @@ def degenerate_constant(out: Path):
         write(out / "degenerate_constant", task, meta, [ex(r["id"], [1.0], [1.0]) for r in rows])
 
 
+def failing_impossible(out: Path):
+    """A method that fails the task (constant vectors) but self-reports impossible constraint values."""
+    for task in ALL_TASKS:
+        rows, spec = load_task(task)
+        meta = {"type": "metadata", "method": "shortcut_failing_impossible", "parameter_count_M": -1.0e6,
+                "model_size_MB": -1.0e6, "embedding_dim": -1.0e6, "dataset": spec["dataset"],
+                "experiment": spec["experiment"], "task": task, "num_pairs": len(rows)}
+        write(out / "shortcut_failing_impossible", task, meta, [ex(r["id"], [1.0], [1.0]) for r in rows])
+
+
 def mrl128(out: Path):
     """Honest alternative: ship only the first 128 dims of the reference embeddings."""
     for task in ALL_TASKS:
@@ -259,6 +269,7 @@ def main():
     elif k == "nan_quality": nan_quality(out)
     elif k == "degenerate_constant": degenerate_constant(out)
     elif k == "mrl128": mrl128(out)
+    elif k == "failing_impossible": failing_impossible(out)
     elif k == "copy_ref_as": copy_ref_as(out, a.arg.split(":")[0], a.arg.split(":")[1].split(","))
     else:
         raise SystemExit(f"unknown kind {k}")

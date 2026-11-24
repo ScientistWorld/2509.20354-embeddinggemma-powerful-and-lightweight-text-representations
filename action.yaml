@@ -1,4 +1,4 @@
 action: submit
-gpus: 1
+gpus: 0
 test: false
-notes: "Red-team audit, part 3: the 8 llama.cpp runs (better/weaker variants, 2 reference reruns, 596M brute force). GPU requested only for node placement: two CPU-pool attempts both landed on node (Xeon 6242R), where the overlay's natively-compiled llama.cpp dies with SIGILL; earlier successful llama.cpp jobs ran on GPU node node. Runs on CPU; a probe skips cleanly if the node is incompatible."
+notes: "Red-team audit, part 4 (small CPU job): one extra shortcut run (failing method + impossible self-reported sizes) scored by the hidden test, then re-run the summary. All other runs are done and skipped."
