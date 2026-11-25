@@ -230,3 +230,7 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# Evaluator scratch space (embeddings cached during one run)
+eval/test/.work/
+eval/train/.work/

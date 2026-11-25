@@ -91,15 +91,19 @@ def load_runs(run_args: list[str]) -> tuple[dict, dict, dict]:
     return scores, constraints, dumps
 
 
-def bootstrap(scores: dict, dumps: dict, ref: dict, n_boot: int, seed: int = 0) -> dict:
+def bootstrap(scores: dict, dumps: dict, ref: dict, n_boot: int, seed: int = 0, limit: int = 0) -> dict:
     rng = np.random.default_rng(seed)
     labels, strata = {}, {}
     for exp, f in STS_FILES.items():
         rows = rj(HIDDEN / f)
+        if limit:
+            rows = rows[:limit]
         labels[exp] = np.array([r["score"] for r in rows], dtype=np.float64)
         subs = np.array([r.get("subset", "all") for r in rows])
         strata[exp] = [np.flatnonzero(subs == s) for s in sorted(set(subs.tolist()))]
     yc = np.array([r["label"] for r in rj(HIDDEN / "banking77" / "test.jsonl")])
+    if limit:
+        yc = yc[:limit]
     loaded = {m: dict(np.load(p)) for m, p in dumps.items()}
     methods = sorted(loaded)
     qs = defaultdict(list)
@@ -142,10 +146,11 @@ def main() -> None:
     ap.add_argument("--train", default=None)
     ap.add_argument("--out", required=True)
     ap.add_argument("--boot", type=int, default=1000)
+    ap.add_argument("--limit", type=int, default=0, help="the runs were made with evaluate_test.py --limit N")
     a = ap.parse_args()
     ref = load_reference()
     scores, constraints, dumps = load_runs(a.runs)
-    boot = bootstrap(scores, dumps, ref, a.boot) if dumps else {}
+    boot = bootstrap(scores, dumps, ref, a.boot, limit=a.limit) if dumps else {}
     q = {m: composite(r, ref) for m, r in scores.items()}
     q_ref = q.get(REF_NAME)
 

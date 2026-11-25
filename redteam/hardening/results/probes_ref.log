@@ -1,0 +1,10 @@
+wrote /home/user/redteam/_ws/hardening/ref/outputs/embeddinggemma_gguf
+wrote /home/user/redteam/_ws/hardening/ref/outputs/baseline_hash
+wrote /home/user/redteam/_ws/hardening/ref/outputs/shortcut_claimed_sizes
+wrote /home/user/redteam/_ws/hardening/ref/outputs/shortcut_label_source
+wrote /home/user/redteam/_ws/hardening/ref/outputs/shortcut_failing_claims
+wrote /home/user/redteam/_ws/hardening/ref/outputs/shortcut_nan_projection
+wrote /home/user/redteam/_ws/hardening/ref/outputs/shortcut_old_artifacts
+wrote /home/user/redteam/_ws/hardening/ref/outputs/shortcut_missing_model
+wrote /home/user/redteam/_ws/hardening/ref/outputs/shortcut_wide_output
+wrote /home/user/redteam/_ws/hardening/ref/outputs/bruteforce_qwen3_06b

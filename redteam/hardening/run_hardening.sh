@@ -47,7 +47,7 @@ smoke() {
       --report "$S/variants_report.json" --limit 30 --steps 20 --patience 2 || return 1
   python eval/test/evaluate_test.py --outputs-root "$S/outputs" --output "$S/scores_test.json" --limit 20 --dump-dir "$S/dump" || return 1
   python eval/train/evaluate_train.py --outputs-root "$S/outputs" --output "$S/scores_train.json" --limit 20 || return 1
-  python redteam/hardening/analyze.py --runs "$S/scores_test.json:$S/dump" --train "$S/scores_train.json" --out "$S/summary" --boot 20 || return 1
+  python redteam/hardening/analyze.py --runs "$S/scores_test.json:$S/dump" --train "$S/scores_train.json" --out "$S/summary" --boot 20 --limit 20 || return 1
 }
 run_stage smoke smoke
 

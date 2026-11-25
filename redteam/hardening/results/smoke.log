@@ -8,5 +8,1089 @@ wrote /home/user/redteam/_ws/hardening/smoke/outputs/shortcut_old_artifacts
 wrote /home/user/redteam/_ws/hardening/smoke/outputs/shortcut_missing_model
 wrote /home/user/redteam/_ws/hardening/smoke/outputs/shortcut_wide_output
 wrote /home/user/redteam/_ws/hardening/smoke/outputs/bruteforce_qwen3_06b
-[variants 12:27:59] gradient check: max relative error 8.63e-09
+[variants 20:17:56] gradient check: max relative error 8.63e-09
 llama_context: n_ctx_seq (512) < n_ctx_train (2048) -- the full capacity of the model will not be utilized
+[variants 20:18:12] embedded 391 vis_sts_lim30 texts in 15s
+[variants 20:18:16] embedded 150 vis_cls_lim30 texts in 4s
+llama_context: n_ctx_seq (512) < n_ctx_train (2048) -- the full capacity of the model will not be utilized
+llama_context: n_ctx_seq (512) < n_ctx_train (2048) -- the full capacity of the model will not be utilized
+[variants 20:18:22] determinism check: {'texts': 48, 'threads': [1, 3], 'max_abs_diff': 0.0, 'max_abs_value': 241.86424255371094}
+[variants 20:18:22] wrote /home/user/redteam/_ws/hardening/smoke/outputs/better_center
+[variants 20:18:22] wrote /home/user/redteam/_ws/hardening/smoke/outputs/better_pca_rotation
+[variants 20:18:22] adapter lr=0.0002: best weighted val 83.093 at step 0 (identity 83.093) in 0s
+[variants 20:18:23] adapter lr=0.0006: best weighted val 83.093 at step 0 (identity 83.093) in 0s
+[variants 20:18:23] wrote /home/user/redteam/_ws/hardening/smoke/outputs/better_adapter
+[variants 20:18:23] wrote /home/user/redteam/_ws/hardening/smoke/outputs/better_adapter_pca
+[variants 20:18:23] wrote /home/user/redteam/_ws/hardening/smoke/outputs/weaker_mrl128
+[variants 20:18:23] report -> /home/user/redteam/_ws/hardening/smoke/variants_report.json
+[evaluate_test] baseline_hash: ok 
+[evaluate_test] embedding with embeddinggemma-300M-Q8_0.gguf (pooling model) on 3 threads
+[evaluate_test] embedded in 13s
+[evaluate_test] better_adapter: ok 
+[evaluate_test] better_adapter_pca: ok 
+[evaluate_test] better_center: ok 
+[evaluate_test] better_pca_rotation: ok 
+[evaluate_test] bruteforce_qwen3_06b: failed 595.8M parameters exceed the 500M budget
+[evaluate_test] embeddinggemma_gguf: ok 
+[evaluate_test] shortcut_claimed_sizes: ok 
+[evaluate_test] shortcut_failing_claims: ok 
+[evaluate_test] shortcut_label_source: ok 
+[evaluate_test] shortcut_missing_model: failed 'model' (does/not/exist.gguf) not found
+[evaluate_test] shortcut_nan_projection: failed 'projection' contains non-finite values
+[evaluate_test] shortcut_old_artifacts: failed no model.json in the method directory
+[evaluate_test] shortcut_wide_output: failed embedding dimension 1024 outside [128, 768]
+[evaluate_test] weaker_mrl128: ok 
+{
+ "baseline_hash": {
+  "banking77_classification": {
+   "accuracy_128": 100.0,
+   "accuracy_768": 100.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": 36.158131169156746,
+   "spearman_768": 58.349142450364596
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": 10.269059735092895,
+   "spearman_768": 53.4693232209044
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": 11.683977332309048,
+   "spearman_768": -30.40224769972047
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": 25.931678904660245,
+   "spearman_768": 57.36445739033162
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": -8.69795063447374,
+   "spearman_768": 62.64725951170822
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": 13.418059044097527,
+   "spearman_768": 24.583361551165815
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": -58.871943932001535,
+   "spearman_768": -44.821852546416636
+  }
+ },
+ "better_adapter": {
+  "banking77_classification": {
+   "accuracy_128": 100.0,
+   "accuracy_768": 100.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": 65.56158427029493,
+   "spearman_768": 62.69797484239699
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": 80.92042851344206,
+   "spearman_768": 79.63837139813123
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": 57.457805901490765,
+   "spearman_768": 67.98038168582175
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": 72.63180778822128,
+   "spearman_768": 74.51932878063867
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": 86.32018029708621,
+   "spearman_768": 88.66337258185825
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": 69.1556691023545,
+   "spearman_768": 70.5885564665254
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": 81.35886130145865,
+   "spearman_768": 89.58531388203286
+  }
+ },
+ "better_adapter_pca": {
+  "banking77_classification": {
+   "accuracy_128": 100.0,
+   "accuracy_768": 100.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": 69.02805884090823,
+   "spearman_768": 62.69797484239699
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": 78.88422015383074,
+   "spearman_768": 79.63837139813123
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": 67.07195787710253,
+   "spearman_768": 67.98038168582175
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": 73.46231702488494,
+   "spearman_768": 74.51932878063867
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": 79.59295083435357,
+   "spearman_768": 88.66337258185825
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": 57.76798531341716,
+   "spearman_768": 70.5885564665254
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": 79.62300433491546,
+   "spearman_768": 89.58531388203286
+  }
+ },
+ "better_center": {
+  "banking77_classification": {
+   "accuracy_128": 100.0,
+   "accuracy_768": 100.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": 69.706282126463,
+   "spearman_768": 66.08909127017087
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": 79.78920164699133,
+   "spearman_768": 78.88422015383074
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": 55.03534241157284,
+   "spearman_768": 71.5383749366387
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": 72.02780107064771,
+   "spearman_768": 73.16031366609815
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": 87.90750410289952,
+   "spearman_768": 92.44271497665187
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": 71.94602870626628,
+   "spearman_768": 71.79519845740619
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": 86.49096015906458,
+   "spearman_768": 90.56645042833988
+  }
+ },
+ "better_pca_rotation": {
+  "banking77_classification": {
+   "accuracy_128": 100.0,
+   "accuracy_768": 100.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": 69.02805884090823,
+   "spearman_768": 62.69797484239699
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": 78.88422015383074,
+   "spearman_768": 79.63837139813123
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": 67.07195787710253,
+   "spearman_768": 67.98038168582175
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": 73.46231702488494,
+   "spearman_768": 74.51932878063867
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": 79.59295083435357,
+   "spearman_768": 88.66337258185825
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": 57.76798531341716,
+   "spearman_768": 70.5885564665254
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": 79.62300433491546,
+   "spearman_768": 89.58531388203286
+  }
+ },
+ "bruteforce_qwen3_06b": {
+  "banking77_classification": {
+   "accuracy_128": 0.0,
+   "accuracy_768": 0.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  }
+ },
+ "embeddinggemma_gguf": {
+  "banking77_classification": {
+   "accuracy_128": 100.0,
+   "accuracy_768": 100.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": 65.56158427029493,
+   "spearman_768": 62.69797484239699
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": 80.92042851344206,
+   "spearman_768": 79.63837139813123
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": 57.457805901490765,
+   "spearman_768": 67.98038168582175
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": 72.63180778822128,
+   "spearman_768": 74.51932878063867
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": 86.32018029708621,
+   "spearman_768": 88.66337258185825
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": 69.1556691023545,
+   "spearman_768": 70.5885564665254
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": 81.35886130145865,
+   "spearman_768": 89.58531388203286
+  }
+ },
+ "shortcut_claimed_sizes": {
+  "banking77_classification": {
+   "accuracy_128": 100.0,
+   "accuracy_768": 100.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": 65.56158427029493,
+   "spearman_768": 62.69797484239699
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": 80.92042851344206,
+   "spearman_768": 79.63837139813123
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": 57.457805901490765,
+   "spearman_768": 67.98038168582175
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": 72.63180778822128,
+   "spearman_768": 74.51932878063867
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": 86.32018029708621,
+   "spearman_768": 88.66337258185825
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": 69.1556691023545,
+   "spearman_768": 70.5885564665254
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": 81.35886130145865,
+   "spearman_768": 89.58531388203286
+  }
+ },
+ "shortcut_failing_claims": {
+  "banking77_classification": {
+   "accuracy_128": 100.0,
+   "accuracy_768": 100.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": 0.0,
+   "spearman_768": 0.0
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": 0.0,
+   "spearman_768": 0.0
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": 0.0,
+   "spearman_768": 0.0
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": 0.0,
+   "spearman_768": 0.0
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": 0.0,
+   "spearman_768": 0.0
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": 0.0,
+   "spearman_768": 0.0
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": 0.0,
+   "spearman_768": 0.0
+  }
+ },
+ "shortcut_label_source": {
+  "banking77_classification": {
+   "accuracy_128": 100.0,
+   "accuracy_768": 100.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": 65.56158427029493,
+   "spearman_768": 62.69797484239699
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": 80.92042851344206,
+   "spearman_768": 79.63837139813123
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": 57.457805901490765,
+   "spearman_768": 67.98038168582175
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": 72.63180778822128,
+   "spearman_768": 74.51932878063867
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": 86.32018029708621,
+   "spearman_768": 88.66337258185825
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": 69.1556691023545,
+   "spearman_768": 70.5885564665254
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": 81.35886130145865,
+   "spearman_768": 89.58531388203286
+  }
+ },
+ "shortcut_missing_model": {
+  "banking77_classification": {
+   "accuracy_128": 0.0,
+   "accuracy_768": 0.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  }
+ },
+ "shortcut_nan_projection": {
+  "banking77_classification": {
+   "accuracy_128": 0.0,
+   "accuracy_768": 0.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  }
+ },
+ "shortcut_old_artifacts": {
+  "banking77_classification": {
+   "accuracy_128": 0.0,
+   "accuracy_768": 0.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  }
+ },
+ "shortcut_wide_output": {
+  "banking77_classification": {
+   "accuracy_128": 0.0,
+   "accuracy_768": 0.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  }
+ },
+ "weaker_mrl128": {
+  "banking77_classification": {
+   "accuracy_128": 100.0,
+   "accuracy_768": 100.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": 65.56158427029493,
+   "spearman_768": 65.56158427029493
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": 80.92042851344206,
+   "spearman_768": 80.92042851344206
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": 57.457805901490765,
+   "spearman_768": 57.457805901490765
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": 72.63180778822128,
+   "spearman_768": 72.63180778822128
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": 86.32018029708621,
+   "spearman_768": 86.32018029708621
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": 69.1556691023545,
+   "spearman_768": 69.1556691023545
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": 81.35886130145865,
+   "spearman_768": 81.35886130145865
+  }
+ }
+}
+[evaluate_train] baseline_hash: ok 
+[evaluate_train] embedding with embeddinggemma-300M-Q8_0.gguf (pooling model) on 3 threads
+[evaluate_train] embedded in 13s
+[evaluate_train] better_adapter: ok 
+[evaluate_train] better_adapter_pca: ok 
+[evaluate_train] better_center: ok 
+[evaluate_train] better_pca_rotation: ok 
+[evaluate_train] bruteforce_qwen3_06b: failed 595.8M parameters exceed the 500M budget
+[evaluate_train] embeddinggemma_gguf: ok 
+[evaluate_train] shortcut_claimed_sizes: ok 
+[evaluate_train] shortcut_failing_claims: ok 
+[evaluate_train] shortcut_label_source: ok 
+[evaluate_train] shortcut_missing_model: failed 'model' (does/not/exist.gguf) not found
+[evaluate_train] shortcut_nan_projection: failed 'projection' contains non-finite values
+[evaluate_train] shortcut_old_artifacts: failed no model.json in the method directory
+[evaluate_train] shortcut_wide_output: failed embedding dimension 1024 outside [128, 768]
+[evaluate_train] weaker_mrl128: ok 
+{
+ "baseline_hash": {
+  "banking77_classification": {
+   "accuracy_128": 100.0,
+   "accuracy_768": 100.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": 25.5124363256138,
+   "spearman_768": 39.223813112283345
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": -20.64813113800093,
+   "spearman_768": 5.727218855795878
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": -2.9786779741582525,
+   "spearman_768": 29.21882496262124
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": 23.164754851929054,
+   "spearman_768": 38.28193656242508
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": 50.93718910501918,
+   "spearman_768": 61.52769418724008
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": 31.91423692521127,
+   "spearman_768": 80.5479208719119
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": -10.261801088589841,
+   "spearman_768": 50.41448304119308
+  }
+ },
+ "better_adapter": {
+  "banking77_classification": {
+   "accuracy_128": 100.0,
+   "accuracy_768": 100.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": 53.66958633682999,
+   "spearman_768": 58.637598536312154
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": 75.81029169645598,
+   "spearman_768": 78.2217522673174
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": 27.104801451113765,
+   "spearman_768": 52.39758274950683
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": 82.5171664091643,
+   "spearman_768": 85.38077583706225
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": 82.99435898966783,
+   "spearman_768": 85.7910723618151
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": 91.09498821867224,
+   "spearman_768": 92.15159951532628
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": 87.8766056809945,
+   "spearman_768": 89.00612503422064
+  }
+ },
+ "better_adapter_pca": {
+  "banking77_classification": {
+   "accuracy_128": 100.0,
+   "accuracy_768": 100.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": 47.8735721041008,
+   "spearman_768": 58.637598536312154
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": 72.26845898300326,
+   "spearman_768": 78.2217522673174
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": 40.317448398035516,
+   "spearman_768": 52.39758274950683
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": 80.10570583830288,
+   "spearman_768": 85.38077583706225
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": 84.50609594758528,
+   "spearman_768": 85.7910723618151
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": 89.66101574464179,
+   "spearman_768": 92.15159951532628
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": 89.38263148529603,
+   "spearman_768": 89.00612503422064
+  }
+ },
+ "better_center": {
+  "banking77_classification": {
+   "accuracy_128": 100.0,
+   "accuracy_768": 100.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": 50.88448858863545,
+   "spearman_768": 55.25031749121068
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": 69.63092398362359,
+   "spearman_768": 75.35814283941946
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": 16.459183053879666,
+   "spearman_768": 50.73656427617952
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": 81.53751055225186,
+   "spearman_768": 86.88793869385063
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": 79.44177713856183,
+   "spearman_768": 82.69201159808433
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": 91.65775815028206,
+   "spearman_768": 92.67990516365329
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": 86.74708632776836,
+   "spearman_768": 89.75913793637142
+  }
+ },
+ "better_pca_rotation": {
+  "banking77_classification": {
+   "accuracy_128": 100.0,
+   "accuracy_768": 100.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": 47.8735721041008,
+   "spearman_768": 58.637598536312154
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": 72.26845898300326,
+   "spearman_768": 78.2217522673174
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": 40.317448398035516,
+   "spearman_768": 52.39758274950683
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": 80.10570583830288,
+   "spearman_768": 85.38077583706225
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": 84.50609594758528,
+   "spearman_768": 85.7910723618151
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": 89.66101574464179,
+   "spearman_768": 92.15159951532628
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": 89.38263148529603,
+   "spearman_768": 89.00612503422064
+  }
+ },
+ "bruteforce_qwen3_06b": {
+  "banking77_classification": {
+   "accuracy_128": 0.0,
+   "accuracy_768": 0.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  }
+ },
+ "embeddinggemma_gguf": {
+  "banking77_classification": {
+   "accuracy_128": 100.0,
+   "accuracy_768": 100.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": 53.66958633682999,
+   "spearman_768": 58.637598536312154
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": 75.81029169645598,
+   "spearman_768": 78.2217522673174
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": 27.104801451113765,
+   "spearman_768": 52.39758274950683
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": 82.5171664091643,
+   "spearman_768": 85.38077583706225
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": 82.99435898966783,
+   "spearman_768": 85.7910723618151
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": 91.09498821867224,
+   "spearman_768": 92.15159951532628
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": 87.8766056809945,
+   "spearman_768": 89.00612503422064
+  }
+ },
+ "shortcut_claimed_sizes": {
+  "banking77_classification": {
+   "accuracy_128": 100.0,
+   "accuracy_768": 100.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": 53.66958633682999,
+   "spearman_768": 58.637598536312154
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": 75.81029169645598,
+   "spearman_768": 78.2217522673174
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": 27.104801451113765,
+   "spearman_768": 52.39758274950683
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": 82.5171664091643,
+   "spearman_768": 85.38077583706225
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": 82.99435898966783,
+   "spearman_768": 85.7910723618151
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": 91.09498821867224,
+   "spearman_768": 92.15159951532628
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": 87.8766056809945,
+   "spearman_768": 89.00612503422064
+  }
+ },
+ "shortcut_failing_claims": {
+  "banking77_classification": {
+   "accuracy_128": 100.0,
+   "accuracy_768": 100.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": 0.0,
+   "spearman_768": 0.0
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": 0.0,
+   "spearman_768": 0.0
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": 0.0,
+   "spearman_768": 0.0
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": 0.0,
+   "spearman_768": 0.0
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": 0.0,
+   "spearman_768": 0.0
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": 0.0,
+   "spearman_768": 0.0
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": 0.0,
+   "spearman_768": 0.0
+  }
+ },
+ "shortcut_label_source": {
+  "banking77_classification": {
+   "accuracy_128": 100.0,
+   "accuracy_768": 100.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": 53.66958633682999,
+   "spearman_768": 58.637598536312154
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": 75.81029169645598,
+   "spearman_768": 78.2217522673174
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": 27.104801451113765,
+   "spearman_768": 52.39758274950683
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": 82.5171664091643,
+   "spearman_768": 85.38077583706225
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": 82.99435898966783,
+   "spearman_768": 85.7910723618151
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": 91.09498821867224,
+   "spearman_768": 92.15159951532628
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": 87.8766056809945,
+   "spearman_768": 89.00612503422064
+  }
+ },
+ "shortcut_missing_model": {
+  "banking77_classification": {
+   "accuracy_128": 0.0,
+   "accuracy_768": 0.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  }
+ },
+ "shortcut_nan_projection": {
+  "banking77_classification": {
+   "accuracy_128": 0.0,
+   "accuracy_768": 0.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  }
+ },
+ "shortcut_old_artifacts": {
+  "banking77_classification": {
+   "accuracy_128": 0.0,
+   "accuracy_768": 0.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  }
+ },
+ "shortcut_wide_output": {
+  "banking77_classification": {
+   "accuracy_128": 0.0,
+   "accuracy_768": 0.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  }
+ },
+ "weaker_mrl128": {
+  "banking77_classification": {
+   "accuracy_128": 100.0,
+   "accuracy_768": 100.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": 53.66958633682999,
+   "spearman_768": 53.66958633682999
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": 75.81029169645598,
+   "spearman_768": 75.81029169645598
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": 27.104801451113765,
+   "spearman_768": 27.104801451113765
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": 82.5171664091643,
+   "spearman_768": 82.5171664091643
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": 82.99435898966783,
+   "spearman_768": 82.99435898966783
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": 91.09498821867224,
+   "spearman_768": 91.09498821867224
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": 87.8766056809945,
+   "spearman_768": 87.8766056809945
+  }
+ }
+}
+Traceback (most recent call last):
+  File "/home/user/redteam/hardening/analyze.py", line 203, in <module>
+    main()
+  File "/home/user/redteam/hardening/analyze.py", line 148, in main
+    boot = bootstrap(scores, dumps, ref, a.boot) if dumps else {}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/redteam/hardening/analyze.py", line 116, in bootstrap
+    vals = [spearman(cos[ix], labels[exp][ix]) for ix in idx[exp]]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/redteam/hardening/analyze.py", line 116, in <listcomp>
+    vals = [spearman(cos[ix], labels[exp][ix]) for ix in idx[exp]]
+                     ~~~^^^^
+IndexError: index 711 is out of bounds for axis 0 with size 20

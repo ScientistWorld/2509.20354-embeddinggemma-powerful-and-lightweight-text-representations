@@ -701,7 +701,9 @@ def main() -> None:
         return
 
     experiments = load_experiments(a.limit)
-    workdir = Path(tempfile.mkdtemp(prefix="emb_eval_train_"))
+    # Scratch space on the workspace disk, not /tmp: containers may mount a small in-memory /tmp.
+    (HERE / ".work").mkdir(exist_ok=True)
+    workdir = Path(tempfile.mkdtemp(prefix="emb_eval_train_", dir=HERE / ".work"))
     try:
         embedder = Embedder(experiments, workdir)
         for m in methods:

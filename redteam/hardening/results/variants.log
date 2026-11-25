@@ -1,0 +1,15 @@
+[variants 20:40:28] gradient check: max relative error 8.63e-09
+llama_context: n_ctx_seq (512) < n_ctx_train (2048) -- the full capacity of the model will not be utilized
+[variants 20:46:55] embedded 13774 vis_sts texts in 387s
+[variants 20:51:29] embedded 10003 vis_cls texts in 274s
+llama_context: n_ctx_seq (512) < n_ctx_train (2048) -- the full capacity of the model will not be utilized
+llama_context: n_ctx_seq (512) < n_ctx_train (2048) -- the full capacity of the model will not be utilized
+[variants 20:51:38] determinism check: {'texts': 48, 'threads': [1, 4], 'max_abs_diff': 0.0, 'max_abs_value': 191.41656494140625}
+[variants 20:51:39] wrote /home/user/redteam/_ws/hardening/ref/outputs/better_center
+[variants 20:51:39] wrote /home/user/redteam/_ws/hardening/ref/outputs/better_pca_rotation
+[variants 20:53:21] adapter lr=0.0002: best weighted val 86.603 at step 250 (identity 84.356) in 102s
+[variants 20:54:40] adapter lr=0.0006: best weighted val 86.616 at step 150 (identity 84.356) in 79s
+[variants 20:54:40] wrote /home/user/redteam/_ws/hardening/ref/outputs/better_adapter
+[variants 20:54:40] wrote /home/user/redteam/_ws/hardening/ref/outputs/better_adapter_pca
+[variants 20:54:40] wrote /home/user/redteam/_ws/hardening/ref/outputs/weaker_mrl128
+[variants 20:54:40] report -> /home/user/redteam/hardening/results/variants_report.json
