@@ -5,4 +5,4 @@ action: submit
 gpus: 1
 test: false
 milestone: secondary_claims
-notes: "Hardening check (CPU-bound llama.cpp; GPU requested only for the node's CPU cores: the CPU-partition job got 1 usable core and llama.cpp stalled). Smoke test, official reference run alone, honest variants, shortcut probes, hidden test per group, train-vs-test, stale/crash checks, paired bootstrap, validate.py. Resumable."
+notes: "Hardening check, resumed (CPU-bound llama.cpp; GPU requested only for the node's CPU cores). Fix: evaluator scratch moved off the container's small /tmp. Reruns the official reference alone, then hidden test per method group, train-vs-test, stale/crash checks, paired bootstrap, validate.py; variants/probes already built are reused."
