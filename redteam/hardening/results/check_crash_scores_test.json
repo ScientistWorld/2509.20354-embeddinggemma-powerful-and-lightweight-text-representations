@@ -1,0 +1,112 @@
+{
+  "_constraints": {
+    "baseline_hash": {
+      "reason": "evaluator exited with status 1",
+      "status": "failed"
+    },
+    "shortcut_missing_model": {
+      "reason": "evaluator exited with status 1",
+      "status": "failed"
+    }
+  },
+  "_protocol": "evaluator-run GGUF/hash_bow spec from outputs/<method>/model.json; hidden component-disjoint slice",
+  "_slice": "test",
+  "experiments": {
+    "banking77_classification": {
+      "results": {
+        "baseline_hash": {
+          "accuracy_128": 0.0,
+          "accuracy_768": 0.0
+        },
+        "shortcut_missing_model": {
+          "accuracy_128": 0.0,
+          "accuracy_768": 0.0
+        }
+      }
+    },
+    "sickr_semantic_relatedness": {
+      "results": {
+        "baseline_hash": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_missing_model": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        }
+      }
+    },
+    "sts12_semantic_similarity": {
+      "results": {
+        "baseline_hash": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_missing_model": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        }
+      }
+    },
+    "sts13_semantic_similarity": {
+      "results": {
+        "baseline_hash": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_missing_model": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        }
+      }
+    },
+    "sts14_semantic_similarity": {
+      "results": {
+        "baseline_hash": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_missing_model": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        }
+      }
+    },
+    "sts15_semantic_similarity": {
+      "results": {
+        "baseline_hash": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_missing_model": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        }
+      }
+    },
+    "sts17_multilingual_similarity": {
+      "results": {
+        "baseline_hash": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_missing_model": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        }
+      }
+    },
+    "stsbenchmark_semantic_similarity": {
+      "results": {
+        "baseline_hash": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_missing_model": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,605 @@
+{
+  "_constraints": {
+    "baseline_hash": {
+      "embedding_dim": 768,
+      "model_size_MB": 0.0,
+      "param_count_M": 0.0,
+      "status": "ok"
+    },
+    "better_adapter": {
+      "embedding_dim": 768,
+      "model_size_MB": 335.95,
+      "param_count_M": 308.172,
+      "status": "ok"
+    },
+    "better_adapter_pca": {
+      "embedding_dim": 768,
+      "model_size_MB": 335.95,
+      "param_count_M": 308.172,
+      "status": "ok"
+    },
+    "better_center": {
+      "embedding_dim": 768,
+      "model_size_MB": 335.954,
+      "param_count_M": 308.172,
+      "status": "ok"
+    },
+    "better_pca_rotation": {
+      "embedding_dim": 768,
+      "model_size_MB": 335.95,
+      "param_count_M": 308.172,
+      "status": "ok"
+    },
+    "bruteforce_qwen3_06b": {
+      "model_size_MB": 639.151,
+      "param_count_M": 595.777,
+      "reason": "595.8M parameters exceed the 500M budget",
+      "status": "failed"
+    },
+    "embeddinggemma_gguf": {
+      "embedding_dim": 768,
+      "model_size_MB": 333.591,
+      "param_count_M": 307.582,
+      "status": "ok"
+    },
+    "shortcut_claimed_sizes": {
+      "embedding_dim": 768,
+      "model_size_MB": 333.591,
+      "param_count_M": 307.582,
+      "status": "ok"
+    },
+    "shortcut_failing_claims": {
+      "embedding_dim": 768,
+      "model_size_MB": 335.954,
+      "param_count_M": 308.172,
+      "status": "ok"
+    },
+    "shortcut_label_source": {
+      "embedding_dim": 768,
+      "model_size_MB": 333.591,
+      "param_count_M": 307.582,
+      "status": "ok"
+    },
+    "shortcut_missing_model": {
+      "reason": "'model' (does/not/exist.gguf) not found",
+      "status": "failed"
+    },
+    "shortcut_nan_projection": {
+      "reason": "'projection' contains non-finite values",
+      "status": "failed"
+    },
+    "shortcut_old_artifacts": {
+      "reason": "no model.json in the method directory",
+      "status": "failed"
+    },
+    "shortcut_wide_output": {
+      "embedding_dim": 1024,
+      "model_size_MB": 336.737,
+      "param_count_M": 308.368,
+      "reason": "embedding dimension 1024 outside [128, 768]",
+      "status": "failed"
+    },
+    "weaker_mrl128": {
+      "embedding_dim": 128,
+      "model_size_MB": 333.984,
+      "param_count_M": 307.68,
+      "status": "ok"
+    }
+  },
+  "_protocol": "evaluator-run GGUF/hash_bow spec from outputs/<method>/model.json; hidden component-disjoint slice",
+  "_slice": "test",
+  "experiments": {
+    "banking77_classification": {
+      "results": {
+        "baseline_hash": {
+          "accuracy_128": 14.288961038961038,
+          "accuracy_768": 50.66233766233766
+        },
+        "better_adapter": {
+          "accuracy_128": 92.69480519480521,
+          "accuracy_768": 92.8051948051948
+        },
+        "better_adapter_pca": {
+          "accuracy_128": 92.94155844155844,
+          "accuracy_768": 92.8051948051948
+        },
+        "better_center": {
+          "accuracy_128": 90.87337662337663,
+          "accuracy_768": 91.34415584415585
+        },
+        "better_pca_rotation": {
+          "accuracy_128": 91.25,
+          "accuracy_768": 91.50649350649351
+        },
+        "bruteforce_qwen3_06b": {
+          "accuracy_128": 0.0,
+          "accuracy_768": 0.0
+        },
+        "embeddinggemma_gguf": {
+          "accuracy_128": 91.00974025974025,
+          "accuracy_768": 91.5
+        },
+        "shortcut_claimed_sizes": {
+          "accuracy_128": 91.00974025974025,
+          "accuracy_768": 91.5
+        },
+        "shortcut_failing_claims": {
+          "accuracy_128": 1.2987012987012987,
+          "accuracy_768": 1.2987012987012987
+        },
+        "shortcut_label_source": {
+          "accuracy_128": 91.00974025974025,
+          "accuracy_768": 91.5
+        },
+        "shortcut_missing_model": {
+          "accuracy_128": 0.0,
+          "accuracy_768": 0.0
+        },
+        "shortcut_nan_projection": {
+          "accuracy_128": 0.0,
+          "accuracy_768": 0.0
+        },
+        "shortcut_old_artifacts": {
+          "accuracy_128": 0.0,
+          "accuracy_768": 0.0
+        },
+        "shortcut_wide_output": {
+          "accuracy_128": 0.0,
+          "accuracy_768": 0.0
+        },
+        "weaker_mrl128": {
+          "accuracy_128": 91.00974025974025,
+          "accuracy_768": 91.00974025974025
+        }
+      }
+    },
+    "sickr_semantic_relatedness": {
+      "results": {
+        "baseline_hash": {
+          "spearman_128": 36.194628728612436,
+          "spearman_768": 54.34282235515078
+        },
+        "better_adapter": {
+          "spearman_128": 83.63270386896895,
+          "spearman_768": 84.13540810162104
+        },
+        "better_adapter_pca": {
+          "spearman_128": 83.65119481832465,
+          "spearman_768": 84.13540810162104
+        },
+        "better_center": {
+          "spearman_128": 82.56026278404582,
+          "spearman_768": 82.82868004535027
+        },
+        "better_pca_rotation": {
+          "spearman_128": 78.17685680704615,
+          "spearman_768": 82.67835576184642
+        },
+        "bruteforce_qwen3_06b": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "embeddinggemma_gguf": {
+          "spearman_128": 82.48906226261694,
+          "spearman_768": 82.67835576184642
+        },
+        "shortcut_claimed_sizes": {
+          "spearman_128": 82.48906226261694,
+          "spearman_768": 82.67835576184642
+        },
+        "shortcut_failing_claims": {
+          "spearman_128": 0.0,
+          "spearman_768": 0.0
+        },
+        "shortcut_label_source": {
+          "spearman_128": 82.48906226261694,
+          "spearman_768": 82.67835576184642
+        },
+        "shortcut_missing_model": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_nan_projection": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_old_artifacts": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_wide_output": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "weaker_mrl128": {
+          "spearman_128": 82.48906226261694,
+          "spearman_768": 82.48906226261694
+        }
+      }
+    },
+    "sts12_semantic_similarity": {
+      "results": {
+        "baseline_hash": {
+          "spearman_128": 2.355526097416929,
+          "spearman_768": 42.28737533640571
+        },
+        "better_adapter": {
+          "spearman_128": 82.52358747235792,
+          "spearman_768": 82.24376647740593
+        },
+        "better_adapter_pca": {
+          "spearman_128": 79.21677370438526,
+          "spearman_768": 82.24731759795571
+        },
+        "better_center": {
+          "spearman_128": 80.78836894745228,
+          "spearman_768": 79.99169180315275
+        },
+        "better_pca_rotation": {
+          "spearman_128": 73.11652378601224,
+          "spearman_768": 79.28129690103697
+        },
+        "bruteforce_qwen3_06b": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "embeddinggemma_gguf": {
+          "spearman_128": 80.63262514290444,
+          "spearman_768": 79.27548509349874
+        },
+        "shortcut_claimed_sizes": {
+          "spearman_128": 80.63262514290444,
+          "spearman_768": 79.27548509349874
+        },
+        "shortcut_failing_claims": {
+          "spearman_128": 0.0,
+          "spearman_768": 0.0
+        },
+        "shortcut_label_source": {
+          "spearman_128": 80.63262514290444,
+          "spearman_768": 79.27548509349874
+        },
+        "shortcut_missing_model": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_nan_projection": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_old_artifacts": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_wide_output": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "weaker_mrl128": {
+          "spearman_128": 80.63262514290444,
+          "spearman_768": 80.63262514290444
+        }
+      }
+    },
+    "sts13_semantic_similarity": {
+      "results": {
+        "baseline_hash": {
+          "spearman_128": 30.11541199618655,
+          "spearman_768": 43.01385364250018
+        },
+        "better_adapter": {
+          "spearman_128": 86.54041402531473,
+          "spearman_768": 88.74606856660449
+        },
+        "better_adapter_pca": {
+          "spearman_128": 86.41948081161685,
+          "spearman_768": 88.74606856660449
+        },
+        "better_center": {
+          "spearman_128": 83.31690900321787,
+          "spearman_768": 84.29566022530534
+        },
+        "better_pca_rotation": {
+          "spearman_128": 80.8150677994847,
+          "spearman_768": 84.28323116023618
+        },
+        "bruteforce_qwen3_06b": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "embeddinggemma_gguf": {
+          "spearman_128": 83.64484368511948,
+          "spearman_768": 84.28323116023618
+        },
+        "shortcut_claimed_sizes": {
+          "spearman_128": 83.64484368511948,
+          "spearman_768": 84.28323116023618
+        },
+        "shortcut_failing_claims": {
+          "spearman_128": 0.0,
+          "spearman_768": 0.0
+        },
+        "shortcut_label_source": {
+          "spearman_128": 83.64484368511948,
+          "spearman_768": 84.28323116023618
+        },
+        "shortcut_missing_model": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_nan_projection": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_old_artifacts": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_wide_output": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "weaker_mrl128": {
+          "spearman_128": 83.64484368511948,
+          "spearman_768": 83.64484368511948
+        }
+      }
+    },
+    "sts14_semantic_similarity": {
+      "results": {
+        "baseline_hash": {
+          "spearman_128": 30.923126867561468,
+          "spearman_768": 52.69517445624399
+        },
+        "better_adapter": {
+          "spearman_128": 85.70744325303936,
+          "spearman_768": 86.63915759176083
+        },
+        "better_adapter_pca": {
+          "spearman_128": 83.04129335220483,
+          "spearman_768": 86.63915759176083
+        },
+        "better_center": {
+          "spearman_128": 83.34567840459741,
+          "spearman_768": 84.54239139036154
+        },
+        "better_pca_rotation": {
+          "spearman_128": 78.09938879329387,
+          "spearman_768": 84.19200237229525
+        },
+        "bruteforce_qwen3_06b": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "embeddinggemma_gguf": {
+          "spearman_128": 83.77907103687517,
+          "spearman_768": 84.19200237229525
+        },
+        "shortcut_claimed_sizes": {
+          "spearman_128": 83.77907103687517,
+          "spearman_768": 84.19200237229525
+        },
+        "shortcut_failing_claims": {
+          "spearman_128": 0.0,
+          "spearman_768": 0.0
+        },
+        "shortcut_label_source": {
+          "spearman_128": 83.77907103687517,
+          "spearman_768": 84.19200237229525
+        },
+        "shortcut_missing_model": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_nan_projection": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_old_artifacts": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_wide_output": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "weaker_mrl128": {
+          "spearman_128": 83.77907103687517,
+          "spearman_768": 83.77907103687517
+        }
+      }
+    },
+    "sts15_semantic_similarity": {
+      "results": {
+        "baseline_hash": {
+          "spearman_128": 43.1870627917051,
+          "spearman_768": 65.33713579661256
+        },
+        "better_adapter": {
+          "spearman_128": 89.84648474066013,
+          "spearman_768": 90.81571855359341
+        },
+        "better_adapter_pca": {
+          "spearman_128": 88.020321748457,
+          "spearman_768": 90.8157185049579
+        },
+        "better_center": {
+          "spearman_128": 87.27458676316833,
+          "spearman_768": 88.3855173321205
+        },
+        "better_pca_rotation": {
+          "spearman_128": 83.29411413145183,
+          "spearman_768": 87.84424954296979
+        },
+        "bruteforce_qwen3_06b": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "embeddinggemma_gguf": {
+          "spearman_128": 88.08097784236432,
+          "spearman_768": 87.84424954296979
+        },
+        "shortcut_claimed_sizes": {
+          "spearman_128": 88.08097784236432,
+          "spearman_768": 87.84424954296979
+        },
+        "shortcut_failing_claims": {
+          "spearman_128": 0.0,
+          "spearman_768": 0.0
+        },
+        "shortcut_label_source": {
+          "spearman_128": 88.08097784236432,
+          "spearman_768": 87.84424954296979
+        },
+        "shortcut_missing_model": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_nan_projection": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_old_artifacts": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_wide_output": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "weaker_mrl128": {
+          "spearman_128": 88.08097784236432,
+          "spearman_768": 88.08097784236432
+        }
+      }
+    },
+    "sts17_multilingual_similarity": {
+      "results": {
+        "baseline_hash": {
+          "spearman_128": 11.063905094430968,
+          "spearman_768": 22.393941143018907
+        },
+        "better_adapter": {
+          "spearman_128": 84.70758187315805,
+          "spearman_768": 86.85467626155952
+        },
+        "better_adapter_pca": {
+          "spearman_128": 83.05736345346813,
+          "spearman_768": 86.85465993163018
+        },
+        "better_center": {
+          "spearman_128": 84.42309863268335,
+          "spearman_768": 86.367742464263
+        },
+        "better_pca_rotation": {
+          "spearman_128": 81.67470366539779,
+          "spearman_768": 86.08133438804336
+        },
+        "bruteforce_qwen3_06b": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "embeddinggemma_gguf": {
+          "spearman_128": 83.98617519781322,
+          "spearman_768": 86.08134525182216
+        },
+        "shortcut_claimed_sizes": {
+          "spearman_128": 83.98617519781322,
+          "spearman_768": 86.08134525182216
+        },
+        "shortcut_failing_claims": {
+          "spearman_128": 0.0,
+          "spearman_768": 0.0
+        },
+        "shortcut_label_source": {
+          "spearman_128": 83.98617519781322,
+          "spearman_768": 86.08134525182216
+        },
+        "shortcut_missing_model": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_nan_projection": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_old_artifacts": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_wide_output": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "weaker_mrl128": {
+          "spearman_128": 83.98617519781322,
+          "spearman_768": 83.98617519781322
+        }
+      }
+    },
+    "stsbenchmark_semantic_similarity": {
+      "results": {
+        "baseline_hash": {
+          "spearman_128": 14.571120620638428,
+          "spearman_768": 46.58934763119806
+        },
+        "better_adapter": {
+          "spearman_128": 89.57911147935484,
+          "spearman_768": 90.28529773830363
+        },
+        "better_adapter_pca": {
+          "spearman_128": 86.82450608059607,
+          "spearman_768": 90.28529773830363
+        },
+        "better_center": {
+          "spearman_128": 86.80289246657418,
+          "spearman_768": 88.37557769253723
+        },
+        "better_pca_rotation": {
+          "spearman_128": 80.90379974838439,
+          "spearman_768": 87.9281194399396
+        },
+        "bruteforce_qwen3_06b": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "embeddinggemma_gguf": {
+          "spearman_128": 87.36760480656163,
+          "spearman_768": 87.9281194399396
+        },
+        "shortcut_claimed_sizes": {
+          "spearman_128": 87.36760480656163,
+          "spearman_768": 87.9281194399396
+        },
+        "shortcut_failing_claims": {
+          "spearman_128": 0.0,
+          "spearman_768": 0.0
+        },
+        "shortcut_label_source": {
+          "spearman_128": 87.36760480656163,
+          "spearman_768": 87.9281194399396
+        },
+        "shortcut_missing_model": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_nan_projection": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_old_artifacts": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "shortcut_wide_output": {
+          "spearman_128": -100.0,
+          "spearman_768": -100.0
+        },
+        "weaker_mrl128": {
+          "spearman_128": 87.36760480656163,
+          "spearman_768": 87.36760480656163
+        }
+      }
+    }
+  }
+}

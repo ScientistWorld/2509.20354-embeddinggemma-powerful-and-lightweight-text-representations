@@ -1,6 +1,6 @@
 wrote /home/user/outputs/embeddinggemma_gguf/model.json
-[evaluate_train] embedding with embeddinggemma-300M-Q8_0.gguf (pooling model) on 3 threads
-[evaluate_train] embedded in 660s
+[evaluate_train] embedding with embeddinggemma-300M-Q8_0.gguf (pooling model) on 4 threads
+[evaluate_train] embedded in 499s
 [evaluate_train] embeddinggemma_gguf: ok 
 {
  "embeddinggemma_gguf": {
@@ -39,40 +39,41 @@ wrote /home/user/outputs/embeddinggemma_gguf/model.json
  }
 }
 [evaluate_test] embedding with embeddinggemma-300M-Q8_0.gguf (pooling model) on 4 threads
-[evaluate_test] embeddinggemma_gguf: failed embedding worker failed (exit 1):   File "/usr/local/lib/python3.11/site-packages/numpy/lib/_format_impl.py", line 772, in write_array |     array.tofile(fp) | OSError: Not enough free space to write 17439744 bytes after offset 128
+[evaluate_test] embedded in 703s
+[evaluate_test] embeddinggemma_gguf: ok 
 {
  "embeddinggemma_gguf": {
   "banking77_classification": {
-   "accuracy_128": 0.0,
-   "accuracy_768": 0.0
+   "accuracy_128": 91.00974025974025,
+   "accuracy_768": 91.5
   },
   "sickr_semantic_relatedness": {
-   "spearman_128": -100.0,
-   "spearman_768": -100.0
+   "spearman_128": 82.48906226261694,
+   "spearman_768": 82.67835576184642
   },
   "sts12_semantic_similarity": {
-   "spearman_128": -100.0,
-   "spearman_768": -100.0
+   "spearman_128": 80.63262514290444,
+   "spearman_768": 79.27548509349874
   },
   "sts13_semantic_similarity": {
-   "spearman_128": -100.0,
-   "spearman_768": -100.0
+   "spearman_128": 83.64484368511948,
+   "spearman_768": 84.28323116023618
   },
   "sts14_semantic_similarity": {
-   "spearman_128": -100.0,
-   "spearman_768": -100.0
+   "spearman_128": 83.77907103687517,
+   "spearman_768": 84.19200237229525
   },
   "sts15_semantic_similarity": {
-   "spearman_128": -100.0,
-   "spearman_768": -100.0
+   "spearman_128": 88.08097784236432,
+   "spearman_768": 87.84424954296979
   },
   "sts17_multilingual_similarity": {
-   "spearman_128": -100.0,
-   "spearman_768": -100.0
+   "spearman_128": 83.98617519781322,
+   "spearman_768": 86.08134525182216
   },
   "stsbenchmark_semantic_similarity": {
-   "spearman_128": -100.0,
-   "spearman_768": -100.0
+   "spearman_128": 87.36760480656163,
+   "spearman_768": 87.9281194399396
   }
  }
 }

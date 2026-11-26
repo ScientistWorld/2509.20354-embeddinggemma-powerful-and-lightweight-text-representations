@@ -1,0 +1,18 @@
+Traceback (most recent call last):
+  File "/home/user/redteam/_ws/hardening/ws_crash/eval/test/evaluate_test.py", line 731, in <module>
+    main()
+  File "/home/user/redteam/_ws/hardening/ws_crash/eval/test/evaluate_test.py", line 699, in main
+    experiments = load_experiments(a.limit)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/redteam/_ws/hardening/ws_crash/eval/test/evaluate_test.py", line 102, in load_experiments
+    rows = read_jsonl(DATA / spec["file"])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/redteam/_ws/hardening/ws_crash/eval/test/evaluate_test.py", line 93, in read_jsonl
+    with path.open("r", encoding="utf-8") as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/pathlib.py", line 1044, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/user/redteam/_ws/hardening/ws_crash/eval/test/data/sts/sts13.jsonl'
+eval/test/evaluate_test.py exited with status 1; scoring every method as failed
+exit 0

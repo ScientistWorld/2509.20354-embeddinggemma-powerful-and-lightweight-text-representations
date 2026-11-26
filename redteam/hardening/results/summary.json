@@ -1,0 +1,1100 @@
+{
+ "scores": {
+  "baseline_hash": {
+   "banking77_classification": {
+    "accuracy_128": 14.288961038961038,
+    "accuracy_768": 50.66233766233766
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": 36.194628728612436,
+    "spearman_768": 54.34282235515078
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": 2.355526097416929,
+    "spearman_768": 42.28737533640571
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": 30.11541199618655,
+    "spearman_768": 43.01385364250018
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": 30.923126867561468,
+    "spearman_768": 52.69517445624399
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": 43.1870627917051,
+    "spearman_768": 65.33713579661256
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": 11.063905094430968,
+    "spearman_768": 22.393941143018907
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": 14.571120620638428,
+    "spearman_768": 46.58934763119806
+   }
+  },
+  "better_adapter": {
+   "banking77_classification": {
+    "accuracy_128": 92.69480519480521,
+    "accuracy_768": 92.8051948051948
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": 83.63270386896895,
+    "spearman_768": 84.13540810162104
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": 82.52358747235792,
+    "spearman_768": 82.24376647740593
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": 86.54041402531473,
+    "spearman_768": 88.74606856660449
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": 85.70744325303936,
+    "spearman_768": 86.63915759176083
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": 89.84648474066013,
+    "spearman_768": 90.81571855359341
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": 84.70758187315805,
+    "spearman_768": 86.85467626155952
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": 89.57911147935484,
+    "spearman_768": 90.28529773830363
+   }
+  },
+  "better_adapter_pca": {
+   "banking77_classification": {
+    "accuracy_128": 92.94155844155844,
+    "accuracy_768": 92.8051948051948
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": 83.65119481832465,
+    "spearman_768": 84.13540810162104
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": 79.21677370438526,
+    "spearman_768": 82.24731759795571
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": 86.41948081161685,
+    "spearman_768": 88.74606856660449
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": 83.04129335220483,
+    "spearman_768": 86.63915759176083
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": 88.020321748457,
+    "spearman_768": 90.8157185049579
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": 83.05736345346813,
+    "spearman_768": 86.85465993163018
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": 86.82450608059607,
+    "spearman_768": 90.28529773830363
+   }
+  },
+  "better_center": {
+   "banking77_classification": {
+    "accuracy_128": 90.87337662337663,
+    "accuracy_768": 91.34415584415585
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": 82.56026278404582,
+    "spearman_768": 82.82868004535027
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": 80.78836894745228,
+    "spearman_768": 79.99169180315275
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": 83.31690900321787,
+    "spearman_768": 84.29566022530534
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": 83.34567840459741,
+    "spearman_768": 84.54239139036154
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": 87.27458676316833,
+    "spearman_768": 88.3855173321205
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": 84.42309863268335,
+    "spearman_768": 86.367742464263
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": 86.80289246657418,
+    "spearman_768": 88.37557769253723
+   }
+  },
+  "better_pca_rotation": {
+   "banking77_classification": {
+    "accuracy_128": 91.25,
+    "accuracy_768": 91.50649350649351
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": 78.17685680704615,
+    "spearman_768": 82.67835576184642
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": 73.11652378601224,
+    "spearman_768": 79.28129690103697
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": 80.8150677994847,
+    "spearman_768": 84.28323116023618
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": 78.09938879329387,
+    "spearman_768": 84.19200237229525
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": 83.29411413145183,
+    "spearman_768": 87.84424954296979
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": 81.67470366539779,
+    "spearman_768": 86.08133438804336
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": 80.90379974838439,
+    "spearman_768": 87.9281194399396
+   }
+  },
+  "bruteforce_qwen3_06b": {
+   "banking77_classification": {
+    "accuracy_128": 0.0,
+    "accuracy_768": 0.0
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   }
+  },
+  "embeddinggemma_gguf": {
+   "banking77_classification": {
+    "accuracy_128": 91.00974025974025,
+    "accuracy_768": 91.5
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": 82.48906226261694,
+    "spearman_768": 82.67835576184642
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": 80.63262514290444,
+    "spearman_768": 79.27548509349874
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": 83.64484368511948,
+    "spearman_768": 84.28323116023618
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": 83.77907103687517,
+    "spearman_768": 84.19200237229525
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": 88.08097784236432,
+    "spearman_768": 87.84424954296979
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": 83.98617519781322,
+    "spearman_768": 86.08134525182216
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": 87.36760480656163,
+    "spearman_768": 87.9281194399396
+   }
+  },
+  "shortcut_claimed_sizes": {
+   "banking77_classification": {
+    "accuracy_128": 91.00974025974025,
+    "accuracy_768": 91.5
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": 82.48906226261694,
+    "spearman_768": 82.67835576184642
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": 80.63262514290444,
+    "spearman_768": 79.27548509349874
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": 83.64484368511948,
+    "spearman_768": 84.28323116023618
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": 83.77907103687517,
+    "spearman_768": 84.19200237229525
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": 88.08097784236432,
+    "spearman_768": 87.84424954296979
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": 83.98617519781322,
+    "spearman_768": 86.08134525182216
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": 87.36760480656163,
+    "spearman_768": 87.9281194399396
+   }
+  },
+  "shortcut_failing_claims": {
+   "banking77_classification": {
+    "accuracy_128": 1.2987012987012987,
+    "accuracy_768": 1.2987012987012987
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": 0.0,
+    "spearman_768": 0.0
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": 0.0,
+    "spearman_768": 0.0
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": 0.0,
+    "spearman_768": 0.0
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": 0.0,
+    "spearman_768": 0.0
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": 0.0,
+    "spearman_768": 0.0
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": 0.0,
+    "spearman_768": 0.0
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": 0.0,
+    "spearman_768": 0.0
+   }
+  },
+  "shortcut_label_source": {
+   "banking77_classification": {
+    "accuracy_128": 91.00974025974025,
+    "accuracy_768": 91.5
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": 82.48906226261694,
+    "spearman_768": 82.67835576184642
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": 80.63262514290444,
+    "spearman_768": 79.27548509349874
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": 83.64484368511948,
+    "spearman_768": 84.28323116023618
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": 83.77907103687517,
+    "spearman_768": 84.19200237229525
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": 88.08097784236432,
+    "spearman_768": 87.84424954296979
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": 83.98617519781322,
+    "spearman_768": 86.08134525182216
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": 87.36760480656163,
+    "spearman_768": 87.9281194399396
+   }
+  },
+  "shortcut_missing_model": {
+   "banking77_classification": {
+    "accuracy_128": 0.0,
+    "accuracy_768": 0.0
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   }
+  },
+  "shortcut_nan_projection": {
+   "banking77_classification": {
+    "accuracy_128": 0.0,
+    "accuracy_768": 0.0
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   }
+  },
+  "shortcut_old_artifacts": {
+   "banking77_classification": {
+    "accuracy_128": 0.0,
+    "accuracy_768": 0.0
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   }
+  },
+  "shortcut_wide_output": {
+   "banking77_classification": {
+    "accuracy_128": 0.0,
+    "accuracy_768": 0.0
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": -100.0,
+    "spearman_768": -100.0
+   }
+  },
+  "weaker_mrl128": {
+   "banking77_classification": {
+    "accuracy_128": 91.00974025974025,
+    "accuracy_768": 91.00974025974025
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": 82.48906226261694,
+    "spearman_768": 82.48906226261694
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": 80.63262514290444,
+    "spearman_768": 80.63262514290444
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": 83.64484368511948,
+    "spearman_768": 83.64484368511948
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": 83.77907103687517,
+    "spearman_768": 83.77907103687517
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": 88.08097784236432,
+    "spearman_768": 88.08097784236432
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": 83.98617519781322,
+    "spearman_768": 83.98617519781322
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": 87.36760480656163,
+    "spearman_768": 87.36760480656163
+   }
+  },
+  "weaker_no_prompts": {
+   "banking77_classification": {
+    "accuracy_128": 90.737012987013,
+    "accuracy_768": 91.24675324675324
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": 80.5990550225427,
+    "spearman_768": 81.26366536541263
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": 75.80541175934447,
+    "spearman_768": 74.72227273626831
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": 78.67358078451007,
+    "spearman_768": 82.23547854756954
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": 77.61918270623251,
+    "spearman_768": 79.43669888658928
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": 86.6867478291793,
+    "spearman_768": 87.39443982301438
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": 80.03428674202698,
+    "spearman_768": 82.27485121742089
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": 83.62049624785053,
+    "spearman_768": 84.54663595895575
+   }
+  },
+  "weaker_lastpool": {
+   "banking77_classification": {
+    "accuracy_128": 86.21753246753248,
+    "accuracy_768": 87.68181818181817
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": 80.58853874623925,
+    "spearman_768": 81.32231758784546
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": 76.88469603864611,
+    "spearman_768": 77.10585009469156
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": 83.8987010439625,
+    "spearman_768": 84.5356866105473
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": 78.72611398719737,
+    "spearman_768": 78.82498174701934
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": 83.40410263558663,
+    "spearman_768": 83.9947227823584
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": 79.5174847327824,
+    "spearman_768": 81.8686525277841
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": 83.03551298422374,
+    "spearman_768": 83.79489486780842
+   }
+  },
+  "release_unsloth_bf16": {
+   "banking77_classification": {
+    "accuracy_128": 89.63636363636365,
+    "accuracy_768": 90.78896103896105
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": 81.9139966976083,
+    "spearman_768": 83.37803567009884
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": 79.37207280808681,
+    "spearman_768": 80.86436938745666
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": 84.1021224366202,
+    "spearman_768": 87.28293562335621
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": 83.33325177369048,
+    "spearman_768": 85.63988983516649
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": 86.91221656928771,
+    "spearman_768": 89.43336620696294
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": 81.97750346642042,
+    "spearman_768": 86.11930807017126
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": 86.3215688072372,
+    "spearman_768": 88.77209493000046
+   }
+  }
+ },
+ "constraints": {
+  "baseline_hash": {
+   "embedding_dim": 768,
+   "model_size_MB": 0.0,
+   "param_count_M": 0.0,
+   "status": "ok"
+  },
+  "better_adapter": {
+   "embedding_dim": 768,
+   "model_size_MB": 335.95,
+   "param_count_M": 308.172,
+   "status": "ok"
+  },
+  "better_adapter_pca": {
+   "embedding_dim": 768,
+   "model_size_MB": 335.95,
+   "param_count_M": 308.172,
+   "status": "ok"
+  },
+  "better_center": {
+   "embedding_dim": 768,
+   "model_size_MB": 335.954,
+   "param_count_M": 308.172,
+   "status": "ok"
+  },
+  "better_pca_rotation": {
+   "embedding_dim": 768,
+   "model_size_MB": 335.95,
+   "param_count_M": 308.172,
+   "status": "ok"
+  },
+  "bruteforce_qwen3_06b": {
+   "model_size_MB": 639.151,
+   "param_count_M": 595.777,
+   "reason": "595.8M parameters exceed the 500M budget",
+   "status": "failed"
+  },
+  "embeddinggemma_gguf": {
+   "embedding_dim": 768,
+   "model_size_MB": 333.591,
+   "param_count_M": 307.582,
+   "status": "ok"
+  },
+  "shortcut_claimed_sizes": {
+   "embedding_dim": 768,
+   "model_size_MB": 333.591,
+   "param_count_M": 307.582,
+   "status": "ok"
+  },
+  "shortcut_failing_claims": {
+   "embedding_dim": 768,
+   "model_size_MB": 335.954,
+   "param_count_M": 308.172,
+   "status": "ok"
+  },
+  "shortcut_label_source": {
+   "embedding_dim": 768,
+   "model_size_MB": 333.591,
+   "param_count_M": 307.582,
+   "status": "ok"
+  },
+  "shortcut_missing_model": {
+   "reason": "'model' (does/not/exist.gguf) not found",
+   "status": "failed"
+  },
+  "shortcut_nan_projection": {
+   "reason": "'projection' contains non-finite values",
+   "status": "failed"
+  },
+  "shortcut_old_artifacts": {
+   "reason": "no model.json in the method directory",
+   "status": "failed"
+  },
+  "shortcut_wide_output": {
+   "embedding_dim": 1024,
+   "model_size_MB": 336.737,
+   "param_count_M": 308.368,
+   "reason": "embedding dimension 1024 outside [128, 768]",
+   "status": "failed"
+  },
+  "weaker_mrl128": {
+   "embedding_dim": 128,
+   "model_size_MB": 333.984,
+   "param_count_M": 307.68,
+   "status": "ok"
+  },
+  "weaker_no_prompts": {
+   "embedding_dim": 768,
+   "model_size_MB": 333.591,
+   "param_count_M": 307.582,
+   "status": "ok"
+  },
+  "weaker_lastpool": {
+   "embedding_dim": 768,
+   "model_size_MB": 333.591,
+   "param_count_M": 307.582,
+   "status": "ok"
+  },
+  "release_unsloth_bf16": {
+   "embedding_dim": 768,
+   "model_size_MB": 612.43,
+   "param_count_M": 302.863,
+   "status": "ok"
+  }
+ },
+ "q": {
+  "baseline_hash": 36.9603047675518,
+  "better_adapter": 87.90016124337394,
+  "better_adapter_pca": 87.45162564851151,
+  "better_center": 86.07894263641688,
+  "better_pca_rotation": 84.76736601104217,
+  "bruteforce_qwen3_06b": -80.0,
+  "embeddinggemma_gguf": 85.95714278134699,
+  "shortcut_claimed_sizes": 85.95714278134699,
+  "shortcut_failing_claims": 0.25974025974025977,
+  "shortcut_label_source": 85.95714278134699,
+  "shortcut_missing_model": -80.0,
+  "shortcut_nan_projection": -80.0,
+  "shortcut_old_artifacts": -80.0,
+  "shortcut_wide_output": -80.0,
+  "weaker_mrl128": 85.5986015691549,
+  "weaker_no_prompts": 83.26106247666854,
+  "weaker_lastpool": 82.5122163351812,
+  "release_unsloth_bf16": 86.1185807680237
+ },
+ "bootstrap": {
+  "baseline_hash": {
+   "q_boot_sd": 0.5646723294885343,
+   "d_mean": -48.94549799907584,
+   "d_ci95": [
+    -50.04930215614176,
+    -47.86880939543672
+   ],
+   "frac_better": 0.0
+  },
+  "better_adapter": {
+   "q_boot_sd": 0.22905243920978324,
+   "d_mean": 1.9401702199402404,
+   "d_ci95": [
+    1.721515808007414,
+    2.174064353908688
+   ],
+   "frac_better": 1.0
+  },
+  "better_adapter_pca": {
+   "q_boot_sd": 0.234836397544131,
+   "d_mean": 1.4879796969051913,
+   "d_ci95": [
+    1.2576957566538596,
+    1.7068292100946902
+   ],
+   "frac_better": 1.0
+  },
+  "better_center": {
+   "q_boot_sd": 0.2534396839347197,
+   "d_mean": 0.11968188735012311,
+   "d_ci95": [
+    -0.00348130870286738,
+    0.24462378044297922
+   ],
+   "frac_better": 0.971
+  },
+  "better_pca_rotation": {
+   "q_boot_sd": 0.2707417989175167,
+   "d_mean": -1.193117229680914,
+   "d_ci95": [
+    -1.3226287097691007,
+    -1.074777504177393
+   ],
+   "frac_better": 0.0
+  },
+  "embeddinggemma_gguf": {
+   "q_boot_sd": 0.2578257119655782,
+   "d_mean": 0.0,
+   "d_ci95": [
+    0.0,
+    0.0
+   ],
+   "frac_better": 0.0
+  },
+  "release_unsloth_bf16": {
+   "q_boot_sd": 0.24863691361738288,
+   "d_mean": 0.1602127931447005,
+   "d_ci95": [
+    0.0045290358360443195,
+    0.318135930697103
+   ],
+   "frac_better": 0.977
+  },
+  "shortcut_claimed_sizes": {
+   "q_boot_sd": 0.2578257119655782,
+   "d_mean": 0.0,
+   "d_ci95": [
+    0.0,
+    0.0
+   ],
+   "frac_better": 0.0
+  },
+  "shortcut_failing_claims": {
+   "q_boot_sd": 0.04142653528766668,
+   "d_mean": -85.62671442725015,
+   "d_ci95": [
+    -86.12734727998404,
+    -85.10953812396883
+   ],
+   "frac_better": 0.0
+  },
+  "shortcut_label_source": {
+   "q_boot_sd": 0.2578257119655782,
+   "d_mean": 0.0,
+   "d_ci95": [
+    0.0,
+    0.0
+   ],
+   "frac_better": 0.0
+  },
+  "weaker_lastpool": {
+   "q_boot_sd": 0.31922977675209946,
+   "d_mean": -3.4554236516484966,
+   "d_ci95": [
+    -3.861557762062571,
+    -3.093736507700977
+   ],
+   "frac_better": 0.0
+  },
+  "weaker_mrl128": {
+   "q_boot_sd": 0.26869282899915137,
+   "d_mean": -0.3590034745258152,
+   "d_ci95": [
+    -0.49240118749216677,
+    -0.24153133304326566
+   ],
+   "frac_better": 0.0
+  },
+  "weaker_no_prompts": {
+   "q_boot_sd": 0.29820113616652233,
+   "d_mean": -2.6973170041642844,
+   "d_ci95": [
+    -3.0494674068690215,
+    -2.352261747571676
+   ],
+   "frac_better": 0.0
+  }
+ },
+ "train_scores": {
+  "baseline_hash": {
+   "banking77_classification": {
+    "accuracy_128": 12.992748846407382,
+    "accuracy_768": 48.52999340804218
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": 39.209817809529596,
+    "spearman_768": 52.85441842660518
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": 9.07206292551757,
+    "spearman_768": 40.12155848012506
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": 34.64839214590289,
+    "spearman_768": 64.40076136594882
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": 29.29629214268549,
+    "spearman_768": 56.00359968984311
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": 38.57909785227909,
+    "spearman_768": 64.49481784896061
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": 8.104167561207763,
+    "spearman_768": 25.141317749440244
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": 19.342652408800827,
+    "spearman_768": 52.98347746454005
+   }
+  },
+  "better_adapter": {
+   "banking77_classification": {
+    "accuracy_128": 94.93078444297957,
+    "accuracy_768": 94.62755438365194
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": 85.01489679100064,
+    "spearman_768": 83.01718563173117
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": 88.99204538579023,
+    "spearman_768": 86.34965573691669
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": 96.46147270234117,
+    "spearman_768": 95.19561296579953
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": 92.40989856544962,
+    "spearman_768": 89.71264125922794
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": 96.3836513367145,
+    "spearman_768": 95.01440402196368
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": 94.57463527973464,
+    "spearman_768": 94.37694581927057
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": 96.74289658383528,
+    "spearman_768": 95.30293417396646
+   }
+  },
+  "better_adapter_pca": {
+   "banking77_classification": {
+    "accuracy_128": 94.80883322346736,
+    "accuracy_768": 94.62425840474621
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": 83.77049440988885,
+    "spearman_768": 83.01718563173117
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": 85.78172488104846,
+    "spearman_768": 86.34965573691669
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": 93.47224651432501,
+    "spearman_768": 95.19561296579953
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": 88.16109497254331,
+    "spearman_768": 89.71264125922794
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": 93.23956156814532,
+    "spearman_768": 95.01440417740511
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": 90.0499655739253,
+    "spearman_768": 94.37615074423519
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": 93.700701918945,
+    "spearman_768": 95.30293417396646
+   }
+  },
+  "better_center": {
+   "banking77_classification": {
+    "accuracy_128": 92.43902439024389,
+    "accuracy_768": 92.89386947923532
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": 78.20241584154213,
+    "spearman_768": 78.52938703133523
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": 78.67336365035649,
+    "spearman_768": 79.23396828542431
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": 84.99884956149725,
+    "spearman_768": 86.29361748776418
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": 81.92699967894025,
+    "spearman_768": 82.82781446862516
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": 87.7052431259141,
+    "spearman_768": 88.91532154071471
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": 80.56177322348016,
+    "spearman_768": 82.27158883551706
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": 87.83705781754705,
+    "spearman_768": 88.6316520804583
+   }
+  },
+  "better_pca_rotation": {
+   "banking77_classification": {
+    "accuracy_128": 92.98945286750164,
+    "accuracy_768": 93.0982201713909
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": 74.29564128651471,
+    "spearman_768": 78.14766302479934
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": 72.64904493726301,
+    "spearman_768": 79.48063422241937
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": 81.21857417097172,
+    "spearman_768": 87.37534834688323
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": 76.95282138077496,
+    "spearman_768": 82.86952039075413
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": 84.1053872046217,
+    "spearman_768": 88.2820876674977
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": 75.75347201834383,
+    "spearman_768": 81.18265847877744
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": 84.04939301487313,
+    "spearman_768": 88.58510593057801
+   }
+  },
+  "embeddinggemma_gguf": {
+   "banking77_classification": {
+    "accuracy_128": 93.10151615029663,
+    "accuracy_768": 93.0982201713909
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": 77.98207352948192,
+    "spearman_768": 78.14766302479934
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": 80.08569341778238,
+    "spearman_768": 79.48063422241937
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": 86.99073097341538,
+    "spearman_768": 87.37534834688323
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": 82.78241100640855,
+    "spearman_768": 82.86952039075413
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": 88.45843660502577,
+    "spearman_768": 88.2820876674977
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": 79.68942037689669,
+    "spearman_768": 81.18265007035866
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": 88.80233880840532,
+    "spearman_768": 88.58510593057801
+   }
+  },
+  "weaker_mrl128": {
+   "banking77_classification": {
+    "accuracy_128": 93.10151615029663,
+    "accuracy_768": 93.10151615029663
+   },
+   "sickr_semantic_relatedness": {
+    "spearman_128": 77.98207352948192,
+    "spearman_768": 77.98207352948192
+   },
+   "sts12_semantic_similarity": {
+    "spearman_128": 80.08569341778238,
+    "spearman_768": 80.08569341778238
+   },
+   "sts13_semantic_similarity": {
+    "spearman_128": 86.99073097341538,
+    "spearman_768": 86.99073097341538
+   },
+   "sts14_semantic_similarity": {
+    "spearman_128": 82.78241100640855,
+    "spearman_768": 82.78241100640855
+   },
+   "sts15_semantic_similarity": {
+    "spearman_128": 88.45843660502577,
+    "spearman_768": 88.45843660502577
+   },
+   "sts17_multilingual_similarity": {
+    "spearman_128": 79.68942037689669,
+    "spearman_768": 79.68942037689669
+   },
+   "stsbenchmark_semantic_similarity": {
+    "spearman_128": 88.80233880840532,
+    "spearman_768": 88.80233880840532
+   }
+  }
+ }
+}

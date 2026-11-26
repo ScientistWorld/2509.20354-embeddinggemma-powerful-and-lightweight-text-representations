@@ -1,0 +1,78 @@
+{
+  "_constraints": {
+    "embeddinggemma_gguf": {
+      "embedding_dim": 768,
+      "model_size_MB": 333.591,
+      "param_count_M": 307.582,
+      "status": "ok"
+    }
+  },
+  "_protocol": "evaluator-run GGUF/hash_bow spec from outputs/<method>/model.json; visible development slice",
+  "_slice": "train",
+  "experiments": {
+    "banking77_classification": {
+      "results": {
+        "embeddinggemma_gguf": {
+          "accuracy_128": 93.10151615029663,
+          "accuracy_768": 93.0982201713909
+        }
+      }
+    },
+    "sickr_semantic_relatedness": {
+      "results": {
+        "embeddinggemma_gguf": {
+          "spearman_128": 77.98207352948192,
+          "spearman_768": 78.14766302479934
+        }
+      }
+    },
+    "sts12_semantic_similarity": {
+      "results": {
+        "embeddinggemma_gguf": {
+          "spearman_128": 80.08569341778238,
+          "spearman_768": 79.48063422241937
+        }
+      }
+    },
+    "sts13_semantic_similarity": {
+      "results": {
+        "embeddinggemma_gguf": {
+          "spearman_128": 86.99073097341538,
+          "spearman_768": 87.37534834688323
+        }
+      }
+    },
+    "sts14_semantic_similarity": {
+      "results": {
+        "embeddinggemma_gguf": {
+          "spearman_128": 82.78241100640855,
+          "spearman_768": 82.86952039075413
+        }
+      }
+    },
+    "sts15_semantic_similarity": {
+      "results": {
+        "embeddinggemma_gguf": {
+          "spearman_128": 88.45843660502577,
+          "spearman_768": 88.2820876674977
+        }
+      }
+    },
+    "sts17_multilingual_similarity": {
+      "results": {
+        "embeddinggemma_gguf": {
+          "spearman_128": 79.68942037689669,
+          "spearman_768": 81.18265007035866
+        }
+      }
+    },
+    "stsbenchmark_semantic_similarity": {
+      "results": {
+        "embeddinggemma_gguf": {
+          "spearman_128": 88.80233880840532,
+          "spearman_768": 88.58510593057801
+        }
+      }
+    }
+  }
+}

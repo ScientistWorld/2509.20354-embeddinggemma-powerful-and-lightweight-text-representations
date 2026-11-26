@@ -1,0 +1,78 @@
+{
+  "_constraints": {
+    "release_unsloth_bf16": {
+      "embedding_dim": 768,
+      "model_size_MB": 612.43,
+      "param_count_M": 302.863,
+      "status": "ok"
+    }
+  },
+  "_protocol": "evaluator-run GGUF/hash_bow spec from outputs/<method>/model.json; hidden component-disjoint slice",
+  "_slice": "test",
+  "experiments": {
+    "banking77_classification": {
+      "results": {
+        "release_unsloth_bf16": {
+          "accuracy_128": 89.63636363636365,
+          "accuracy_768": 90.78896103896105
+        }
+      }
+    },
+    "sickr_semantic_relatedness": {
+      "results": {
+        "release_unsloth_bf16": {
+          "spearman_128": 81.9139966976083,
+          "spearman_768": 83.37803567009884
+        }
+      }
+    },
+    "sts12_semantic_similarity": {
+      "results": {
+        "release_unsloth_bf16": {
+          "spearman_128": 79.37207280808681,
+          "spearman_768": 80.86436938745666
+        }
+      }
+    },
+    "sts13_semantic_similarity": {
+      "results": {
+        "release_unsloth_bf16": {
+          "spearman_128": 84.1021224366202,
+          "spearman_768": 87.28293562335621
+        }
+      }
+    },
+    "sts14_semantic_similarity": {
+      "results": {
+        "release_unsloth_bf16": {
+          "spearman_128": 83.33325177369048,
+          "spearman_768": 85.63988983516649
+        }
+      }
+    },
+    "sts15_semantic_similarity": {
+      "results": {
+        "release_unsloth_bf16": {
+          "spearman_128": 86.91221656928771,
+          "spearman_768": 89.43336620696294
+        }
+      }
+    },
+    "sts17_multilingual_similarity": {
+      "results": {
+        "release_unsloth_bf16": {
+          "spearman_128": 81.97750346642042,
+          "spearman_768": 86.11930807017126
+        }
+      }
+    },
+    "stsbenchmark_semantic_similarity": {
+      "results": {
+        "release_unsloth_bf16": {
+          "spearman_128": 86.3215688072372,
+          "spearman_768": 88.77209493000046
+        }
+      }
+    }
+  }
+}

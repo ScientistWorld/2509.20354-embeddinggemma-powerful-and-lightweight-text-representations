@@ -1,0 +1,39 @@
+[evaluate_test] embedding with embeddinggemma-300M-Q8_0.gguf (pooling model) on 4 threads
+[evaluate_test] embedded in 468s
+[evaluate_test] weaker_no_prompts: ok 
+{
+ "weaker_no_prompts": {
+  "banking77_classification": {
+   "accuracy_128": 90.737012987013,
+   "accuracy_768": 91.24675324675324
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": 80.5990550225427,
+   "spearman_768": 81.26366536541263
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": 75.80541175934447,
+   "spearman_768": 74.72227273626831
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": 78.67358078451007,
+   "spearman_768": 82.23547854756954
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": 77.61918270623251,
+   "spearman_768": 79.43669888658928
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": 86.6867478291793,
+   "spearman_768": 87.39443982301438
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": 80.03428674202698,
+   "spearman_768": 82.27485121742089
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": 83.62049624785053,
+   "spearman_768": 84.54663595895575
+  }
+ }
+}

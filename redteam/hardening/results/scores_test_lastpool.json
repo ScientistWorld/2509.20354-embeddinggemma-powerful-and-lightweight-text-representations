@@ -1,0 +1,78 @@
+{
+  "_constraints": {
+    "weaker_lastpool": {
+      "embedding_dim": 768,
+      "model_size_MB": 333.591,
+      "param_count_M": 307.582,
+      "status": "ok"
+    }
+  },
+  "_protocol": "evaluator-run GGUF/hash_bow spec from outputs/<method>/model.json; hidden component-disjoint slice",
+  "_slice": "test",
+  "experiments": {
+    "banking77_classification": {
+      "results": {
+        "weaker_lastpool": {
+          "accuracy_128": 86.21753246753248,
+          "accuracy_768": 87.68181818181817
+        }
+      }
+    },
+    "sickr_semantic_relatedness": {
+      "results": {
+        "weaker_lastpool": {
+          "spearman_128": 80.58853874623925,
+          "spearman_768": 81.32231758784546
+        }
+      }
+    },
+    "sts12_semantic_similarity": {
+      "results": {
+        "weaker_lastpool": {
+          "spearman_128": 76.88469603864611,
+          "spearman_768": 77.10585009469156
+        }
+      }
+    },
+    "sts13_semantic_similarity": {
+      "results": {
+        "weaker_lastpool": {
+          "spearman_128": 83.8987010439625,
+          "spearman_768": 84.5356866105473
+        }
+      }
+    },
+    "sts14_semantic_similarity": {
+      "results": {
+        "weaker_lastpool": {
+          "spearman_128": 78.72611398719737,
+          "spearman_768": 78.82498174701934
+        }
+      }
+    },
+    "sts15_semantic_similarity": {
+      "results": {
+        "weaker_lastpool": {
+          "spearman_128": 83.40410263558663,
+          "spearman_768": 83.9947227823584
+        }
+      }
+    },
+    "sts17_multilingual_similarity": {
+      "results": {
+        "weaker_lastpool": {
+          "spearman_128": 79.5174847327824,
+          "spearman_768": 81.8686525277841
+        }
+      }
+    },
+    "stsbenchmark_semantic_similarity": {
+      "results": {
+        "weaker_lastpool": {
+          "spearman_128": 83.03551298422374,
+          "spearman_768": 83.79489486780842
+        }
+      }
+    }
+  }
+}

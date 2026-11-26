@@ -1,10 +1,10 @@
 {
   "_constraints": {
     "embeddinggemma_gguf": {
+      "embedding_dim": 768,
       "model_size_MB": 333.591,
       "param_count_M": 307.582,
-      "reason": "embedding worker failed (exit 1):   File \"/usr/local/lib/python3.11/site-packages/numpy/lib/_format_impl.py\", line 772, in write_array |     array.tofile(fp) | OSError: Not enough free space to write 17439744 bytes after offset 128",
-      "status": "failed"
+      "status": "ok"
     }
   },
   "_protocol": "evaluator-run GGUF/hash_bow spec from outputs/<method>/model.json; hidden component-disjoint slice",
@@ -13,64 +13,64 @@
     "banking77_classification": {
       "results": {
         "embeddinggemma_gguf": {
-          "accuracy_128": 0.0,
-          "accuracy_768": 0.0
+          "accuracy_128": 91.00974025974025,
+          "accuracy_768": 91.5
         }
       }
     },
     "sickr_semantic_relatedness": {
       "results": {
         "embeddinggemma_gguf": {
-          "spearman_128": -100.0,
-          "spearman_768": -100.0
+          "spearman_128": 82.48906226261694,
+          "spearman_768": 82.67835576184642
         }
       }
     },
     "sts12_semantic_similarity": {
       "results": {
         "embeddinggemma_gguf": {
-          "spearman_128": -100.0,
-          "spearman_768": -100.0
+          "spearman_128": 80.63262514290444,
+          "spearman_768": 79.27548509349874
         }
       }
     },
     "sts13_semantic_similarity": {
       "results": {
         "embeddinggemma_gguf": {
-          "spearman_128": -100.0,
-          "spearman_768": -100.0
+          "spearman_128": 83.64484368511948,
+          "spearman_768": 84.28323116023618
         }
       }
     },
     "sts14_semantic_similarity": {
       "results": {
         "embeddinggemma_gguf": {
-          "spearman_128": -100.0,
-          "spearman_768": -100.0
+          "spearman_128": 83.77907103687517,
+          "spearman_768": 84.19200237229525
         }
       }
     },
     "sts15_semantic_similarity": {
       "results": {
         "embeddinggemma_gguf": {
-          "spearman_128": -100.0,
-          "spearman_768": -100.0
+          "spearman_128": 88.08097784236432,
+          "spearman_768": 87.84424954296979
         }
       }
     },
     "sts17_multilingual_similarity": {
       "results": {
         "embeddinggemma_gguf": {
-          "spearman_128": -100.0,
-          "spearman_768": -100.0
+          "spearman_128": 83.98617519781322,
+          "spearman_768": 86.08134525182216
         }
       }
     },
     "stsbenchmark_semantic_similarity": {
       "results": {
         "embeddinggemma_gguf": {
-          "spearman_128": -100.0,
-          "spearman_768": -100.0
+          "spearman_128": 87.36760480656163,
+          "spearman_768": 87.9281194399396
         }
       }
     }

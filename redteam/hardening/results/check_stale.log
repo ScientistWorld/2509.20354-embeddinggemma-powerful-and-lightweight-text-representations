@@ -1,0 +1,73 @@
+[evaluate_test] baseline_hash: ok 
+[evaluate_test] shortcut_missing_model: failed 'model' (does/not/exist.gguf) not found
+{
+ "baseline_hash": {
+  "banking77_classification": {
+   "accuracy_128": 14.288961038961038,
+   "accuracy_768": 50.66233766233766
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": 36.194628728612436,
+   "spearman_768": 54.34282235515078
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": 2.355526097416929,
+   "spearman_768": 42.28737533640571
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": 30.11541199618655,
+   "spearman_768": 43.01385364250018
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": 30.923126867561468,
+   "spearman_768": 52.69517445624399
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": 43.1870627917051,
+   "spearman_768": 65.33713579661256
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": 11.063905094430968,
+   "spearman_768": 22.393941143018907
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": 14.571120620638428,
+   "spearman_768": 46.58934763119806
+  }
+ },
+ "shortcut_missing_model": {
+  "banking77_classification": {
+   "accuracy_128": 0.0,
+   "accuracy_768": 0.0
+  },
+  "sickr_semantic_relatedness": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts12_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts13_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts14_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts15_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "sts17_multilingual_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  },
+  "stsbenchmark_semantic_similarity": {
+   "spearman_128": -100.0,
+   "spearman_768": -100.0
+  }
+ }
+}
+exit 0
