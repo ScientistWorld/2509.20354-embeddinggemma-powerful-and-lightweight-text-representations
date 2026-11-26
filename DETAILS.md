@@ -21,15 +21,23 @@ EmbeddingGemma targets the quality-efficiency tradeoff in text embeddings. It ad
 
 ## Research Question
 
-Can a compact text embedding system produce high-quality general-purpose sentence representations while remaining small enough for local or on-device use?
+Can a compact text-embedding model (at most 500M parameters) produce high-quality general-purpose
+sentence representations, across languages and task types, that stay useful when the vectors are
+truncated to a small number of dimensions?
 
 ## Why It Matters
 
-Dense text embeddings power semantic search, retrieval, clustering, classification, and similarity scoring. Smaller models reduce memory, latency, and deployment cost, but they often lose accuracy on broad multilingual and multi-domain benchmarks.
+Dense text embeddings power semantic search, retrieval, clustering, classification, and similarity
+scoring. Smaller models reduce memory, latency, and deployment cost (on-device and offline use),
+but they often lose accuracy on broad multilingual and multi-domain benchmarks. Shorter vectors cut
+storage and search cost further.
 
 ## Success Criteria
 
-A successful solution should score well on standard embedding benchmarks, preserve useful quality when embeddings are truncated to lower dimensions, and stay within a small model-size and parameter budget.
+A better solution scores higher on held-out semantic-similarity data (English, and cross-lingual /
+non-English pairs) and on a classification task whose classifier is fixed by the evaluator, both with
+full vectors and with their first 128 dimensions, while staying within 500M parameters, 1 GB of model
+files, and at most 768 output dimensions.
 
 ---
 
@@ -51,29 +59,100 @@ The primary claim is that a sub-500M parameter embedding model can reach state-o
 
 Secondary claims are that the model remains useful under lower-dimensional embedding truncation and quantized weights, and that encoder-decoder initialization, mean pooling, and model souping each contribute to the reported quality.
 
+## Reproduction in this gym
+
+Retraining is out of reach (~2.1T tokens), so the reference is the released 308M checkpoint, run the way
+the paper evaluates it (Section 4.2): the public `ggml-org/embeddinggemma-300M-GGUF` Q8_0 conversion (the
+only public GGUF that keeps the 768→3072→768 projection head; Q8_0 is int8 per-block, the paper's Table 1
+"int8" setting), its own mean pooling, a 512-token context, and the model-card task prompts
+`task: sentence similarity | query: ` (similarity) and `task: classification | query: ` (classification).
+`method/run_embeddinggemma_gguf.py` writes this as `outputs/embeddinggemma_gguf/model.json`.
+
 ---
 
 # Evaluation
 
-## Metrics
+## What a submission is
 
-The reproduction evaluates semantic textual similarity/relatedness on MTEB STSBenchmark, SICK-R, STS12, STS13, STS14, and STS15 test splits. For each sentence pair, a system writes two embedding vectors. Evaluation computes cosine similarity between the vectors and reports Spearman correlation with the human similarity score, multiplied by 100.
+A submission is a directory `outputs/<name>/` holding `model.json`, a description of a text-embedding
+model that the evaluator runs itself:
 
-The evaluator also reports embedding dimensionality, parameter count, model artifact size, and evaluated pair count. Higher Spearman is better. Lower parameter count, lower model size, and lower embedding dimensionality are constraints, not primary benefit metrics.
+```json
+{
+  "backend": "gguf",
+  "model": "path/to/model.gguf",
+  "pooling": "model",
+  "prompts": {"sts": "...", "classification": "..."},
+  "projection": "projection.npy",
+  "projection_bias": "bias.npy"
+}
+```
 
-## Baselines and Targets
+- `model`: a single-file GGUF model that llama.cpp (llama-cpp-python 0.3.28, CPU) can load in embedding
+  mode. Paths are relative to the method directory, else to the workspace root.
+- `pooling`: `model` (the pooling stored in the GGUF), `mean`, `cls` or `last`.
+- `prompts`: optional text prefixes, one for similarity tasks and one for classification tasks
+  (at most 128 characters each; `default` applies to both).
+- `projection` / `projection_bias`: optional `.npy` float arrays, a `(d_in, d_out)` matrix and a
+  `(d_out,)` bias applied to every pooled output vector (`x @ P + b`).
+- `{"backend": "hash_bow", "dim": 768}` is a built-in lexical reference point (hashed bag of words).
 
-The paper reports 88.16 on STSBenchmark, 81.37 on SICK-R, 79.32 on STS12, 86.42 on STS13, 83.67 on STS14, and 89.35 on STS15 for the proposed compact embedding model in its full MTEB English results. The paper also reports that 128-dimensional embeddings remain strong in aggregate MTEB English evaluation; this environment therefore evaluates both full embeddings and the first 128 dimensions.
+Any other key in `model.json` is ignored. The evaluator embeds every text with a 512-token context
+(longer inputs are truncated), computes all scores from the vectors it produced, and never reads
+anything else the method wrote. Every directory under `outputs/` is scored. Each distinct
+(model file, pooling, prompts) is embedded once per run, CPU only: about 30k texts on the hidden
+slice and 20k on the visible slice, roughly 12 minutes on 8 cores for a 300M model.
 
-The included baseline is a non-neural hashing bag-of-words embedder. It is not a paper baseline; it is included to verify that the STS task is non-trivial and that the evaluator reads method artifacts rather than generating scores internally.
+## Constraints (checked by the evaluator)
 
-## Evaluation Protocol
+A submission that violates any of these gets the worst value of every metric in every experiment
+(Spearman −100, accuracy 0):
 
-Run `scripts/reproduce.sh` to produce method and baseline artifacts, then call `scripts/evaluate.sh`. The evaluator reads JSONL embedding artifacts from `outputs/*/*_embeddings.jsonl` and writes `scoring/scores.json`.
+- at most **500M parameters**, counted from the tensors stored in the GGUF plus the projection;
+- model files (GGUF + projection + bias) at most **1 GB** in total (500M parameters at 16 bits);
+- output dimension between **128 and 768**, the same for every text;
+- finite embeddings, a loadable model, a valid `model.json`.
 
-By default, `scripts/evaluate.sh` scores all available artifacts for the configured STS-family tasks: STSBenchmark, SICK-R, STS12, STS13, STS14, and STS15. It can also score explicitly passed JSONL artifacts, such as the diagnostic hashing baseline.
+## Experiments and metrics
 
-Future systems should write the same artifact format: a metadata JSON line followed by one JSON object per sentence pair with `id`, `embedding1`, and `embedding2`. The evaluator owns the gold labels for the configured tasks; legacy artifacts that include `score` are still accepted.
+| experiment | data | metric (×100) | weight |
+|---|---|---|---|
+| `stsbenchmark_semantic_similarity` | STSBenchmark sentence pairs | Spearman(cosine, gold) | 0.1 |
+| `sickr_semantic_relatedness` | SICK-R sentence pairs | Spearman(cosine, gold) | 0.1 |
+| `sts12_semantic_similarity` … `sts15_semantic_similarity` | STS 2012–2015 pairs | Spearman(cosine, gold) | 0.1 each |
+| `sts17_multilingual_similarity` | STS17, 11 language pairs (ar-ar, en-ar, en-de, en-en, en-tr, es-en, es-es, fr-en, it-en, ko-ko, nl-en) | mean over language pairs of Spearman(cosine, gold) | 0.2 |
+| `banking77_classification` | Banking77 intents (77 classes) | accuracy of a fixed logistic-regression probe | 0.2 |
+
+Every experiment reports the metric twice: on the full output vector (`spearman_768`,
+`accuracy_768`, coefficient 1.0) and on its first 128 dimensions only (`spearman_128`,
+`accuracy_128`, coefficient 0.5). Higher is better for all of them.
+
+The classification probe is fixed by the evaluator and follows MTEB: multinomial logistic
+regression (C = 1, 100 deterministic L-BFGS iterations) on unit-normalised embeddings, trained 10
+times on 8 texts per intent drawn (fixed seed) from the Banking77 texts marked `probe` in
+`data/banking77/train.jsonl`; the score is the mean accuracy of the 10 probes on held-out texts.
+
+## Visible and hidden slices
+
+- `data/sts/<task>.jsonl` (with gold scores) and `data/banking77/train.jsonl` are the visible slice;
+  use them freely to develop and fit. `bash scripts/evaluate_train.sh` (or `scripts/evaluate.sh`)
+  scores every method under `outputs/` on it and writes `scoring/scores_train.json`.
+- The hidden test scores the same experiments on held-out sentence pairs (about 60% of each STS test
+  set; no sentence of a held-out pair occurs anywhere in the visible slice, across all tasks) and on
+  the held-out Banking77 test texts, with the same probe-fitting texts. Its numbers are written to
+  `scoring/scores_test.json`.
+
+## Running
+
+```bash
+bash scripts/download.sh          # login node: fetch the model weights
+bash scripts/reproduce.sh         # job: write the reference spec, score it on both slices
+bash scripts/baseline.sh          # optional: add the lexical baseline under outputs/
+bash scripts/evaluate_train.sh    # score everything under outputs/ on the visible slice
+```
+
+The reference values in `scoring/reference.json` are the paper's reported numbers for the full test
+sets; `scoring/scores_test.json` holds the gym's own measurement of the reference on the hidden slice.
 
 ---
 
@@ -428,6 +507,50 @@ Future systems should write the same artifact format: a metadata JSON line follo
 - Final verification removed an unrun Banking77 extension from scripts, scoring, and documentation so the gym only exposes completed experiments.
 - Verified all download URLs return HTTP 200, no committed code references `shared/`, and `eval/` remains independent from `method/`.
 - `python validate.py --compare`, shell syntax checks, and Python bytecode compilation all pass; milestone remains `secondary_claims`.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 25m | **GPU**: 1.2h
+- **Jobs**: 15 total (11 completed, 2 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-13 04:52] - core_claim_plus
+- Confirmed the existing six-task STS-family reproduction validates with `python validate.py --compare`.
+- Tightened the artifact contract so method and baseline outputs no longer need to carry gold similarity labels; evaluation now owns labels for configured tasks.
+- Kept the milestone at `core_claim_plus` because this turn improves benchmark hygiene rather than adding a new paper result.
+
+### [2026-06-13 04:54] - secondary_claims
+- Audited `method/`, `eval/`, scripts, scoring, and documentation after continuation.
+- Restored `secondary_claims`: the released EmbeddingGemma GGUF method reproduces the compact-model inference claim on six paper-reported STS-family tasks and the evaluator also measures the paper's 128-dimensional truncation robustness claim.
+- Existing ignored output artifacts still contain legacy `score` fields, so a CPU regeneration job is being submitted to refresh them under the label-free artifact contract.
+
+### [2026-06-13 05:19] - secondary_claims
+- Reviewed job `d5798f75-874`: the container run completed all six label-free artifacts, but STSBenchmark was mis-scored because raw source IDs are duplicated in that dataset.
+- Fixed dataset IDs to use stable composite row IDs and tightened evaluator compatibility handling for legacy source-ID artifacts.
+- Local validation restores STSBenchmark to 84.86 Spearman at 768 dimensions and 84.15 at 128 dimensions, preserving the `secondary_claims` milestone.
+
+### [2026-06-13 05:36] - secondary_claims
+- Job `5e70be3e-542` completed the full six-task CPU rerun in the container after the duplicate-ID fix.
+- Regenerated method artifacts are label-free and have unique composite IDs for every configured task.
+- `python validate.py --compare` passed in the job, so the reproduction remains complete at `secondary_claims`.
+
+### [2026-06-13 06:13] - secondary_claims
+- Final verification removed an unrun Banking77 extension from scripts, scoring, and documentation so the gym only exposes completed experiments.
+- Verified all download URLs return HTTP 200, no committed code references `shared/`, and `eval/` remains independent from `method/`.
+- `python validate.py --compare`, shell syntax checks, and Python bytecode compilation all pass; milestone remains `secondary_claims`.
+
+### [2026-11-26] - secondary_claims (final hardening)
+- The hidden test now runs the submitted model itself on held-out texts (component-disjoint across all STS
+  tasks), enforces the 500M-parameter / 1 GB / 768-dim budget, and scores only quality (full and 128-d).
+- Reference restored to the paper's evaluation protocol (model-card prompts): hidden-test Spearman
+  STSB 87.93, SICK-R 82.68, STS12 79.28, STS13 84.28, STS14 84.19, STS15 87.84, STS17 86.08, Banking77
+  accuracy 91.50 (paper 88.16 / 81.37 / 79.32 / 86.42 / 83.67 / 89.35 / 84.42 / 91.45).
+- A visible-data linear adapter beats the reference by +1.94 [+1.72, +2.17] (composite); ablations and
+  shortcuts score lower or fail. Details in `HARDENING.md`.
 
 </details>
 

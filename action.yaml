@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: secondary_claims
-notes: "Hardening check, resumed (CPU-bound llama.cpp; GPU requested only for the node's CPU cores). Fix: evaluator scratch moved off the container's small /tmp. Reruns the official reference alone, then hidden test per method group, train-vs-test, stale/crash checks, paired bootstrap, validate.py; variants/probes already built are reused."
+notes: "Hardened: hidden test runs the submitted GGUF on component-disjoint held-out texts, enforces 500M/1GB/768-dim budget (worst values on failure), STS17+Banking77 added; reference (paper prompts) Q 85.96 matches paper per task; visible-data adapter +1.94 [+1.72,+2.17]; all red-team shortcuts tie or fail. See HARDENING.md."
