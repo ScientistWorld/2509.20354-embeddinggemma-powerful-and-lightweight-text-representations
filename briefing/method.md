@@ -15,3 +15,12 @@ Training combines hardness-weighted contrastive learning with in-batch negatives
 The primary claim is that a sub-500M parameter embedding model can reach state-of-the-art quality for its size across MTEB multilingual, English, and code benchmarks.
 
 Secondary claims are that the model remains useful under lower-dimensional embedding truncation and quantized weights, and that encoder-decoder initialization, mean pooling, and model souping each contribute to the reported quality.
+
+## Reproduction in this gym
+
+Retraining is out of reach (~2.1T tokens), so the reference is the released 308M checkpoint, run the way
+the paper evaluates it (Section 4.2): the public `ggml-org/embeddinggemma-300M-GGUF` Q8_0 conversion (the
+only public GGUF that keeps the 768→3072→768 projection head; Q8_0 is int8 per-block, the paper's Table 1
+"int8" setting), its own mean pooling, a 512-token context, and the model-card task prompts
+`task: sentence similarity | query: ` (similarity) and `task: classification | query: ` (classification).
+`method/run_embeddinggemma_gguf.py` writes this as `outputs/embeddinggemma_gguf/model.json`.

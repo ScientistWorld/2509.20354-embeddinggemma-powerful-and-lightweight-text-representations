@@ -1,3 +1,5 @@
+> **Superseded.** This report describes an earlier version of the gym (per-pair JSONL artifacts, six English STS tasks). The current contract, experiments and verification are in `HARDENING.md`.
+
 # Verification Report
 
 ## Initial Assessment

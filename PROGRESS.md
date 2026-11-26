@@ -1,5 +1,7 @@
 # Progress
 
+> The current state of the gym (contract, experiments, scores) is described in `HARDENING.md`; the log below is historical and refers to the earlier JSONL-artifact contract.
+
 ## What Works
 
 - Read the EmbeddingGemma paper and identified the core claim: strong text embeddings under a compact model budget.

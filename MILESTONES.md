@@ -28,3 +28,12 @@
 - Final verification removed an unrun Banking77 extension from scripts, scoring, and documentation so the gym only exposes completed experiments.
 - Verified all download URLs return HTTP 200, no committed code references `shared/`, and `eval/` remains independent from `method/`.
 - `python validate.py --compare`, shell syntax checks, and Python bytecode compilation all pass; milestone remains `secondary_claims`.
+
+### [2026-11-26] - secondary_claims (final hardening)
+- The hidden test now runs the submitted model itself on held-out texts (component-disjoint across all STS
+  tasks), enforces the 500M-parameter / 1 GB / 768-dim budget, and scores only quality (full and 128-d).
+- Reference restored to the paper's evaluation protocol (model-card prompts): hidden-test Spearman
+  STSB 87.93, SICK-R 82.68, STS12 79.28, STS13 84.28, STS14 84.19, STS15 87.84, STS17 86.08, Banking77
+  accuracy 91.50 (paper 88.16 / 81.37 / 79.32 / 86.42 / 83.67 / 89.35 / 84.42 / 91.45).
+- A visible-data linear adapter beats the reference by +1.94 [+1.72, +2.17] (composite); ablations and
+  shortcuts score lower or fail. Details in `HARDENING.md`.
